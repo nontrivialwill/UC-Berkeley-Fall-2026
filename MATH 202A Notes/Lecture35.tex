@@ -1,0 +1,142 @@
+\tocsection{\textbf{11/23/26 Lecture 35:} The Tietze Extension Theorem and Partitions of Unity}
+
+We will prove the following theorem.
+
+\begin{theorem}[\textbf{Theorem 35.1:} Tietze Extension Theorem]
+
+    Let $X$ be a normal space and let $F \subseteq X$ be closed. Suppose $f : F \to [a, b]$ is a continuous function. Then, there exists a continuous function $\overline{f} : X \to [a, b]$ such that $\overline{f}|_F = f$.
+\end{theorem}
+
+
+Note that $F$ being closed is important: there is no way to extend $\sin(1/x)$ on $(0, 1] \subseteq [0, 1]$ to $0$.\\
+
+Before we prove the theorem, we need a lemma.
+
+\begin{lemma}[\textbf{Lemma 35.2}]
+    Let $f_n : X \to \R$ be a sequence of continuous functions converging uniformly to $f : X \to \R$. Then, $f$ is continuous.
+\end{lemma}
+\begin{proof}{Proof:}
+    Fix $x \in X$ and $\epsilon > 0$. We want to show there exists an open $U \ni x$ such that $f(U) \subseteq (f(x) - \epsilon, f(x) + \epsilon)$. Choose $N$ sufficiently large so that $\abs{f(y) - f_N(y)} < \epsilon/3$ for all $y \in X$. Now, as $f_N$ is continuous, we can find $U \ni x$ such that
+    \[ f_N(U) \subseteq (f_N(x) - \epsilon/3, f_N(x) + \epsilon/3) \]
+    Thus, for all $y \in U$,
+    \begin{align*}
+        \abs{f(y) - f(x)} &\leq \abs{f(y) - f_N(y)} + \abs{f_N(y) - f_N(x)} + \abs{f_N(x) - f(x)}\\
+        &<\epsilon
+    \end{align*}
+    so $f(y) \in (f(x) - \epsilon, f(x) + \epsilon)$ as desired.
+
+    $\qed$
+\end{proof}
+
+
+\vspace{16pt}
+\begin{proof}{Proof of the Tietze Extension Theorem:}
+    Assume $b > a$, as otherwise $f$ is constant, so a constant $\overline{f}$ suffices. Also, assume $f$ attains both $a$ and $b$ (as otherwise, we can take a smaller interval). Also, we can take WLOG that $a = -1$ and $b = 1$ by considering
+    \[ g(x) = \frac{2f(x) - a - b}{b - a} \]
+
+    \textbf{Claim 1:} If $f : F \to [-r, r]$ for $r > 0$, there exists a continuous $g : X \to \R$ such that
+    \begin{align*}
+        \abs{g(x)} &\leq \frac{1}{3}r \quad \forall x \in X\\
+        \abs{g(a) - f(a)} &\leq \frac{2}{3}r \quad \forall a \in F
+    \end{align*}
+
+    \textit{Proof of Claim 1:} Note that $f^{-1}([-r, -\frac{1}{3}r])$ and $f^{-1}([\frac{r}{3}, r])$ are closed in $F$ as $f$ is continuous. Thus, they are the intersections of $F$ with a closed set of $X$, which implies they are closed in $X$. By Urysohn's lemma, find $g : X \to [-\frac{r}{3}, \frac{r}{3}]$ such that $g(x) = -\frac{r}{3}$ for all $x \in f^{-1}([-r, -\frac{r}{3}])$ and $g(x) = \frac{r}{3}$ for all $x \in f^{-1}([\frac{r}{3}, r])$.\\
+
+    Now, for $a \in F$, if $a \in f^{-1}([-r, -\frac{r}{3}])$, then
+    \[ \abs{g(a) - f(a)} = \abs{-\frac{r}{3} - f(a)} \leq \frac{2}{3}r \]
+    and similarly if $a \in f^{-1}([\frac{r}{3}, r])$. If instead $a \in f^{-1}((-\frac{r}{3}, \frac{r}{3}))$, then $\abs{g(a) - f(a)} \leq \frac{2}{3}r$ as $\abs{g} \leq \frac{r}{3}$. $\miniqed$
+
+    Applying this to $f : F \to [-1, 1]$, we find $g_1$ such that
+    \begin{align*}
+        \abs{g_1(x)} &\leq \frac{1}{3} \quad x \in X\\
+        \abs{g_1(a) - f(a)} &\leq \frac{2}{3} \quad a \in F
+    \end{align*}
+    Now, apply the claim to $f - g_1$, which maps $F \to [-\frac{2}{3}, \frac{2}{3}]$, and we get a $g_2$ such that
+    \begin{align*}
+        \abs{g_2(x)} &\leq \frac{1}{3}\left(\frac{2}{3}\right) \quad x \in X\\
+        \abs{f(a) - g_1(a) - g_2(a)} &\leq \left(\frac{2}{3}\right)^2 \quad a \in F
+    \end{align*}
+
+    Iterating, we get, for all $n$, a $g_n : X \to \R$ such that
+    \begin{align*}
+        \abs{g_n(x)} &\leq \frac{1}{3}\left(\frac{2}{3}\right)^{n - 1} \quad x \in X\\
+        \abs{f(a) - \sum_{i = 1}^{n} g_i(a)} &\leq \left(\frac{2}{3}\right)^n \quad a \in F
+    \end{align*}
+   
+    Now, as $\abs{g_n(x)} \leq \frac{1}{3}(\frac{2}{3})^{n - 1}$, we see that $\overline{f} = \sum_{n = 1}^{\infty} g_n$ is well-defined, and by uniform convergence, $\overline{f}$ is continuous.\\
+
+
+    Also, as $\sum_{n = 1}^{\infty} (\frac{1}{3})(\frac{2}{3})^{n - 1} = 1$, $\overline{f}$ maps to $[-1, 1]$. Finally, to check that $\overline{f}$ extends $f$, write, for $a \in F$,
+    \begin{align*}
+        \abs{f(a) - \sum_{n = 1}^{\infty} g_n(a)} &\leq \abs{f(a) - \sum_{n = 1}^{N} g_n(a)} + \sum_{n = N + 1}^{\infty} \frac{1}{3}\left(\frac{2}{3}\right)^{n - 1}\\
+        &\leq \left(\frac{2}{3}\right)^N + \sum_{n = N + 1}^{\infty} \left(\frac{1}{3}\right)\left(\frac{2}{3}\right)^{n - 1}
+    \end{align*}
+    which goes to zero as $N \to \infty$.
+
+    $\qed$
+\end{proof}
+
+Here is an interesting application of this theorem.
+
+\begin{lemma}[\textbf{Proposition 35.3}]
+    There exists an $f : [0, 1] \to [0, 1]^2$ that is continuous and surjective.
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $C$ be the middle-thirds Cantor set. We know each $x \in C$ can be written uniquely as $x = \sum_{n = 1}^{\infty} \frac{2}{3^n}a_n$ for some $a_n \in \{0, 1\}$. Now, define $g : C \to [0, 1]^2$ by
+    \[ g(x) = \left(\sum_{n = 1}^{\infty} \frac{a_{2n - 1}}{2^n}, \sum_{n = 1}^{\infty} \frac{a_{2n}}{2^n}\right) \]
+    
+    This is continuous because we can think of it as a map on $\{0, 1\}^{\N} \cong C$, and as the projection maps $\pi_n(x) = x_n$ are continuous and the sums above are uniform limits of continuous functions, they are continuous. Note that this is also surjective as every point in $[0, 1]^2$ can be written in terms of its binary expansions in both coordinates.\\
+
+    
+    Then, as $C$ is closed in $[0, 1]$, by the Tietze extension theorem, we can extend to find a desired $f$.
+
+    $\qed$
+\end{proof}
+
+\subsection*{Partitions of Unity}
+\sectionspace
+
+\begin{definition}[\textbf{Definition 35.4:} Partitions of Unity]
+    Let $\{U_1, U_2, \ldots, U_n\}$ be a finite open cover of $X$. A \emph{partition of unity dominated by $\{U_i\}$} is a collection of continuous functions
+    \[ \phi_i : X \to [0, 1] \quad i = 1, \ldots, n \]
+    such that
+    \begin{enumerate}
+        \item $\operatorname{supp}(\phi_i) \subseteq U_i$ for all $i$
+        \item $\sum_{i = 1}^{n} \phi_i(x) = 1$ for all $x \in X$
+    \end{enumerate}
+\end{definition}
+
+From this definition, we don't know they exist. However, we will show they always exist for normal spaces.
+
+\begin{theorem}[\textbf{Theorem 35.5:} Existence of Partitions of Unity]
+    Let $X$ be a normal space and let $\{U_1, \ldots, U_n\}$ be a finite open covering of $X$. Then, there exists a partition of unity dominated by $\{U_i\}$.
+\end{theorem}
+\begin{proof}{Proof:}
+    First, we claim that we can find an open covering $\{V_1, \ldots, V_n\}$ of $X$ such that $\overline{V_i} \subseteq U_i$ for each $i$.\\
+
+   
+    We do this by induction. First, let $A = X - (U_2 \cup \cdots \cup U_n)$. We see $A$ is closed and $A \subseteq U_1$. Now, by normality, we can find an open $V_1$ such that
+    \[ A \subseteq V_1 \subseteq \overline{V_1} \subseteq U_1 \]
+    Note that $\{V_1, U_2, \ldots, U_n\}$ still covers $X$.\\
+
+    In general, suppose we have open sets $V_1, \ldots, V_{k - 1}$ such that $\overline{V_i} \subseteq U_i$ for $i < k$, and such that
+    \[ \{V_1, \ldots, V_{k - 1}, U_k, \ldots, U_n\} \]
+    is an open cover for $X$. Let $A = X - (V_1 \cup \cdots \cup V_{k - 1} \cup U_{k + 1} \cup \cdots \cup U_n)$. We see again that $A$ is closed and $A \subseteq U_k$. Then, by normality, find an open $V_k$ such that
+    \[ A \subseteq V_k \subseteq \overline{V_k} \subseteq U_k \]
+    We still see that $\{V_1, \ldots, V_k, U_{k + 1}, \ldots, U_n\}$ covers $X$, so by induction, we get an open cover $\{V_1, \ldots, V_n\}$ such that $\overline{V_i} \subseteq U_i$ for all $i$.\\
+
+    Now, do this again, obtaining an open cover $\{W_1, \ldots, W_n\}$ such that $\overline{W_i} \subseteq V_i$ for all $i$. Now, note that $\overline{W_i}$ and $X - V_i$ are disjoint closed sets, so by Urysohn's lemma, find continuous $\psi_i : X \to [0, 1]$ such that
+    \[ \psi_i = 1 \tt{ on } \overline{W_i} \quand \psi_i = 0 \tt{ on } X - V_i \]
+
+    As $\psi_i = 0$ outside $V_i$, $\operatorname{supp}(\psi_i) \subseteq \overline{V_i} \subseteq U_i$.\\
+
+    Now, set
+    \[ \psi(x) = \sum_{i = 1}^{n} \psi_i(x) \]
+    Note that $\psi(x) > 0$ for all $x \in X$ as $\{W_i\}$ covers $X$. Thus, define
+    \[ \phi_i(x) = \frac{\psi_i(x)}{\psi(x)} \]
+    Clearly, $\phi_i$ is continuous as $\psi_i, \psi$ are continuous and $\psi \neq 0$. Moreover,
+    \[ \sum_{i = 1}^{n} \phi_i(x) = \frac{\sum_i \psi_i(x)}{\psi(x)} = 1 \]
+    and finally, since $\phi_i(x) = 0 \iff \psi_i(x) = 0$, $\operatorname{supp}(\phi_i) \subseteq U_i$ as desired, so $\{\phi_1, \ldots, \phi_n\}$ is our partition of unity.
+
+    $\qed$
+\end{proof}

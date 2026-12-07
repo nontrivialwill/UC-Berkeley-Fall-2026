@@ -1,0 +1,98 @@
+\tocsection{\textbf{11/20/26 Lecture 34:} Normal Spaces and Urysohn's Lemma}
+
+\begin{definition}[\textbf{Definition 34.1:} Normal Spaces]
+    A topological space is \emph{normal} if, for any disjoint closed sets $E$ and $F$, there exist disjoint open sets $U$ and $V$ such that $E \subseteq U$ and $F \subseteq V$.
+\end{definition}
+
+\begin{example}{\textbf{Example:} Metric Spaces}
+    Metric spaces are normal, as $d(E, F) > 0$, so for $\epsilon < \frac{1}{2}d(E, F)$, we can write
+    \[ U = \bigcup_{x \in E} B_{\epsilon}(x) \quand V = \bigcup_{y \in F} B_{\epsilon}(y) \]
+\end{example}
+
+\begin{lemma}[\textbf{Lemma 34.2:} Urysohn's Lemma]
+    Let $A$ and $B$ be disjoint closed subsets of a normal topological space $X$. Then, there exists a continuous function $f : X \to [0, 1]$ such that $f|_A = 0$ and $f|_B = 1$.
+\end{lemma}
+
+Before we prove this, we prove a short lemma.
+
+\begin{lemma}[\textbf{Lemma 34.3}]
+    Let $X$ be normal. If $A \subseteq U$, $A$ closed, $U$ open, then we can find some open $V$ such that
+    \[ A \subseteq V \subseteq \overline{V} \subseteq U \]
+\end{lemma}
+\begin{proof}{Proof:}
+    We know $A$ and $U^{c}$ are disjoint, so we can find $A \subseteq V$ and $U^{c} \subseteq W$. Now, as $V \subseteq W^{c}$, we see $\overline{V} \subseteq W^{c}$. Then,
+    \[ A \subseteq V \subseteq \overline{V} \subseteq W^{c} \subseteq U \]
+
+    $\qed$
+\end{proof}
+
+
+\vspace{16pt}
+\begin{proof}{Proof of Urysohn's Lemma:}
+    We will show that for every $q \in \Q$, there is an open set $U_q \subseteq X$ such that
+    \begin{itemize}
+        \item $\overline{U_p} \subseteq U_q$ when $p < q$
+        \item $A \subseteq U_0$
+        \item $U_1 = X \setminus B$
+    \end{itemize}
+    \fig{0.45}{Lecture34Fig1}{}
+    Fix an enumeration of $\Q \cap [0, 1]$, $\{q_1, q_2, q_3, \ldots\}$, with $q_1 = 0$ and $q_2 = 1$. Take $U_1 = X \setminus B$. Now, $A \subseteq U_1$, so by the lemma above, we can find $U_0$ such that
+    \[ A \subseteq U_0 \subseteq \overline{U_0} \subseteq B^{c} = U_1 \]
+    Now, suppose we have constructed $U_{q_1}, \ldots, U_{q_n}$ with the desired properties. To define $U_{q_{n + 1}}$, consider the order statistics $q_{(1)}, \ldots, q_{(n)}, q_{(n + 1)}$ and find the position of $q_{n + 1}$, say $q_{(j)}$ with $1 < j < n + 1$ (since $q_1 = 0$ and $q_2 = 1$). Let $p^{*} := q_{(j - 1)}$ and $r^{*} := q_{(j + 1)}$.\\
+
+    Now, we know
+    \[ \overline{U_{p^{*}}} \subseteq U_{r^{*}} \]
+    so we can find a set $U_{q_{n + 1}}$ such that
+    \[ \overline{U_{p^{*}}} \subseteq U_{q_{n + 1}} \subseteq \overline{U_{q_{n + 1}}} \subseteq U_{r^{*}} \]
+    and it is quite clear $U_{q_1}, \ldots, U_{q_n}, U_{q_{n + 1}}$ satisfies the desired properties.\\
+
+    
+    To extend to all of $\Q$, for $q < 0$, let $U_q = \emptyset$, and for $q > 1$, let $U_q = X$. By induction, we have our collection.\\
+
+    Now, we need to define a function on $X$. For $x \in X$, define
+    \[ Q(x) = \{q \in \Q \mid x \in U_q\} \]
+
+    Now, $Q(x)$ is bounded below by $0$, and is nonempty because it contains all $q > 1$. Let $f(x) := \inf(Q(x))$. We want to show $f$ has the desired properties.\\
+
+  
+    If $x \in A$, then $x \in U_q$ for all $q \geq 0$, so $f(x) = 0$. Similarly, if $x \in B$, since $U_1 = X \setminus B$, $x \notin U_q$ for all $q \leq 1$, but as $x \in U_q$ for all $q > 1$, we see $f(x) = 1$.\\
+
+    Now, we want to show $f$ is continuous. First, we claim
+    \[ f^{-1}((-\infty, a)) = \bigcup_{\substack{q \in \Q \\ q < a}} U_q \]
+    If $f(x) < a$, then $\inf Q(x) < a$, so there exists $q \in Q(x)$ such that $q < a$ and $x \in U_q$, so the left inclusion holds.\\
+
+    Now, if $x \in U_q$ for some $q < a$, then $\inf Q(x) \leq q < a$, so $x \in f^{-1}((-\infty, a))$. Thus, equality holds.\\
+
+    Now, we claim
+    \[ f^{-1}((a, \infty)) = \bigcup_{\substack{q \in \Q \\ q > a}} X \setminus \overline{U_q} \]
+    If $f(x) > a$, we can find $q, r \in \Q$ such that $a < q < r < f(x)$. Since $r < f(x)$, we see $r \notin Q(x)$, so $x \notin U_r$. Then, as $\overline{U_q} \subseteq U_r$, $x \notin \overline{U_q}$, so as $q > a$, we have the left inclusion.\\
+
+    Now, suppose $x \in X \setminus \overline{U_q}$ for some $q > a$. Now, we want to show $f(x) > a$. Suppose BWOC $f(x) < q$. Then, there exists $p < q$ such that $x \in U_p$. Then, $\overline{U_p} \subseteq U_q$, so $x \in U_q$, which is a contradiction since $x \in X \setminus \overline{U_q}$. Thus, we must have $f(x) \geq q > a$.\\
+
+  
+    Now, as $(-\infty, a), (a, \infty)$ form a sub-basis for the topology on $\R$, and as preimages of sub-basis elements are open, we see that $f$ is continuous!
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Proposition 34.4}]
+    Every compact Hausdorff space is normal.
+\end{lemma}
+
+\begin{lemma}[\textbf{Corollary 34.5}]
+    Let $X$ be a compact Hausdorff space and let $K \subseteq U \subseteq X$ with $K$ compact and $U$ open. Then, there is a continuous $f : X \to \R$ that is $1$ on $K$ with support in $U$.
+\end{lemma}
+\begin{proof}{Proof:}
+  
+    Since $X$ is Hausdorff, $K$ is closed. By Urysohn's lemma, find $f$ that is $1$ on $K$ and $0$ on $U^{c}$. Then, let
+    \[ \tilde{f} = \left\{\begin{matrix} 2f(x) - 1 & f(x) \geq 1/2 \\ 0 & f(x) < 1/2 \end{matrix}\right. \]
+    $\tilde{f}$ is continuous as it is the composition of continuous functions, $\tilde{f}$ is $1$ on $K$, and
+    \begin{align*}
+        \overline{\{x \col \tilde{f}(x) \neq 0\}} &\subseteq \{x \mid f(x) \geq 1/2\}\\
+        &= f^{-1}([1/2, \infty))\\
+        &\subseteq X \setminus U^{c}\\
+        &= U
+    \end{align*}
+
+    $\qed$
+\end{proof}

@@ -1,0 +1,112 @@
+\tocsection{\textbf{12/2/26 Lecture 38:} The Degree of a Map of Spheres}
+
+\begin{definition}[\textbf{Definition 38.1:} Degree]
+    Let $f : S^n \to S^n$ and consider $f_{n*} : H_n(S^n) \to H_n(S^n)$. We know $H_n(S^n) \cong \Z$. Since the only homomorphisms of $\Z$ to itself are scalar multiplications, $f_{n*}(x) = dx$ for some $d \in \Z$. Define the \emph{degree} of $f$ to be $\deg f := d$.
+\end{definition}
+
+\begin{example}{\textbf{Example:} $z \mapsto z^n$}
+   
+    Consider $\alpha : z \mapsto z^n$, $n \geq 1$, mapping $\mathbb{C} \to \mathbb{C}$. Since $S^2 = \mathbb{C} \cup \{\infty\}$, let
+    \[ f(z) = \left\{\begin{matrix} \alpha(z) & z \in \mathbb{C} \\ \infty & z = \infty \end{matrix}\right. \]
+    
+    to get $f : S^2 \to S^2$. We will soon show $\deg f = n$, but interestingly, note that
+    \[ \Lambda_f = (-1)^0\operatorname{Tr}(f_{0*}) + (-1)^2\operatorname{Tr}(f_{2*}) = 1 + \deg(f) \]
+\end{example}
+
+
+It turns out this is true in general for $f : S^n \to S^n$:
+\[ \Lambda_f = 1 + (-1)^n\deg f \]
+
+\begin{lemma}[\textbf{Corollary 38.2}]
+    \vspace{-0.6cm}
+    \begin{enumerate}
+        \item If $n$ is even and $\deg(f) \neq -1$, then $f$ has a fixed point.
+        \item If $n$ is odd and $\deg(f) \neq 1$, then $f$ has a fixed point.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}{Proof:}
+    Use the formula $\Lambda_f = 1 + (-1)^n\deg f$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 38.3}]
+    If $f, g : S^n \to S^n$, then
+    \[ \deg(f \circ g) = \deg f \cdot \deg g \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Recall that $(f \circ g)_{q*} = f_{q*} \circ g_{q*}$, so the scalar multiple of $(f \circ g)_{q*}$ is just the product of those of $f_{q*}$ and $g_{q*}$.
+
+    $\qed$
+\end{proof}
+
+Recall that a group $G$ acts \emph{freely} on $X$ if $gx = x \implies g = e$.
+
+\begin{lemma}[\textbf{Theorem 38.4}]
+    If $G$ acts freely on $S^n$ with $n$ even, then $G = \{1\}$ or $G = \Z_2$, acting by the identity or antipodal maps.
+\end{lemma}
+\begin{proof}{Proof:}
+    Suppose $g \in G$. Consider $\alpha_g : S^n \to S^n$ by $\alpha_g(x) = gx$. Recall that this is a homeomorphism and that
+    \[ \alpha_g \circ \alpha_{g^{-1}} = \operatorname{id}_{S^n} \]
+    Thus,
+    \[ \deg(\alpha_g)\deg(\alpha_{g^{-1}}) = \deg(\operatorname{id}_{S^n}) = 1 \]
+    So $\deg(\alpha_g) = \pm 1$.
+    \begin{itemize}
+      
+        \item If $\deg(\alpha_g) = 1$, then by Lefschetz, since $n$ is even, $\alpha_g$ has a fixed point, so as $G$ acts freely, $g = e$.
+       
+        \item Now, if $\deg(\alpha_g) = -1$, then if $h$ is such that $\deg(\alpha_h) = -1$, then
+        \[ \deg(\alpha_{gh}) = \deg(\alpha_g)\deg(\alpha_h) = 1 \]
+        so $gh = e$. Thus, $h = g^{-1}$. Note that, taking $h = g$, we get $g^2 = e$, so $g = g^{-1}$.
+    \end{itemize}
+    What this shows is that the only element of degree $-1$ is $g$, and as every other element must have degree $1$ and be $e$, $G = \Z_2$ or $G = \{e\}$.
+
+    $\qed$
+\end{proof}
+
+\begin{example}{\textbf{Example:} Odd Spheres}
+
+    If $n$ is odd, the statement isn't true; we've seen free actions of $\Z_p$ on $S^3$.
+\end{example}
+
+
+Now, let $\Delta^{n + 1} \subseteq \R^{n + 2}$ be the standard $(n + 1)$-simplex. Its $n$-skeleton is a triangulation $\Sigma^n$ of $S^n$.\\
+
+Let $\rho$ be $\Delta^{n + 1}$ with a chosen orientation, so $\rho \in C_{n + 1}(\Delta^{n + 1})$. Then, $\partial\rho \in C_n(\Delta^{n + 1})$ is a sum of the $n$-simplices of $\Sigma^n$, each appearing once with coefficient $\pm 1$. Write $z = \partial\rho \in C_n(\Sigma^n)$.\\
+
+Now, $z \in Z_n(\Sigma^n)$ since $\partial z = 0$. Also, $B_n(\Sigma^n) = 0$, as there are no $(n + 1)$-simplices in $\Sigma^n$, so
+\[ H_n(\Sigma^n) \cong Z_n(\Sigma^n) = \{kz \col k \in \Z\} \]
+
+
+Given $f : \abs{\Sigma^n} \to \abs{\Sigma^n}$, take a simplicial approximation $s : \Sigma^{(m)} \to \Sigma$, where $\Sigma = \Sigma^n$ and $\Sigma^{(m)}$ is its $m^{\tt{th}}$ barycentric subdivision. Orient the $n$-simplices of $\Sigma^{(m)}$ to be consistent with the orientation of $\Sigma$ coming from $z \in Z_n(\Sigma)$.\\
+
+Say $\sigma$ is an $n$-simplex of $\Sigma$ oriented by $z$. Let
+\begin{align*}
+    \alpha &= \#\{\tau \tt{ oriented } n\tt{-simplex in } \Sigma^{(m)} \tt{ such that } s(\tau) = \sigma\}\\
+    \beta &= \#\{\tau \tt{ oriented } n\tt{-simplex in } \Sigma^{(m)} \tt{ such that } s(\tau) = -\sigma\}
+\end{align*}
+
+\begin{lemma}[\textbf{Proposition 38.5}]
+    $\deg(f) = \alpha - \beta$
+\end{lemma}
+\begin{proof}{Proof:}
+    Recall that $f_{n*}$ is the composition
+    \[ H_n(\Sigma) \xrightarrow{\chi_*} H_n(\Sigma^{(m)}) \xrightarrow{s_*} H_n(\Sigma) \]
+    
+    where $\chi : C_n(\Sigma) \to C_n(\Sigma^{(m)})$ is the subdivision chain map. Now, since neither $\Sigma$ nor $\Sigma^{(m)}$ has $(n + 1)$-simplices, we have
+    \[ Z_n(\Sigma) \xrightarrow{\chi} Z_n(\Sigma^{(m)}) \xrightarrow{s} Z_n(\Sigma) \]
+    Now, $\chi(z) = \sum_{\tau} \tau$ is the sum of all oriented $n$-simplices of $\Sigma^{(m)}$, so
+    \[ s(\chi(z)) = \sum_{\tau} s(\tau) \]
+    Now, $s(\tau)$ is either $0$ or $\pm$ an $n$-simplex of $\Sigma$. Looking at the coefficient of $\sigma$ in the sum, it is, by definition, $\alpha - \beta$.\\
+
+    However, note that $s(\chi(z)) = f_{n*}(z) = \deg(f)z$, and as $\sigma$ has a coefficient of $1$ in $z$, its coefficient must be $\deg f$, so $\deg f = \alpha - \beta$.
+
+    $\qed$
+\end{proof}
+
+\begin{example}{\textbf{Example:} $e^{i\theta} \mapsto e^{ir\theta}$}
+    Choose $r \in \Z$ and consider $f : S^1 \to S^1$ by
+    \[ f(e^{i\theta}) = e^{ir\theta} \]
+
+    We see that $\alpha = r$ and $\beta = 0$, so $r = \deg f$.
+\end{example}

@@ -1,0 +1,77 @@
+\tocsection{\textbf{11/19/26 Lecture 23:} The Portmanteau Theorem and Coupling}
+
+\begin{theorem}[\textbf{Theorem 23.1:} Portmanteau Theorem, Alexandrov]
+
+    For random elements $\xi, \xi_1, \xi_2, \ldots$ in a metric space $S$, these conditions are equivalent:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\xi_n \xrightarrow{d} \xi$
+        \item $\liminf_n P\{\xi_n \in G\} \geq P\{\xi \in G\}$ for any open set $G \subseteq S$
+        \item $\limsup_n P\{\xi_n \in F\} \leq P\{\xi \in F\}$ for any closed set $F \subseteq S$
+        \item $P\{\xi_n \in B\} \to P\{\xi \in B\}$ for any $B \in \cal{B}(S)$ with $\xi \notin \partial B$ a.s.
+    \end{enumerate}
+    A set $B \in \cal{B}(S)$ with $\xi \notin \partial B$ a.s.\ is often called a \emph{$\xi$-continuity set}.
+\end{theorem}
+\begin{proof}{Proof:}
+   
+    Assume (i) and let $G \subseteq S$ be open. Letting $f$ be continuous such that $0 \leq f \leq 1_G$, we see
+    \[ \mathbb{E}[f(\xi_n)] \leq P\{\xi_n \in G\} \]
+    So taking liminf, we see that $\mathbb{E}[f(\xi)] \leq \liminf P\{\xi_n \in G\}$, and taking $f \uparrow 1_G$, we get our inequality.\\
+
+    Now, (ii) $\iff$ (iii) by taking complements.\\
+
+  
+    Now, assume (ii) and (iii). Then, for $B \in \cal{B}(S)$,
+    \[ P\{\xi \in B^{\circ}\} \leq \liminf_{n \to \infty} P\{\xi_n \in B\} \leq \limsup_{n \to \infty} P\{\xi_n \in B\} \leq P\{\xi \in \overline{B}\} \]
+    so if $\xi \notin \partial B$ a.s., we see the left and right sides are the same, so (iv) holds.\\
+
+  
+    Now, assume (iv) and fix a closed set $F \subseteq S$. Let $F^{\epsilon} = \{s \in S \col \rho(s, F) \leq \epsilon\}$. Now, the sets
+    \[ \partial F^{\epsilon} \subseteq \{s \col \rho(s, F) = \epsilon\} \]
+    are disjoint, so $\xi \notin \partial F^{\epsilon}$ for almost every $\epsilon > 0$, since we can't have uncountably many disjoint sets with positive measure.\\
+
+   
+    Thus, taking such a sequence $\epsilon_m \to 0$ with $\xi \notin \partial F^{\epsilon_m}$ a.s., since $P\{\xi_n \in F\} \leq P\{\xi_n \in F^{\epsilon_m}\}$, we see, as $F^{\epsilon_m}$ is a $\xi$-continuity set,
+    \[ \limsup P\{\xi_n \in F\} \leq P\{\xi \in F^{\epsilon_m}\} \]
+    So taking $\epsilon_m \to 0$, we see $P\{\xi \in F^{\epsilon_m}\} \to P\{\xi \in F\}$ since $F^{\epsilon_m} = \bigcap_{i = 1}^{m} F^{\epsilon_i} \to F$ and $F$ is closed, so
+    \[ \limsup P\{\xi_n \in F\} \leq P\{\xi \in F\} \]
+
+    Finally, assume (ii) and let $f \geq 0$ be continuous. We see that, by Fatou's lemma and the tail-sum formula for expected value,
+    \begin{align*}
+        \mathbb{E}[f(\xi)] = \int_0^{\infty} P\{f(\xi) > t\}\, dt &\leq \int_0^{\infty} \liminf_{n \to \infty} P\{f(\xi_n) > t\}\, dt\\
+        &\leq \liminf \int_0^{\infty} P\{f(\xi_n) > t\}\, dt = \liminf_{n \to \infty} \mathbb{E}[f(\xi_n)]
+    \end{align*}
+    where we have $P\{f(\xi) > t\} \leq \liminf_{n \to \infty} P\{f(\xi_n) > t\}$, since $f(\xi) > t \iff \xi \in f^{-1}((t, \infty))$, and that is an open set.\\
+
+
+    Now, let $f$ be continuous and bounded with $\abs{f} \leq c < \infty$. Applying the above inequality to $c \pm f$, we get
+    \begin{align*}
+        c + \mathbb{E}[f(\xi)] \leq c + \liminf_{n \to \infty} \mathbb{E}[f(\xi_n)] &\implies \mathbb{E}[f(\xi)] \leq \liminf \mathbb{E}[f(\xi_n)]\\
+        c + \mathbb{E}[-f(\xi)] \leq c + \liminf_{n \to \infty} \mathbb{E}[-f(\xi_n)] &\implies \mathbb{E}[f(\xi)] \geq \limsup \mathbb{E}[f(\xi_n)]
+    \end{align*}
+    so $\mathbb{E}[f(\xi_n)] \to \mathbb{E}[f(\xi)]$ for all $f \in C_b(S)$, so $\xi_n \xrightarrow{d} \xi$.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 23.2:} Continuous Mapping Theorem]
+   
+    For any metric spaces $S, T$, let $\xi, \xi_1, \xi_2, \ldots$ be random elements in $S$ with $\xi_n \xrightarrow{d} \xi$, and consider measurable maps $f, f_1, f_2, \ldots : S \to T$ and a measurable set $C \subseteq S$ such that $\xi \in C$ a.s.\ and $f_n(s_n) \to f(s)$ for all $s_n \to s \in C$. Then,
+    \[ f_n(\xi_n) \xrightarrow{d} f(\xi) \]
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 23.3:} Coupling Theorem, Skorohod and Dudley]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be random elements in a separable metric space $(S, \rho)$ such that $\xi_n \xrightarrow{d} \xi$. Then, there exists a probability space with some random elements $\eta \overset{d}{=} \xi$ and $\eta_n \overset{d}{=} \xi_n$, $n \in \N$, such that $\eta_n \to \eta$ a.s.
+\end{theorem}
+\begin{proof}{Proof:}
+    
+    Assume $S = \{1, \ldots, m\}$, and let $p_k = P\{\xi = k\}$ and $p_k^n = P\{\xi_n = k\}$. Since $\xi_n \xrightarrow{d} \xi$, $p_k^n \to p_k$.\\
+
+   
+    Let $\vartheta$ be $U(0, 1)$ and independent of $\xi$. We can construct some random elements $\tilde{\xi}_n \overset{d}{=} \xi_n$ by letting $\tilde{\xi}_n = k$ when $\xi = k$ and $\vartheta \leq p_k^n/p_k$, so that
+    \[ P\{\tilde{\xi}_n = k\} = p_k \cdot \frac{p_k^n}{p_k} = p_k^n \quad \tt{when } p_k^n \leq p_k \]
+\end{proof}
+
+\begin{remark}{\textbf{Remark:} Continuous Mapping via Coupling}
+    This proves the continuous mapping theorem in a separable metric space, since we see
+    \[ \xi_n \xrightarrow{d} \xi \implies \eta_n \xrightarrow{\tt{a.s.}} \eta \implies f_n(\eta_n) \xrightarrow{\tt{a.s.}} f(\eta) \implies f_n(\eta_n) \xrightarrow{d} f(\eta) \implies f_n(\xi_n) \xrightarrow{d} f(\xi) \]
+\end{remark}

@@ -1,0 +1,100 @@
+\tocsection{\textbf{11/17/26 Lecture 24:} Conditional Tests, Multiparameter Exponential Families, and Permutation Tests}
+
+Recall that we have 2 ideas for testing with nuisance parameters: marginal testing or conditional testing.\\
+
+When we had $N \sim \tt{Pois}(10)$, $X \mid N = n \sim \Binom(n, \theta)$, $H_0 \col \theta \leq 1/2$, $H_1 \col \theta > 1/2$, the marginal test uses $X \sim \tt{Pois}(10 \cdot \theta)$ and rejects for large $X$, and the conditional test uses $X \mid N = n \sim \Binom(n, \theta)$ and rejects conditionally for large $X$.\\
+
+
+The conditional test is nice since it doesn't matter if $N \sim \tt{Pois}(10)$, $N \sim \tt{Pois}(\mu)$, or $N \sim P$; it still works!
+
+\subsection*{Conditional Model}
+\sectionspace
+
+Let $\cal{Q}_n = \{q_{\theta}(x \mid n) \col \theta \in \Theta\}$, so in our case we had $\Binom(n, \theta)$.\\
+
+For all $n$, we can find a UMP, but it doesn't follow that we have a UMP overall. However, conditionally valid tests are also valid marginal tests.\\
+
+We can think of conditioning on $n$ as ``ruling it out of the data''.\\
+
+In general, if $X \sim P_{\theta, \lambda}$ and $U(X)$ is sufficient for $\lambda$, then $\theta$ is the only parameter of
+\[ \cal{Q}_u = \{Q_{\theta}(X \mid U(X) = u) \col \theta \in \Theta\} \]
+
+\begin{example}{\textbf{Example:} Two Poissons}
+
+    Let $N = X + Y \sim \tt{Pois}(\mu + \nu)$. Now,
+    \[ X \mid N = n \sim \Binom\left(n, \frac{\mu}{\mu + \nu}\right) \]
+    Now, testing $\frac{\mu}{\mu + \nu} \leq 1/2$, we reject if $X$ is large in $\Binom(n, 1/2)$.
+\end{example}
+
+\subsection*{Multiparameter Exponential Families}
+\sectionspace
+
+Suppose
+\[ X \sim p_{\theta, \lambda}(x) = e^{\theta'T(x) + \lambda'U(x) - A(\theta, \lambda)}h(x), \quad \theta \in \R^s,\ \lambda \in \R^r \]
+and we want to test $H_0 \col \theta \in \Theta_0$ and $H_1 \col \theta \in \Theta_1$.\\
+
+\textbf{Note:} ``$U$ is sufficient for $\lambda$'' in the sense that if $\theta$ is known, $U$ is a sufficient statistic. Thus, the idea is to condition on $U$ and deal with the remaining exponential family.\\
+
+\textbf{Idea:}
+\begin{enumerate}
+    \item Make a sufficiency reduction to $(U, T)$, so
+    \[ (T, U) \sim p_{\theta, \lambda}(t, u) = e^{\theta't + \lambda'u - A(\theta, \lambda)}g(t, u) \]
+    \item Condition on $U$ and let
+    \[ q_{\theta}(t \mid u) = \frac{p_{\theta, \lambda}(t, u)}{\int p_{\theta, \lambda}(t, u)\, dt} = e^{\theta't - B_u(\theta)}g(t, u) \]
+    \item Now, do a conditional test within the $s$-parameter exponential family model $\cal{Q}_u = \{q_{\theta}(t \mid u) \col \theta \in \Theta\}$.
+\end{enumerate}
+If $s = 1$, we already know what to do!
+
+\begin{example}{\textbf{Example:} Two Poissons as an Exponential Family}
+    $X \sim \tt{Pois}(\mu)$, $Y \sim \tt{Pois}(\nu)$, and
+    \[ \mu \leq \nu \iff \frac{\mu}{\nu} \leq 1 \iff \log\frac{\mu}{\nu} \leq 0 \]
+    Then,
+    \begin{align*}
+        p_{\mu, \nu}(x, y) &= \frac{\mu^xe^{-\mu}}{x!} \cdot \frac{\nu^ye^{-\nu}}{y!}\\
+        &= e^{x\log\mu + y\log\nu - (\mu + \nu)} \cdot \frac{1}{x!y!}\\
+        &= e^{x\log\mu - x\log\nu + x\log\nu + y\log\nu - (\mu + \nu)} \cdot \frac{1}{x!y!}\\
+        &= e^{x(\log\frac{\mu}{\nu}) + (x + y)\log\nu - (\mu + \nu)} \cdot \frac{1}{x!y!}
+    \end{align*}
+    $\implies$ Condition on $(x + y)$ and reject for (conditionally on $x + y$) large $x$.
+\end{example}
+
+\begin{theorem}[\textbf{Theorem 24.1}]
+    Let $\cal{P}$ be a full rank exponential family with densities
+    \[ p_{\theta, \lambda}(x) = e^{\theta T(x) + \lambda'U(x) - A(\theta, \lambda)}h(x) \]
+    $\theta \in \R$, $\lambda \in \R^r$, $(\theta, \lambda) \in \Omega$ for $\Omega$ open, and $\theta_0$ possible (that is $(\theta_0, \lambda) \in \Omega$ for some $\lambda$). To test $H_0 \col \theta \leq \theta_0$ and $H_1 \col \theta > \theta_0$, there is a UMPU
+    \[ \phi^{*}(x) = \psi(T(x), U(x)) = \left\{\begin{matrix} 1 & T(x) > c(U(x)) \\ \gamma(U(x)) & T(x) = c(U(x)) \\ 0 & T(x) < c(U(x)) \end{matrix}\right. \]
+    where $\gamma(u)$ and $c(u)$ are chosen so that $\E_{\theta_0}[\phi^{*}(X) \mid U(X) = u] = \alpha$.\\
+
+    \textbf{Note:} We only get a UMPU, not a UMP (so weaker).
+\end{theorem}
+\begin{proof}{Proof Sketch:}
+    \fig{0.45}{Lecture24Fig1}{}
+    \begin{enumerate}
+  
+        \item Suppose we have an unbiased test. Since the power on $H_1$ is at least $\alpha$, we see that the power on the boundary must be $\alpha$ by continuity ($\beta_{\phi}(\theta_0, \lambda) = \alpha$ for all $\lambda$).
+        \item Power $\equiv \alpha$ on the boundary
+        \[ \implies \E_{\theta_0, \lambda}[\E_{\theta_0}[\phi(X) \mid U(X)]] \equiv \alpha \quad \forall \lambda \]
+        so $\E_{\theta_0}[\phi(X) \mid U(X)] \overset{\tt{a.s.}}{=} \alpha$ by completeness of $U$ as a sufficient statistic.
+        \item We know $\phi^{*}$ is optimal among level-$\alpha$ conditional tests.
+    \end{enumerate}
+\end{proof}
+
+\subsection*{Permutation Tests}
+\sectionspace
+
+\begin{example}{\textbf{Example:} Two-Sample Testing}
+    Let $X_1, \ldots, X_n \iidsim P$ and $Y_1, \ldots, Y_m \iidsim Q$, $X \perp\!\!\!\perp Y$. We want to test
+    \[ H_0 \col P = Q \quad \tt{vs} \quad H_1 \col P \neq Q \]
+\end{example}
+
+\textbf{Idea:} If you mix up the $X_i$ and $Y_i$ and compute a test statistic, under $H_0$, we should get the same distribution as $P$.\\
+
+Under $H_0$: $X_1, \ldots, X_n, Y_1, \ldots, Y_m \iidsim P$. Let $(Z_1, \ldots, Z_{n + m}) = (X_1, \ldots, X_n, Y_1, \ldots, Y_m)$. In this case,
+\[ U(Z) = (Z_{(1)}, Z_{(2)}, \ldots, Z_{(n + m)}) \]
+is a complete sufficient statistic for the submodel $H_0$.\\
+
+Let $S_{n + m} = \{\tt{permutations on } n + m \tt{ elements}\}$. Then, $(X, Y) \mid U$ under $H_0$ is $\tt{Unif}(\{\pi U \col \pi \in S_{n + m}\})$.\\
+
+Then, for any $T(X, Y)$ (e.g.\ $T(X, Y) = \overline{Y} - \overline{X}$),
+\[ \bb{P}_{P, Q}(T(Z) \geq t \mid U) \overset{H_0}{=} \frac{1}{(n + m)!}\sum_{\pi \in S_{n + m}} 1\{T(\pi Z) \geq t\} \]
+We use Monte Carlo to compute this, especially when $n + m$ is large.

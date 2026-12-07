@@ -1,0 +1,100 @@
+\tocsection{\textbf{11/17/26 Lecture 22:} The Strong Law of Large Numbers}
+
+\begin{lemma}[\textbf{Lemma 21.4:} Kronecker's Lemma]
+    
+    If $\sum_n n^{-c}a_n$ converges for some $a_1, a_2, \ldots \in \R$ and $c > 0$, then
+    \[ n^{-c}\sum_{k \leq n} a_k \to 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $b_n = n^{-c}a_n$, and assume $\sum_{n} b_n = b$. By DCT, we see that as $n \to \infty$,
+    \begin{align*}
+        \sum_{k \leq n}b_k - n^{-c}\sum_{k \leq n} a_k &= \sum_{k \leq n}(1 - (k/n)^{c})b_k\\
+        &= c\sum_{k \leq n} b_k \int_{k/n}^{1}x^{c - 1}dx\\
+        &= c\int_{0}^{1} x^{c - 1}\sum_{k \leq nx} b_{k}dx \to bc\int_{0^{1} x^{c - 1}dx} = b
+    \end{align*}
+    as $\sum_{k \leq nx} b_{k} \to \sum_{n} b_n$ as $n \to \infty$ for all $x \in (0, 1]$. Then, as $\sum_{k \leq n} b_k \to b$, we see that $n^{-c}\sum_{k \leq n}a_k \to 0$. 
+
+    $\qed$
+
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 22.1:} Variance Criterion for Averages, Kolmogorov]
+    Let $\xi_1, \xi_2, \ldots$ be independent random variables with mean $0$ such that $\sum_n n^{-2c}\mathbb{E}\xi_n^2 < \infty$ for some $c > 0$. Then,
+    \[ n^{-c}\sum_{k \leq n} \xi_k \to 0 \quad \tt{a.s.} \]
+\end{lemma}
+\begin{proof}{Proof:}
+  .
+    Apply Kronecker's lemma to the independent mean $0$ lemma from before.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 22.2:} Strong Law of Large Numbers]
+   
+    Let $\xi, \xi_1, \xi_2, \ldots$ be i.i.d.\ random variables, and fix $p \in (0, 2)$. Then, $n^{-1/p}\sum_{k \leq n} \xi_k$ converges a.s.\ iff $\mathbb{E}\abs{\xi}^p < \infty$ and either $p \leq 1$ or $\mathbb{E}\xi = 0$. In that case, the limit equals $\mathbb{E}\xi$ for $p = 1$ and is otherwise $0$.
+\end{theorem}
+\begin{proof}{Proof:}
+    
+    
+    Assume $\mathbb{E}\abs{\xi}^p < \infty$ and, if $p = 1$, that $\mathbb{E}\xi = 0$. Define $\xi_n' = \xi_n1\{\abs{\xi_n} \leq n^{1/p}\}$ and note that, by the tail sum formula for expectation,
+   
+    \[ \sum_n P\{\xi_n' \neq \xi_n\} = \sum_n P\{\abs{\xi}^p > n\} \leq \int_0^{\infty} P\{\abs{\xi}^p > t\}\, dt = \mathbb{E}\abs{\xi}^p < \infty \]
+  
+    By the Borel-Cantelli lemma, we see $P\{\xi_n' \neq \xi_n \tt{ i.o.}\} = 0$, and so $\xi_n' = \xi_n$ for all but finitely many $n \in \N$ a.s. Thus, it is equivalent to show $n^{-1/p}\sum_{k \leq n} \xi_k' \to 0$ a.s., and by Kronecker, it suffices to prove that $\sum_n n^{-1/p}\xi_n'$ converges a.s.\\
+
+   
+    For $p < 1$, we see that
+    \begin{align*}
+        \mathbb{E}\sum_n n^{-1/p}\abs{\xi_n'} &= \sum_n n^{-1/p}\mathbb{E}[\abs{\xi} ; \abs{\xi} \leq n^{1/p}]\\
+        &\lesssim \int_0^{\infty} t^{-1/p}\mathbb{E}[\abs{\xi} ; \abs{\xi} \leq t^{1/p}]\, dt\\
+        &= \mathbb{E}\left[\abs{\xi}\int_{\abs{\xi}^p}^{\infty} t^{-1/p}\, dt\right] \lesssim \mathbb{E}\abs{\xi}^p < \infty
+    \end{align*}
+    ($\lesssim$ means $\leq$ up to a constant multiple), since
+    \[ \int_{\abs{\xi}^p}^{\infty} t^{-1/p}\, dt \leq \frac{1}{1/p - 1}(\abs{\xi}^p)^{1 - \frac{1}{p}} \lesssim \abs{\xi}^{p - 1} \]
+  
+    For the first $\lesssim$, let $f(t) = \mathbb{E}[\abs{\xi} ; \abs{\xi} \leq t^{1/p}]$. Then,
+   
+    \[ \sum_{n = 1}^{\infty} n^{-1/p}f(n) \leq \sum_{n = 1}^{\infty} n^{-1/p}\int_n^{n + 1} f(t)\, dt \]
+    
+    Now, for $t \in [n, n + 1]$,
+    \[ n^{-1/p} = \frac{n^{-1/p}}{(n + 1)^{-1/p}}(n + 1)^{-1/p} \leq \left(\frac{n + 1}{n}\right)^{1/p}t^{-1/p} \leq 2^{1/p}t^{-1/p} \]
+  
+    so
+    \[ \sum_{n = 1}^{\infty} n^{-1/p}\int_n^{n + 1} f(t)\, dt \leq 2^{1/p}\sum_{n = 1}^{\infty}\int_n^{n + 1} t^{-1/p}f(t)\, dt \leq 2^{1/p}\int_1^{\infty} t^{-1/p}f(t)\, dt \]
+
+    
+    If $p > 1$, it suffices to prove that $\sum_n n^{-1/p}\mathbb{E}\xi_n'$ converges and $\sum_n n^{-2/p}\operatorname{Var}(\xi_n') < \infty$ by the three-series criterion.\\
+
+  
+    Since $\mathbb{E}\xi_n' = -\mathbb{E}[\xi ; \abs{\xi} > n^{1/p}]$ as $\xi_n$ has expected value $0$ because
+    \[ \bb{E} \xi_n' = \bb{E}[\xi_n ; \abs{\xi_n} \leq n^{1/p}] = \bb{E}[\xi_n] - \bb{E}[\xi_n ; \abs{\xi_n} > n^{1/p}] = -\bb{E}[\xi_n ; \abs{\xi_n} > n^{1/p}] \]
+    we have
+    \begin{align*}
+        \sum_n n^{-1/p}\abs{\mathbb{E}\xi_n'} &\leq \sum_n n^{-1/p}\mathbb{E}[\abs{\xi} ; \abs{\xi} > n^{1/p}]\\
+        &\leq \int_0^{\infty} t^{-1/p}\mathbb{E}[\abs{\xi} ; \abs{\xi} > t^{1/p}]\, dt\\
+        &= \mathbb{E}\left[\abs{\xi}\int_0^{\abs{\xi}^p} t^{-1/p}\, dt\right] \lesssim \mathbb{E}\abs{\xi}^p < \infty
+    \end{align*}
+   
+    Also, we see
+    \begin{align*}
+        \sum_n n^{-2/p}\operatorname{Var}(\xi_n') &\leq \sum_n n^{-2/p}\mathbb{E}(\xi_n')^2\\
+        &= \sum_n n^{-2/p}\mathbb{E}[\xi^2 ; \abs{\xi} \leq n^{1/p}]\\
+        &\lesssim \int_0^{\infty} t^{-2/p}\mathbb{E}[\xi^2 ; \abs{\xi} \leq t^{1/p}]\, dt\\
+        &= \mathbb{E}\left[\xi^2\int_{\abs{\xi}^p}^{\infty} t^{-2/p}\, dt\right] \lesssim \mathbb{E}\abs{\xi}^p < \infty
+    \end{align*}
+
+  
+    If $p = 1$, then $\mathbb{E}\xi_n' = \mathbb{E}[\xi ; \abs{\xi} \leq n] \to 0$ by DCT. Thus, $n^{-1}\sum_{k \leq n} \mathbb{E}[\xi_k'] \to 0$, and we may prove instead that $n^{-1}\sum_{k \leq n} \xi_k'' \to 0$ a.s., where $\xi_{n}'' = \xi_n' - \bb{E}\xi_n'$. By the three-series theorem, it is then enough to show that $\sum_{n} n^{-2}\tt{Var}(\xi_n') < \infty$, which can be proved as before.
+
+    For the converse direction, assume that $n^{-1/p}S_n = n^{-1/p}\sum_{k \leq n} \xi_k$ converges a.s.. Then,
+    \[ \frac{\xi_n}{n^{1/p}} = \frac{S_n}{n^{1/p}} - \left(\frac{n - 1}{n}\right)^{1/p} \frac{S_{n - 1}}{(n - 1)^{1/p}} \to 0 \tt{ a.s.} \]
+    so $P\{\abs{\xi_n}^{p} > n \tt{ i.o.}\} = 0$. Thus, by the Borel-Cantelli lemma and the tail sum formula for expectation,
+    \[ \bb{E} \abs{\xi}^{p} = \int_{0}^{\infty} P\{\abs{\xi}^{p} > t\}dt \leq 1 + \sum_{n \geq 1} P\{\abs{\xi}^{p} > n\} < \infty \]
+    For $p > 1$, we also get from above that $n^{-1/p}(S_n \to n\bb{E}\xi) \to 0$ a.s., so $n^{1 - 1/p}\bb{E}[\xi]$ converges, which implies that $\bb{E}[\xi] = 0$. 
+
+    $\qed$
+\end{proof}
+
+Recall $\xi_n \xrightarrow{d} \xi$ means $\mathbb{E}[f(\xi_n)] \to \mathbb{E}[f(\xi)]$ for all $f \in C_b(S)$. We want to show that if $\xi_1, \xi_2, \ldots$ are i.i.d.\ with $\mathbb{E}\xi = 0$, $\mathbb{E}\xi^2 = 1$, then
+\[ n^{-1/2}\left(\sum_{k \leq n} \xi_k\right) \xrightarrow{d} \tt{Gaussian} \]
+so the following characterizations will actually say something interesting about the result.

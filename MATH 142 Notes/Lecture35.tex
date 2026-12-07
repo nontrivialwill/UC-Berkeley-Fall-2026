@@ -1,0 +1,107 @@
+\tocsection{\textbf{11/20/26 Lecture 35:} Applications of Homology and the Euler Characteristic}
+
+\begin{lemma}[\textbf{Fact 35.1:} Whitehead].
+    If $\abs{K}$ and $\abs{L}$ are simply connected and $f : \abs{K} \to \abs{L}$ is a map so that $f_{q*} : H_q(K) \to H_q(L)$ is an isomorphism for all $q$, then $f$ is a homotopy equivalence.
+\end{lemma}
+
+\begin{lemma}[\textbf{Corollary 35.2}]
+    If $m \neq n$, then $S^m$ and $S^n$ are not homotopy equivalent.
+\end{lemma}
+\begin{proof}{Proof:}
+    $H_m(S^m) \cong \Z$ but $H_m(S^n) = 0$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 35.3}]
+    If $m \neq n$, then $\R^m$ and $\R^n$ are not homeomorphic.
+\end{lemma}
+\begin{proof}{Proof:}
+    Suppose that $\R^m$ and $\R^n$ are homeomorphic and $f$ is a homeomorphism. Then,
+    \[ f|_{\R^m - \{0\}} : \R^m - \{0\} \to \R^n - \{f(0)\} \]
+    is a homeomorphism.\\
+
+    However, $\R^m - \{0\}$ is homotopy equivalent to $S^{m - 1}$, and similarly, $\R^n - \{f(0)\}$ is homotopy equivalent to $S^{n - 1}$, which implies $S^{m - 1}$ and $S^{n - 1}$ are homotopy equivalent, which is a contradiction.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 35.4:} Brouwer Fixed Point Theorem]
+    If $D^n$ is the closed disk in $\R^n$, then any map $f : D^n \to D^n$ has a fixed point.
+\end{theorem}
+\begin{proof}{Proof:}
+    Suppose $f$ has no fixed point. Consider the map $g$ that sends $x$ to the intersection of the line $f(x) \to x$ with $S^{n - 1}$.
+    \fig{0.6}{Lecture35Fig1}{}
+    Now, if $x \in S^{n - 1}$, $g(x) = x$. Write $i : S^{n - 1} \to D^n$ for the inclusion map. Then, $g \circ i = \operatorname{id}_{S^{n - 1}}$, so
+    \begin{center}
+        \begin{tikzcd}
+            S^{n - 1} \arrow[r, "i"] \arrow[rr, bend right, "\operatorname{id}_{S^{n - 1}}"'] & D^n \arrow[r, "g"] & S^{n - 1}
+        \end{tikzcd}
+        $\rightsquigarrow$
+        \begin{tikzcd}
+            H_{n - 1}(S^{n - 1}) \arrow[r, "i_*"] \arrow[rr, bend right, "\operatorname{id}_{H_{n - 1}(S^{n - 1})}"'] & H_{n - 1}(D) \arrow[r, "g_*"] & H_{n - 1}(S^{n - 1})
+        \end{tikzcd}
+    \end{center}
+    However, this is a contradiction as $H_{n - 1}(S^{n - 1}) \cong \Z$ and $H_{n - 1}(D) = 0$, so
+    \[ g_* \circ i_* = 0 \neq \operatorname{id}_{H_{n - 1}(S^{n - 1})} \]
+
+    $\qed$
+\end{proof}
+
+\subsection*{Euler Characteristic}
+
+
+Moving on, let $K$ be a simplicial complex, and let $\alpha_q$ be the number of $q$-simplices.
+
+\begin{definition}[\textbf{Definition 35.5:} Euler Characteristic]
+    The \emph{Euler characteristic} of $K$ is
+    \[ \chi(K) = \sum (-1)^q\alpha_q = \alpha_0 - \alpha_1 + \alpha_2 - \alpha_3 \cdots \]
+\end{definition}
+
+\begin{example}{\textbf{Example:} $S^2$}
+    \fig{0.6}{Lecture35Fig2}{}
+    \[ \implies \chi(K) = 4 - 6 + 4 = 2 \]
+\end{example}
+
+\begin{example}{\textbf{Example:} $T^2$}
+    \fig{0.6}{Lecture35Fig3}{}
+    \[ \chi(K) = 0 \]
+\end{example}
+
+\begin{example}{\textbf{Example:} The Double Torus}
+    \fig{0.6}{Lecture35Fig4}{}
+    \[ \chi(K) = -2 \]
+\end{example}
+
+\begin{example}{\textbf{Example:} The Triple Torus}
+    \fig{0.6}{Lecture35Fig5}{}
+    \[ \chi(K) = -4 \]
+\end{example}
+
+Recall that $H_q(K)$ has a torsion subgroup $T_q(K)$, and $H_q(K)/T_q(K) \cong \Z^{\beta_q}$, where $\beta_q(K)$ is the $q^{\tt{th}}$ Betti number.
+
+\begin{lemma}[\textbf{Claim 35.6}]
+    \[ \chi(K) = \sum_q (-1)^q\beta_q(K) \]
+\end{lemma}
+
+We will show this, but here's why it is important:
+
+\begin{lemma}[\textbf{Corollary 35.7}]
+    \vspace{-0.4cm}
+    \begin{enumerate}
+        \item $\chi(K)$ only depends on the topological space and not on the triangulation.
+        \item $\chi$ is a homeomorphism invariant of $\abs{K}$.
+        \item $\chi$ is a homotopy invariant of $\abs{K}$.
+    \end{enumerate}
+\end{lemma}
+
+\textbf{Strategy for the proof of the claim:} Work over $\Q$ to get rid of torsion.
+
+\begin{definition}[\textbf{Definition 35.8:} Rational Chains]
+    Let
+    \[ C_q(K, \Q) = \left\{\sum r_i\sigma_i \col r_i \in \Q,\ \sigma_i \tt{ is an oriented } q\tt{-simplex}\right\}\Big/\{\sigma + \tau\} \]
+    where $\sigma, \tau$ range over the same simplex with opposite orientations.
+\end{definition}
+Now, $C_q(K, \Q)$ is a vector space over $\Q$, and $\dim_{\Q} C_q(K, \Q) = \alpha_q$. Now, we can define $\partial : C_q(K, \Q) \to C_{q - 1}(K, \Q)$ in the same way, and let
+\[ Z_q(K, \Q) = \ker(\partial_q), \quad B_{q - 1}(K, \Q) = \operatorname{Im}(\partial_q), \quad H_q(K, \Q) = Z_q(K, \Q)/B_q(K, \Q) \]
+This is a vector space over $\Q$, and we will show $\dim_{\Q} H_q(K, \Q) = \beta_q(K)$.

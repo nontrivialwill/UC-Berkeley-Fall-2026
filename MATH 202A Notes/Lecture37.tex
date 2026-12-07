@@ -1,0 +1,111 @@
+\tocsection{\textbf{12/2/26 Lecture 37:} Approximate Identities and the Weierstrass Approximation Theorem}
+
+\begin{theorem}[\textbf{Theorem 37.1:} Weierstrass Approximation Theorem]
+    Let $f : [0, 1] \to \R$ be a continuous function. Then, for any $\epsilon > 0$, there exists a polynomial $p(x)$ such that
+    \[ \sup_{x \in [0, 1]} \abs{f(x) - p(x)} < \epsilon \]
+\end{theorem}
+
+
+This implies that polynomials are dense in $C([0, 1])$. Even smooth compactly supported $f$, which is never a polynomial, can be approximated! This is surprising because Taylor polynomials at points outside the support are identically $0$.
+
+\begin{definition}[\textbf{Definition 37.2:} Convolution]
+    
+    Given $f, g$ measurable on $\R$, the \emph{convolution} $f * g$ is given by
+    \[ (f * g)(x) := \int_{\R} f(y)g(x - y)\, dy \]
+    when the integral exists. It can be shown by a change of variables that $f * g = g * f$.
+\end{definition}
+
+
+Note that in the Lebesgue Differentiation Theorem, we saw
+\[ \frac{1}{2h}\int_{x - h}^{x + h} f(y)\, dy = \left(f * \frac{1}{2h}\chi_{[-h, h]}\right)(x) \]
+Our idea is to convolve with functions that look like the Dirac delta. First, some definitions.
+
+\begin{definition}[\textbf{Definition 37.3:} Approximate Identities]
+    A sequence of nonnegative measurable functions $g_n : \R \to [0, \infty)$ is called an \emph{approximate identity} if
+    \begin{enumerate}
+        \item For all $n$, $\int_{\R} g_n\, dx = 1$
+        \item For all $\delta > 0$, $\lim_{n \to \infty} \int_{\abs{x} > \delta} g_n\, dx = 0$
+    \end{enumerate}
+\end{definition}
+
+In a sense, the sequence $g_n$ approximates the Dirac delta.
+
+\begin{lemma}[\textbf{Lemma 37.4}]
+
+    Let $\{g_n\}_{n = 1}^{\infty}$ be an approximate identity. Let $f : \R \to \R$ be continuous and supported on $[0, 1]$. Then,
+    \[ \lim_{n \to \infty} \sup_{x \in [0, 1]} \abs{f(x) - (f * g_n)(x)} = 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+
+    Since $\int_{\R} g_n\, dx = 1$, we can write
+    \[ f(x) - (f * g_n)(x) = \int (f(x) - f(x - y))g_n(y)\, dy \]
+   
+    Let $\epsilon > 0$ and choose $\delta > 0$ so that
+    \[ \abs{f(x) - f(x - y)} < \epsilon/2 \]
+    for all $x \in \R$ whenever $\abs{y} < \delta$. Thus,
+
+    \begin{align*}
+        \abs{\int (f(x) - f(x - y))g_n(y)\, dy} &\leq \abs{\int_{\abs{y} < \delta} (f(x) - f(x - y))g_n(y)\, dy}\\
+        &\qquad + \abs{\int_{\abs{y} \geq \delta} (f(x) - f(x - y))g_n(y)\, dy}\\
+        &\leq \int_{\abs{y} < \delta} \abs{(f(x) - f(x - y))g_n(y)}\, dy + M\int_{\abs{y} \geq \delta} g_n(y)\, dy
+    \end{align*}
+    where $M$ is the max of $\abs{f(x) - f(x - y)}$ via compact support. Then, choose $N > 0$ so that for all $n > N$,
+    \[ \int_{\abs{y} \geq \delta} g_n(y)\, dy < \frac{\epsilon}{2M} \]
+    Thus, combining these, we see that
+    \[ \abs{f(x) - (f * g_n)(x)} < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon \]
+
+    $\qed$
+\end{proof}
+
+Now, we may prove the Weierstrass approximation theorem.
+
+\vspace{16pt}
+\begin{proof}{Proof of the Weierstrass Approximation Theorem:}
+    Consider the following approximate identity:
+    \[ Q_n(x) = c_n(1 - x^2)^n\chi_{[-1, 1]}(x), \quad c_n = \left(\int_{-1}^{1} (1 - x^2)^n\, dx\right)^{-1} \]
+    It is clear these are nonnegative and integrate to $1$, so we need to check the second condition. Note that, for $x \in [\delta, 1]$,
+    \[ (1 - x^2)^n \leq (1 - \delta^2)^n \]
+    and for $x \in [0, \delta/2]$, we have
+    \[ (1 - x^2)^n \geq \left(1 - \left(\frac{\delta}{2}\right)^2\right)^n \]
+   
+    Thus, we see
+    \[ c_n \leq \frac{1}{\frac{\delta}{2}(1 - (\frac{\delta}{2})^2)^n} \]
+
+    so
+    \[ \int_{\abs{x} > \delta} Q_n(x)\, dx \leq \frac{2(1 - \delta^2)^n}{\frac{\delta}{2}(1 - (\frac{\delta}{2})^2)^n} \to 0 \]
+    as $n \to \infty$.\\
+
+    Now, let $f \in C[0, 1]$. Let
+    \[ \tilde{f}(x) = \left\{\begin{matrix} 0 & x \notin [0, 1] \\ f(x) - (f(0) + (f(1) - f(0))x) & x \in [0, 1] \end{matrix}\right. \]
+ 
+    We know we can approximate $\tilde{f}$ by $(\tilde{f} * Q_n)(x)$, so it remains to show $\tilde{f} * Q_n$ is a polynomial. Note that
+    
+    \begin{align*}
+        (\tilde{f} * Q_n)(x) &= \int_0^1 \tilde{f}(y)Q_n(x - y)\, dy\\
+        &= c_n\int_0^1 \tilde{f}(y)(1 - (x - y)^2)^n\, dy
+    \end{align*}
+   
+    Expanding the right factor, every term is of the form $x^{\alpha}y^{\beta}$, and as
+    \[ \int_0^1 \tilde{f}(y)x^{\alpha}y^{\beta}\, dy = c_{\alpha, \beta} \cdot x^{\alpha} \]
+    we see that the integral is a polynomial, so we are done.
+
+    $\qed$
+\end{proof}
+
+Now, we will set out to prove a similar and even stronger result.
+
+\begin{definition}[\textbf{Definition 37.5:} Algebras, Lattices, and Separating Points]
+    Let $\cal{A} \subseteq C(X)$ for any topological space $X$. Then,
+    \begin{enumerate}
+        \item $\cal{A}$ is an \emph{algebra} if $f, g \in \cal{A}$ implies $f + g, fg, cf \in \cal{A}$ for all $c \in \R$.
+        \item $\cal{A}$ is a \emph{lattice} if $f, g \in \cal{A}$ implies $\min(f, g), \max(f, g) \in \cal{A}$.
+        \item $\cal{A}$ \emph{separates points} if, for any distinct $x, y \in X$, there is an $f \in \cal{A}$ such that $f(x) \neq f(y)$.
+        \item $\cal{A}$ \emph{vanishes at no point} in $X$ if, for any $x \in X$, there exists $f \in \cal{A}$ such that $f(x) \neq 0$.
+    \end{enumerate}
+\end{definition}
+
+\begin{lemma}[\textbf{Theorem 37.6:} Stone-Weierstrass Theorem]
+    Let $X$ be compact and Hausdorff. Suppose $\cal{A}$ is an algebra that separates points and vanishes at no point in $X$. Then, $\cal{A}$ is dense in $C(X)$.
+\end{lemma}
+
+We will prove this next time.

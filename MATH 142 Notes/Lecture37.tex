@@ -1,0 +1,113 @@
+\tocsection{\textbf{11/30/26 Lecture 37:} The Hopf Trace Formula and the Lefschetz Fixed Point Theorem}
+
+\begin{theorem}[\textbf{Lemma 37.1:} Hopf Trace Formula]
+    If $K$ is a simplicial complex and $\phi : C(K, \Q) \to C(K, \Q)$ is a chain map, then
+    \[ \sum (-1)^q\operatorname{Tr}(\phi_q) = \sum (-1)^q\operatorname{Tr}(\phi_{q*}) \]
+    Here, $\phi_q : C_q(K, \Q) \to C_q(K, \Q)$ and $\phi_{q*} : H_q(K, \Q) \to H_q(K, \Q)$ is the induced map.
+\end{theorem}
+\begin{proof}{Proof:}
+    Recall we had
+    \[ C_q = B_q \oplus Z_q/B_q \oplus C_q/Z_q \]
+   
+    Now, as $\phi$ is a chain map, $\phi_q$ sends $Z_q \to Z_q$ and $B_q \to B_q$, so
+    \begin{align*}
+        \sum (-1)^q\operatorname{Tr}(\phi_q) &= \sum (-1)^q\left[\operatorname{Tr}(\phi_q|_{B_q}) + \operatorname{Tr}(\phi_q|_{Z_q/B_q}) + \operatorname{Tr}(\phi_q|_{C_q/Z_q})\right]\\
+        &= \sum (-1)^q\left[\operatorname{Tr}(\phi_q|_{B_q}) + \operatorname{Tr}(\phi_{q*}) + \operatorname{Tr}(\phi_{q - 1}|_{B_{q - 1}})\right]\\
+        &= \sum (-1)^q\operatorname{Tr}(\phi_{q*})
+    \end{align*}
+    
+
+    $\qed$
+\end{proof}
+
+
+\begin{theorem}[\textbf{Theorem 36.7:} Lefschetz Fixed Point Theorem]
+    If $f : \abs{K} \to \abs{K}$ has no fixed points, then $\Lambda_f = 0$.
+\end{theorem}
+\begin{proof}{Proof:}
+    Say $d$ is a metric on $\abs{K}$ coming from its embedding in $\R^n$. Let $H(x) = d(x, f(x)) > 0$. Now, $H$ is also continuous, so let
+    \[ \delta = \min_x H(x) > 0 \]
+    
+    since $\abs{K}$ is compact. If we subdivide enough, we can assume $\tt{mesh}(K^m) < \frac{1}{3}\delta$. Choose a simplicial map $s : K^m \to K$ that is a simplicial approximation to $f : \abs{K^m} \to \abs{K}$.\\
+
+   
+    Now, we have a chain map $\chi : C(K, \Q) \to C(K^m, \Q)$ by sending an oriented simplex to the sum of its oriented sub-simplices in the subdivision.\\
+
+    Now, $f_{q*}$ is the composition
+    \[ H_q(K, \Q) \xrightarrow{\chi_{q*}} H_q(K^m, \Q) \xrightarrow{s_{q*}} H_q(K, \Q) \]
+    so $f_{q*} = s_{q*} \circ \chi_{q*} = (s_q \circ \chi_q)_*$. Here,
+    \[ C_q(K, \Q) \xrightarrow{\chi_q} C_q(K^m, \Q) \xrightarrow{s_q} C_q(K, \Q) \]
+   
+    By the Hopf trace formula, it is enough to show $\operatorname{Tr}(s_q \circ \chi_q) = 0$ for each $q$.\\
+
+    
+    Suppose that $\sigma$ is an oriented $q$-simplex and $\tau$ is in the support of $\chi_q(\sigma)$; that is, it is a term in the sum. It is enough to show that $s(\tau) \cap \sigma = \emptyset$. This implies the diagonal entries of $s_q \circ \chi_q$ vanish.\\
+
+    Suppose $x \in \tau$ and $s(x) \in \sigma$. Then, as
+    \[ d(x, f(x)) \leq d(x, s(x)) + d(s(x), f(x)) \]
+  
+    Now, $d(x, s(x)) \leq \delta/3$ since $x \in \tau \subseteq \sigma$ and $s(x) \in \sigma$, so $x$ and $s(x)$ are both in $\sigma$, and $\operatorname{diam}(\sigma) < \delta/3$.\\
+
+    Also, $d(s(x), f(x)) \leq \delta/3$ since $s(x)$ and $f(x)$ are in the same carrier of $f(x)$, which has diameter $< \delta/3$.\\
+
+    Thus, $d(x, f(x)) \leq \frac{2\delta}{3}$, which contradicts $d(x, f(x)) \geq \delta$. Thus, we have a contradiction.
+
+    $\qed$
+\end{proof}
+
+Taking the contrapositive, we see that if $\Lambda_f \neq 0$, then $f$ has a fixed point.
+
+\begin{lemma}[\textbf{Corollary 37.2}]
+    If $X$ is a compact contractible triangulable space, then any map $f : X \to X$ has a fixed point.
+\end{lemma}
+\begin{proof}{Proof:}
+   
+    Since $X$ is contractible, it has the homology of a point, so
+    \[ H_q(X, \Q) = \left\{\begin{matrix} \Q & \tt{if } q = 0 \\ 0 & \tt{if } q > 0 \end{matrix}\right. \]
+    Thus,
+    \[ \Lambda_f = \operatorname{Tr}(f_{0*} : H_0(X, \Q) \to H_0(X, \Q)) \]
+   
+    Thus, as
+    \[ C_0(X, \Q) = Z_0(X, \Q) \to H_0(X, \Q) \cong \Q \]
+    by $\sum \lambda_iv_i \mapsto \sum \lambda_i$, and as this commutes with $s_0 \circ \chi_0$,
+    \[ f_{0*} : H_0(X, \Q) \to H_0(X, \Q) \]
+    is $\operatorname{Id} : \Q \to \Q$, so $\operatorname{Tr}(f_{0*}) = 1$, so $\Lambda_f = 1$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 37.3:} Brouwer Fixed Point Theorem]
+
+    Any map $f : D^n \to D^n$ has a fixed point.
+\end{lemma}
+\begin{proof}{Proof:}
+    The closed ball is compact, contractible, and triangulable.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 37.4}]
+    If $\chi(X) \neq 0$ and $f$ is homotopic to $\operatorname{id}_X$, then $f$ has a fixed point.
+\end{lemma}
+\begin{proof}{Proof:}
+    $\Lambda_f = \Lambda_{\operatorname{id}_X} = \chi(X) \neq 0$ where the second inequality comes from
+    \[ \Lambda_{\tt{id}_{q^{*}}} = \beta_{q} \]
+    so the alternating sums for the Euler characteristic and Lefschetz number coincide. 
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 37.5}]
+    If $n$ is even, then any vector field on $S^n$ has a zero.
+\end{lemma}
+\begin{proof}{Proof:}
+   
+    A vector field on $S^n$ is a map $v : S^n \to \R^{n + 1}$ so that $v(\vec{x}) \cdot \vec{x} = 0$ for all $\vec{x} \in S^n$. Now, if $v$ has no zeros, then we can replace it with $\frac{v}{\abs{v}} : S^n \to S^n$. This is still a vector field on $S^n$ with no zeros.\\
+
+
+    Now, define $f_t(\vec{x}) = \cos(t)\vec{x} + \sin(t)\frac{v}{\abs{v}}(\vec{x})$. When $t = 0$, this is the identity map, and when $t = \pi$, this is the antipodal map. This is a homotopy from $\operatorname{Id}_{S^n}$ to the antipodal map. Now,
+    \[ \Lambda_{f_0} = \Lambda_{\operatorname{Id}_{S^n}} = \chi(S^n) = 2 \]
+    so $\Lambda_{f_{\pi}} = 2$, which, by the Lefschetz fixed point theorem, implies $f_{\pi}$ has a fixed point, which is a contradiction.
+
+    $\qed$
+\end{proof}

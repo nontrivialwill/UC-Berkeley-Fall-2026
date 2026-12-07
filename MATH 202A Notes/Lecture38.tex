@@ -1,0 +1,114 @@
+\tocsection{\textbf{12/4/26 Lecture 38:} The Stone-Weierstrass Theorem}
+
+
+We will prove the Stone-Weierstrass theorem here. Assume throughout that $X$ is compact and Hausdorff.
+
+\begin{lemma}[\textbf{Lemma 38.1}]
+   
+    Let $\cal{B} \subseteq \R^2$ be an algebra. Then, $\cal{B}$ must be one of
+    \[ \R^2, \quad \{(0, 0)\}, \quad \{(a, 0) \mid a \in \R\}, \quad \{(0, a) \mid a \in \R\}, \quad \{(a, a) \mid a \in \R\} \]
+\end{lemma}
+\begin{proof}{Proof:}
+    $\cal{B}$ must be a linear subspace of $\R^2$ by addition and scalar multiplication closure. Now, if $\cal{B}$ is $0$- or $2$-dimensional, $\cal{B}$ must be $\{(0, 0)\}$ or $\R^2$ respectively.\\
+
+  
+    If $\cal{B}$ is $1$-dimensional, it is the span of $(a, b)$ for some $a, b$. By multiplication closure, $(a^2, b^2) \in \cal{B}$. Thus, it must be that
+    \[ \begin{vmatrix} a & a^2 \\ b & b^2 \end{vmatrix} = 0 \quand \begin{vmatrix} a & a^2 \\ b & b^2 \end{vmatrix} = ab^2 - a^2b = ab(b - a) \]
+    So $a = 0$, $b = 0$, or $a = b$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 38.2}]
+    Let $\cal{A} \subseteq C(X)$ be a closed algebra (under the sup norm). Then, $f \in \cal{A} \implies \abs{f} \in \cal{A}$, which implies $\cal{A}$ is a lattice.
+\end{lemma}
+\begin{proof}{Proof:}
+   
+    Let $f \in \cal{A}$ be nonzero and let $M = \sup_{x \in X} \abs{f(x)}$ and let $h = f/M$. Then,
+    \[ \abs{h(x)} \leq 1 \quad \forall x \in X \]
+    So $h(x) \in [-1, 1]$. Let $\epsilon > 0$. By the Weierstrass approximation theorem, find a polynomial $p(x)$ such that
+    \[ \sup_{x \in [-1, 1]} \abs{\abs{x} - p(x)} < \epsilon \]
+    Then,
+    \[ \sup_{x \in X} \abs{\abs{h(x)} - p(h(x))} < \epsilon \]
+   
+    Now, if $p(x)$ had no constant term, we are done, as $\cal{A}$ is closed under addition and multiplication. However, note that we must have $\abs{p(0)} < \epsilon$, so
+    \[ \sup_{x \in X} \abs{\abs{h(x)} - (p(h(x)) - p(0))} < 2\epsilon \]
+  
+    Thus, we are done, as $p(h(x)) - p(0) \in \cal{A}$ and we can find such a sequence converging to $\abs{h(x)}$, so $\abs{h} \in \cal{A}$ and
+    \[ \abs{f} = M\abs{h} \in \cal{A} \]
+    Given this, we can write
+    \begin{align*}
+        \max(f, g) &= \frac{1}{2}(f + g + \abs{f - g})\\
+        \min(f, g) &= \frac{1}{2}(f + g - \abs{f - g})
+    \end{align*}
+    so $\cal{A}$ is a lattice.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 38.3}]
+    Let $\cal{A} \subseteq C(X)$ be a closed lattice. Suppose, for some $f \in C(X)$, for every $x, y \in X$, there is a $g_{xy} \in \cal{A}$ so that
+    \[ g_{xy}(x) = f(x) \quand g_{xy}(y) = f(y) \]
+    Then, $f \in \cal{A}$.
+\end{lemma}
+\begin{proof}{Proof:}
+    
+    Fix $\epsilon > 0$. For every $x, y \in X$, define the open sets
+    \begin{align*}
+        U_{xy} &:= \{z \in X \mid f(z) < g_{xy}(z) + \epsilon\}\\
+        V_{xy} &:= \{z \in X \mid f(z) > g_{xy}(z) - \epsilon\}
+    \end{align*}
+
+    Fix $y \in X$. Note that $x \in U_{xy}$, so $\bigcup_{x \in X} U_{xy}$ is an open cover for $X$. As $X$ is compact,
+    \[ X = \bigcup_{j = 1}^{n} U_{x_j, y} \]
+    Let
+    \[ V_y = \bigcap_{j = 1}^{n} V_{x_j, y} \]
+    We see this contains $y$. Let
+    \[ g_y = \max(g_{x_1, y}, g_{x_2, y}, \ldots, g_{x_n, y}) \]
+  
+    Then, we see
+    \begin{align*}
+        f &< g_y + \epsilon \quad \tt{on } X\\
+        f &> g_y - \epsilon \quad \tt{on } V_y
+    \end{align*}
+    Now, as $y \in V_y$ and $V_y$ is open, $\bigcup_{y \in X} V_y$ is an open cover, so we have
+    \[ X = \bigcup_{k = 1}^{m} V_{y_k} \]
+   
+    Let $g = \min(g_{y_1}, \ldots, g_{y_m})$. Then, $f > g - \epsilon$ and $f < g + \epsilon$ on all of $X$. Since $g \in \cal{A}$ and
+    \[ \norm{f - g}_{\infty} < \epsilon \]
+    we see, by closedness, $f \in \cal{A}$.
+
+    $\qed$
+\end{proof}
+
+Now, we can prove Stone-Weierstrass.
+
+
+\begin{theorem}[\textbf{Theorem 37.6:} Stone-Weierstrass Theorem]
+    Let $X$ be compact Hausdorff. Suppose $\cal{A}$ is an algebra that separates points and vanishes at no point in $X$. Then, $\cal{A}$ is dense in $C(X)$.
+\end{theorem}
+\begin{proof}{Proof:}
+   
+    Let $\cal{B} = \overline{\cal{A}}$. We want to show $\cal{B} = C(X)$. It can be shown simply that $\cal{B}$ is an algebra, so by Lemma 38.2, $\cal{B}$ is a lattice. Fix $f \in C(X)$ and $x, y \in X$. Let
+    \[ A_{xy} = \{(g(x), g(y)) \in \R^2 \mid g \in \cal{B}\} \]
+    
+    This must be an algebra in $\R^2$, and since $\cal{A}$ vanishes at no point, we see
+    \[ A_{xy} \neq \{(0, 0)\}, \quad A_{xy} \neq \{(a, 0) \mid a \in \R\}, \quad A_{xy} \neq \{(0, a) \mid a \in \R\} \]
+   
+    and as $\cal{A}$ separates points, $A_{xy} \neq \{(a, a) \mid a \in \R\}$. Thus, by Lemma 38.1, we see $A_{xy} = \R^2$. Thus, there exists $g_{xy} \in \cal{B}$ such that
+    \[ (g_{xy}(x), g_{xy}(y)) = (f(x), f(y)) \]
+    Thus, by Lemma 38.3, and as $\cal{B}$ is a closed lattice, $f \in \cal{B}$, so $C(X) = \cal{B}$.
+
+    $\qed$
+\end{proof}
+
+
+A useful example is as follows. A \emph{trigonometric polynomial} on $[0, 1]$ is a finite sum of the form
+\[ a_0 + \sum_{n = 1}^{N} a_n\sin(2\pi nx) + \sum_{n = 1}^{N} b_n\cos(2\pi nx) \]
+or
+\[ \sum_{k = -N}^{N} c_ke^{2\pi ikx} \]
+
+These are the partial sums of Fourier series. It can be shown these form an algebra that separates points and vanishes nowhere in $X$, so it turns out trigonometric polynomials are dense in $C[0, 1]$!\\
+
+
+Interestingly, a similar phenomenon with Taylor polynomials occurs here. The Gibbs phenomenon shows truncating a Fourier series doesn't give a good approximation under the sup norm, and yet, trigonometric polynomials are dense.

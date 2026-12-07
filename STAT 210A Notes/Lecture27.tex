@@ -1,0 +1,121 @@
+\tocsection{\textbf{12/1/26 Lecture 27:} Asymptotics, Limit Theorems, and the Delta Method}
+
+\subsection*{Asymptotics}
+\sectionspace
+
+Let $X_1, X_2, \ldots \in \R^d$ be a sequence of random vectors. We care about 2 kinds of convergence:
+\begin{enumerate}
+    \item Convergence in probability
+    \item Convergence in distribution
+\end{enumerate}
+
+\begin{definition}[\textbf{Definition 27.1:} Convergence in Probability]
+    We say a sequence \emph{converges in probability} to $c \in \R^d$ ($X_n \xrightarrow{P} c$) if
+    \[ \bb{P}(\norm{X_n - c} > \epsilon) \to 0 \quad \forall \epsilon > 0 \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 27.2:} Convergence in Distribution]
+    % FIXED: page has f : X -> R; the test functions are on R^d (X is the limit random vector).
+    We say the sequence \emph{converges in distribution} to a random variable $X$ ($X_n \xrightarrow{d} X$, or $X_n \Rightarrow X$) if
+    \[ \E f(X_n) \to \E f(X) \quad \forall \tt{ bounded continuous } f : \R^d \to \R \]
+\end{definition}
+
+\begin{theorem}[\textbf{Theorem 27.3}]
+    Let $X_1, X_2, \ldots \in \R$, $F_n(x) = \bb{P}(X_n \leq x)$, $F(x) = \bb{P}(X \leq x)$. Then,
+    \[ X_n \Rightarrow X \quad \tt{iff} \quad F_n(x) \to F(x) \quad \forall x \tt{ s.t. } F \tt{ is continuous at } x \]
+\end{theorem}
+
+\begin{example}{\textbf{Example:} Point Masses}
+    % NOTE (check): F_n(0) = P(1/n <= 0) = 0 for every n, but F(0) = 1, and 0 is exactly where F jumps.
+    This is important because $\delta_{1/n} \Rightarrow \delta_0$ under the ``$F$ continuous at $x$'' requirement, but not if we drop it!
+\end{example}
+
+\begin{lemma}[\textbf{Proposition 27.4}]
+    % NOTE (check): delta_c is the point mass at c (the distribution of the constant random vector c).
+    $X_n \xrightarrow{P} c$ iff $X_n \Rightarrow \delta_c$
+\end{lemma}
+
+\begin{definition}[\textbf{Definition 27.5:} Consistency]
+    % FIXED: page writes P_theta in the display; it's P_{n, theta}, as in the line above.
+    % NOTE (check): this has to hold for every theta in Theta and every eps > 0.
+    For a sequence of statistical models $\cal{P}_n = \{P_{n, \theta} \col \theta \in \Theta\}$ with $X_n \sim P_{n, \theta}$, we say an estimator $\delta_n(X_n)$ is \emph{consistent} for $g(\theta)$ if $\delta_n(X_n) \xrightarrow{P_{n, \theta}} g(\theta)$, meaning
+    \[ \bb{P}_{n, \theta}(\norm{\delta_n(X_n) - g(\theta)} > \epsilon) \to 0 \]
+\end{definition}
+
+Here, $n$ usually denotes the ``size'' of a sample (so $P_{n, \theta} = P_{\theta}^n$).
+
+\subsection*{Limit Theorems}
+\sectionspace
+
+Let $X_1, X_2, \ldots$ be i.i.d.\ random vectors and
+\[ \overline{X}_n = \frac{1}{n}\sum_{i = 1}^{n} X_i \]
+
+\begin{theorem}[\textbf{Theorem 27.6:} Law of Large Numbers (LLN)]
+    If $\E\abs{X_i} < \infty$ and $\E X_i = \mu$, then $\overline{X}_n \xrightarrow{P} \mu$ (and $\overline{X}_n \xrightarrow{\tt{a.s.}} \mu$).
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 27.7:} Central Limit Theorem (CLT)]
+    If $\E X_i = \mu \in \R^d$ and $\Var(X_i) = \Sigma < \infty$, then
+    \[ \sqrt{n}(\overline{X}_n - \mu) \xrightarrow{d} N_d(0, \Sigma) \]
+\end{theorem}
+
+% FIXED: page has X_n here; it's the sample mean.
+So $\overline{X}_n \approx N_d(\mu, \frac{\Sigma}{n})$.
+
+\subsection*{Continuous Mapping Theorems}
+\sectionspace
+
+\begin{theorem}[\textbf{Theorem 27.8:} Continuous Mapping Theorem]
+    % NOTE (check): for the second part, continuity of g at c is enough.
+    Let $g$ be continuous and $X_1, X_2, \ldots$ be random variables. If $X_n \Rightarrow X$, then $g(X_n) \Rightarrow g(X)$, and if $X_n \xrightarrow{P} c$, then $g(X_n) \xrightarrow{P} g(c)$.
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 27.9:} Slutsky's Theorem]
+    % FIXED: page has X_n + Y_n => X_n + c; the limit is X + c.
+    Assume $X_n \Rightarrow X$ and $Y_n \xrightarrow{P} c$. Then,
+    \[ X_n + Y_n \Rightarrow X + c, \quad X_nY_n \Rightarrow cX, \quad X_n/Y_n \Rightarrow X/c \tt{ if } c \neq 0 \]
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 27.10:} Delta Method]
+    If
+    \begin{enumerate}
+        \item $\sqrt{n}(X_n - \mu) \Rightarrow N(0, \sigma^2)$
+        \item $f(x)$ is differentiable at $x = \mu$
+    \end{enumerate}
+    % FIXED: the informal version on the page has variance f-dot(mu) sigma^2/n; the derivative is squared, as in the line above it.
+    then $\sqrt{n}(f(X_n) - f(\mu)) \Rightarrow N(0, \dot{f}(\mu)^2\sigma^2)$, so informally
+    \[ X_n \approx N(\mu, \sigma^2/n) \implies f(X_n) \approx N(f(\mu), \dot{f}(\mu)^2\sigma^2/n) \]
+\end{theorem}
+
+% FIXED: page has the last row of Df as grad f_n; f has k components, so it's grad f_k.
+% NOTE (check): the first line is a first-order Taylor expansion at mu (f differentiable at mu); the second is the CLT-type limit times the fixed matrix Df(mu), so it's a limit in distribution (=>). For k = 1, Df(mu) is the row vector grad f(mu)'.
+We also have, if $\sqrt{n}(X_n - \mu) \Rightarrow N_d(0, \Sigma)$, $f : \R^d \to \R^k$, and
+\[ Df := \begin{pmatrix} \nabla f_1' \\ \nabla f_2' \\ \vdots \\ \nabla f_k' \end{pmatrix} = J(f) \]
+exists at $\mu$, then
+\begin{align*}
+    \sqrt{n}(f(X_n) - f(\mu)) &\approx \sqrt{n}Df(\mu)(X_n - \mu)\\
+    &\Rightarrow N_k(0, Df(\mu)\Sigma Df(\mu)')\\
+    &= N(0, \nabla f(\mu)'\Sigma\nabla f(\mu)) \quad \tt{if } k = 1
+\end{align*}
+
+\begin{example}{\textbf{Example:} Square of a Sum of Means}
+    Let $X_1, \ldots, X_n \iidsim (\mu, \sigma^2)$ and $Y_1, \ldots, Y_n \iidsim (\nu, \tau^2)$ with $X, Y$ independent. For large $n$, what is the distribution of $(\overline{X} + \overline{Y})^2$?
+    \begin{enumerate}
+        % NOTE (check): the continuous mapping theorem is applied to (Xbar, Ybar) -> (mu, nu) in probability (joint convergence in probability follows from the coordinates) with g(x, y) = (x + y)^2.
+        \item $\overline{X} \xrightarrow{P} \mu$ and $\overline{Y} \xrightarrow{P} \nu$ by the LLN, so $(\overline{X} + \overline{Y})^2 \xrightarrow{P} (\mu + \nu)^2$ by the continuous mapping theorem.
+        % FIXED: page defines f(x + y) = (x + y)^2; it's a function of two variables, f(x, y).
+        % NOTE (check): the multivariate delta method needs the joint CLT sqrt(n)((Xbar, Ybar) - (mu, nu)) => N_2(0, diag(sigma^2, tau^2)), which holds because X and Y are independent. The gradient is evaluated at (mu, nu).
+        \item Now, as $\sqrt{n}(\overline{X} - \mu) \Rightarrow N(0, \sigma^2)$ and $\sqrt{n}(\overline{Y} - \nu) \Rightarrow N(0, \tau^2)$, let $f(x, y) = (x + y)^2$. Then,
+        \[ \frac{\partial f}{\partial x}(x, y) = \frac{\partial f}{\partial y}(x, y) = 2(x + y) \implies \nabla f = 2(\mu + \nu)1_2 \]
+        Then,
+        \begin{align*}
+            f(\overline{x}, \overline{y}) &\approx N\left(f(\mu, \nu), \nabla f'\begin{pmatrix} \sigma^2 & 0 \\ 0 & \tau^2 \end{pmatrix}\nabla f/n\right)\\
+            &= N((\mu + \nu)^2, 4(\mu + \nu)^2(\sigma^2 + \tau^2)/n)
+        \end{align*}
+        % FIXED: page has f(Xbar, Ybar) => N(0, 0); the delta method gives sqrt(n)(f(Xbar, Ybar) - f(mu, nu)) => N(0, 0), which is the next line.
+        % NOTE (check): with mu + nu = 0, sqrt(n) Xbar + sqrt(n) Ybar = sqrt(n)(Xbar - mu) + sqrt(n)(Ybar - nu) => N(0, sigma^2 + tau^2), and squaring is the continuous mapping theorem. So the right scaling here is n, not sqrt(n).
+        \item What if $(\mu + \nu)^2 = 0$? The conclusion still holds: $\sqrt{n}f(\overline{X}, \overline{Y}) \Rightarrow N(0, 0) = \delta_0$, so
+        \[ \sqrt{n}(\overline{X} + \overline{Y})^2 \xrightarrow{P} 0 \]
+        Note $\sqrt{n}\overline{X} + \sqrt{n}\overline{Y} \Rightarrow N(0, \sigma^2 + \tau^2)$, so $n(\overline{X} + \overline{Y})^2 \Rightarrow (\sigma^2 + \tau^2)\chi_1^2$.
+    \end{enumerate}
+\end{example}

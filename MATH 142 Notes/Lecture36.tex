@@ -1,0 +1,107 @@
+\tocsection{\textbf{11/23/26 Lecture 36:} Rational Homology, the Euler Characteristic, and the Lefschetz Number}
+
+\begin{lemma}[\textbf{Theorem 36.1:}]
+    \[ \dim_{\Q} H_q(K, \Q) = \beta_q \]
+\end{lemma}
+\begin{proof}{Proof:}
+  
+    Let $H_q(K) \cong \Z^{\beta_q} \oplus T_q(K)$. Choose a minimal set of generators
+    \[ [z_1], \ldots, [z_{\beta_q}], [w_1], \ldots, [w_{\gamma_q}] \]
+    Given $z \in Z_q(K)$, we get a $[z] \in H_q(K)$ and $\{z\} \in H_q(K, \Q)$.\\
+
+    \textbf{Claim 1:} $\operatorname{span}_{\Q}(\{z_1\}, \ldots, \{z_{\beta_q}\}, \{w_1\}, \ldots, \{w_{\gamma_q}\}) = H_q(K, \Q)$.\\
+
+
+    \textit{Proof of Claim 1:} Let $\frac{a_1}{b_1}\sigma_1 + \cdots + \frac{a_s}{b_s}\sigma_s \in Z_q(K, \Q)$. Clearing the denominators, we can write
+    \[ \frac{a_1}{b_1}\sigma_1 + \cdots + \frac{a_s}{b_s}\sigma_s = \frac{1}{b_1 \cdots b_s}(\sigma) \]
+    for $\sigma \in Z_q(K)$, so as $[\sigma] \in \operatorname{span}_{\Z}([z_1], \ldots, [z_{\beta_q}], [w_1], \ldots, [w_{\gamma_q}])$, we see that
+    \[ \frac{a_1}{b_1}\sigma_1 + \cdots + \frac{a_s}{b_s}\sigma_s \in \operatorname{span}_{\Q}(\{z_1\}, \ldots, \{z_{\beta_q}\}, \{w_1\}, \ldots, \{w_{\gamma_q}\})  \]
+    $\miniqed$
+
+    \textbf{Claim 2:} $\{w_i\} = 0$ for all $i$.\\
+
+    
+    \textit{Proof of Claim 2:} For some $m$, $m[w_i] = 0$, so $mw_i \in B_q(K)$. Then, $w_i \in B_q(K, \Q)$, so $\{w_i\} = 0$ in $H_q(K, \Q)$ since in $H_q(K, \Q)$ we can divide by $m$. $\miniqed$
+
+    \textbf{Claim 3:} $\{z_1\}, \ldots, \{z_{\beta_q}\}$ are $\Q$-linearly independent in $H_q(K, \Q)$.\\
+
+
+    \textit{Proof of Claim 3:} Suppose $\sum \frac{a_i}{b_i}\{z_i\} = 0$. Then, $\sum \frac{a_i}{b_i}z_i \in B_q(K, \Q)$, so find $N$ so that $N\frac{a_i}{b_i} \in \Z$ for all $i$, which gives
+    \[ \sum N\frac{a_i}{b_i}z_i \in B_q(K) \]
+    Then, $\sum N\frac{a_i}{b_i}[z_i] = 0$ in $H_q(K)$, but as $[z_1], \ldots, [z_{\beta_q}]$ are generators for $\Z^{\beta_q}$ (so $\Z$-linearly independent), we see that $N\frac{a_i}{b_i} = 0$ for all $i$, so $\frac{a_i}{b_i} = 0$ for all $i$. $\miniqed$
+
+    Thus,
+    \[ \dim_{\Q} H_q(K, \Q) = \beta_q \]
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Theorem 36.2}]
+    \[ \chi(K) = \sum (-1)^q\beta_q \]
+\end{lemma}
+\begin{proof}{Proof:}
+    We will work over $\Q$ (so for brevity, replace $C_q(K, \Q)$ with $C_q$, and do the same for the others as well). Now,
+    \[ B_q \subseteq Z_q \subseteq C_q \]
+    so we can write
+    \begin{align*}
+        C_q &\cong Z_q \oplus (C_q/Z_q)\\
+        &\cong B_q \oplus (Z_q/B_q) \oplus (C_q/Z_q)
+    \end{align*}
+
+    \textbf{Claim:} $C_q/Z_q \cong B_{q - 1}$\\
+
+    \textit{Proof of Claim:} Consider $\partial : C_q \to B_{q - 1}$. This is onto and the kernel is $Z_q$, so by the FIT, $C_q/Z_q \cong B_{q - 1}$. $\miniqed$
+
+    Then, we see
+    \begin{align*}
+        \chi(K) &= \sum (-1)^q\dim_{\Q} C_q\\
+        &= \sum (-1)^q[\dim_{\Q} B_q + \dim_{\Q}(Z_q/B_q) + \dim_{\Q}(C_q/Z_q)]\\
+        &= \sum (-1)^q[\dim_{\Q} B_q + \beta_q + \dim_{\Q} B_{q - 1}]\\
+        &= \sum (-1)^q\dim_{\Q} B_q + \sum (-1)^q\beta_q + \sum (-1)^{q + 1}\dim_{\Q} B_q\\
+        &= \sum (-1)^q\beta_q
+    \end{align*}
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 36.3}]
+    For any triangulation of $S^2$,
+    \[ V - E + F = 2 \]
+\end{lemma}
+
+\begin{lemma}[\textbf{Corollary 36.4}]
+    If $\abs{K}$ is contractible, then $\chi(K) = 1$.
+\end{lemma}
+
+\subsection*{Lefschetz Fixed Point Theorem}
+\sectionspace
+
+Say $X$ is a triangulable space and say $f : X \to X$ is a map. Consider
+\[ f_{q*} : H_q(K, \Q) \to H_q(K, \Q) \]
+This is a linear map, so consider the following definition.
+
+\begin{definition}[\textbf{Definition 36.5:} Lefschetz Number]
+    The \emph{Lefschetz number} of $f$ is
+    \[ \Lambda_f = \sum (-1)^q\operatorname{Tr}(f_{q*}) \]
+\end{definition}
+
+\begin{example}{\textbf{Example:} The Identity}
+    If $f$ is the identity map on $X$, then $f_{q*} = \operatorname{Id}_{H_q}$, so $\operatorname{Tr}(f_{q*}) = \dim H_q = \beta_q$, so $\Lambda_f = \chi(X)$.
+\end{example}
+
+\begin{lemma}[\textbf{Lemma 36.6}]
+    If $f, g : X \to X$ are homotopic, then
+    \[ \Lambda_f = \Lambda_g \]
+\end{lemma}
+\begin{proof}{Proof:}
+
+    $f_{q*} = g_{q*} : H_q(X, \Q) \to H_q(X, \Q)$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Theorem 36.7:} Lefschetz Fixed Point Theorem]
+    If $\Lambda_f \neq 0$, then $f$ has a fixed point.
+\end{lemma}
+
+Proof next time.

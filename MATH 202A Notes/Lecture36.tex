@@ -1,0 +1,143 @@
+\tocsection{\textbf{11/30/26 Lecture 36:} The Baire Category Theorem}
+
+We want a topological notion of something being generic. In measure theory, we have properties that hold ``almost everywhere'', but in spaces where a uniform measure is hard to define, we want a similar notion.
+
+\begin{definition}[\textbf{Definition 36.1:} Dense, Nowhere Dense, and Meager Sets]
+    Let $X$ be a topological space and $A \subseteq X$. Then, $A$ is \emph{dense} in $X$ if
+    \[ U \cap A \neq \emptyset \quad \tt{for every nonempty open } U \subseteq X \]
+    We say $A \subseteq X$ is \emph{nowhere dense} if, for any nonempty open $U \subseteq X$, the set $A \cap U$ is not dense in $U$. That is, every $U$ contains a nonempty open $V$ such that
+    \[ V \subseteq U \quand V \cap A = \emptyset \]
+    Equivalently, the closure of $A$ has empty interior. Finally, a set $A \subseteq X$ is \emph{meager} if
+    \[ A = \bigcup_{n = 1}^{\infty} E_n \quad \tt{where } E_n \tt{ is nowhere dense for all } n \]
+\end{definition}
+
+
+It is clear that a countable union of meager sets is still meager. Meagerness is like the topological version of a measure $0$ set.
+
+\begin{example}{\textbf{Example:} The Cantor Set}
+
+    The middle-thirds Cantor set $C$ is nowhere dense and null. Writing $C = \bigcap_{n = 1}^{\infty} C_n$, we see that, given a nonempty open interval $I \subseteq [0, 1]$, choose $n$ such that
+    \[ 3^{-n} < \abs{I} \]
+    Then, we can find a gap in $I \cap C_n$, which is open. Thus, $C$ is nowhere dense and null.
+\end{example}
+
+\begin{example}{\textbf{Example:} Nowhere Dense vs.\ Null}
+    However, these are not equivalent notions, as the fat Cantor set is nowhere dense but not null. We can also construct a null set that is not meager, but we will show that later.
+\end{example}
+
+\begin{theorem}[\textbf{Theorem 36.2:} The Baire Category Theorem]
+    Let $X$ be a complete metric space. Then,
+    \begin{enumerate}
+        \item No nonempty open set is meager in $X$.
+        \item Every countable intersection of dense open sets is dense.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}{Proof:}
+    
+    We will actually prove that no nonempty open set can be contained in a countable union of nowhere dense sets.\\
+
+    Let $U \subseteq X$ be nonempty and open, and let the $E_n$ be nowhere dense. We want to find
+    \[ x \in U \setminus \bigcup_{n = 1}^{\infty} E_n \]
+    Now, as $E_1$ is nowhere dense, $U \setminus E_1$ must contain a nonempty open set. Thus, pick a ball $B_1$ of radius $r_1$ such that
+    \[ \overline{B_1} \subseteq U \setminus E_1, \quad 0 < r_1 < 2^{-1} \]
+    
+    We can always do this, as if $B_r(y) \subseteq U \setminus E_1$, then $\overline{B_{r/2}(y)} \subseteq U \setminus E_1$.\\
+
+    
+    In general, if we have a $B_n$, then since $E_{n + 1}$ is nowhere dense, we can find a ball $B_{n + 1}$ with radius $r_{n + 1}$ such that
+    \[ \overline{B_{n + 1}} \subseteq B_n \setminus E_{n + 1} \quand 0 < r_{n + 1} < 2^{-(n + 1)} \]
+    This gives us a collection such that
+    \[ \overline{B_{n + 1}} \subseteq B_n \subseteq \overline{B_n}, \quad r_n \to 0 \]
+    and $B_n \cap E_n = \emptyset$.\\
+
+    
+    Now, pick $x_n \in B_n$ for all $n$. Now, if $m, n \geq N$, then as $x_m, x_n \in B_N$,
+    \[ d(x_m, x_n) < 2r_N < 2^{-N + 1} \to 0 \]
+    Thus, $(x_n)$ is Cauchy, so by completeness, find $x \in X$ such that $x_n \to x$.\\
+
+    For all fixed $n$, we see that the $x_m$ with $m \geq n + 1$ lie in $B_{n + 1}$, so as $\overline{B_{n + 1}}$ is closed,
+    \[ x \in \overline{B_{n + 1}} \subseteq B_n \]
+    Thus, $x \in B_n$ for all $n$, and as $B_n \subseteq U$ and $B_n \cap E_n = \emptyset$,
+    \[ x \in \bigcap_{n = 1}^{\infty} B_n \subseteq U \setminus \bigcup_{n = 1}^{\infty} E_n \]
+    Thus, no nonempty open set $U$ can be covered by countably many nowhere dense sets.\\
+
+    Now, we want to prove (2). Let $G_n$ be dense and open, and let $E_n = X \setminus G_n$. For any nonempty open $U \subseteq X$,
+    \[ U \cap G_n \tt{ is nonempty and open} \]
+    This is an open set contained in $U$, and $(U \cap G_n) \cap E_n = \emptyset$. Thus, $E_n$ can't be dense in any nonempty open $U$, so $E_n$ is nowhere dense.\\
+
+    Thus, by (1), we see that, given any nonempty open $U$, $U \setminus \bigcup_{n = 1}^{\infty} E_n \neq \emptyset$, so
+    \[ U \cap \bigcap_{n = 1}^{\infty} G_n \neq \emptyset \]
+    Thus, $\bigcap_{n = 1}^{\infty} G_n$ is dense, and its complement, $\bigcup_n E_n$, is meager.
+
+    $\qed$
+\end{proof}
+
+\begin{definition}[\textbf{Definition 36.3:} Generic Properties]
+    A property is \emph{generic} if its exceptions form a meager set.
+\end{definition}
+
+\begin{example}{\textbf{Example:} A Null Set That Isn't Meager}
+    Enumerate $\Q$ as $\{q_1, q_2, \ldots\}$ and define
+    \[ G_n = \bigcup_{k = 1}^{\infty} (q_k - 2^{-(n + k)}, q_k + 2^{-(n + k)}) \quand A = \bigcap_{n = 1}^{\infty} G_n \]
+  
+    Each $G_n$ is open and contains $\Q$, so it is dense. However,
+    \[ \lambda(G_n) \leq \sum_{k = 1}^{\infty} 2 \cdot 2^{-(n + k)} = 2^{-n + 1} \]
+   
+    so $\lambda(A) = 0$. Now, each $G_n^{c}$ is nowhere dense and
+    \[ A^{c} = \bigcup_{n = 1}^{\infty} G_n^{c} \]
+    So $A$ has a meager complement and is dense by BCT (2).\\
+
+
+    Thus, if $A$ is meager, then $\R = A \cup A^{c}$ is meager, which contradicts BCT (1). Thus, $A$ is a measure $0$ set that isn't meager.
+\end{example}
+
+Here is an application of BCT. Let's study $C([0, 1])$ with the sup metric.
+
+\begin{lemma}[\textbf{Proposition 36.4}]
+    $BV([0, 1]) \cap C([0, 1])$ is meager in $C([0, 1])$. In particular, continuous functions with infinite total variation are dense in $C([0, 1])$.
+\end{lemma}
+\begin{proof}{Proof:}
+    We will express finite variation functions as a countable union of nowhere dense sets.\\
+
+    Recall, for a partition $P = \{0 = x_0 < x_1 < \cdots < x_k = 1\}$,
+    \[ V_P(f) = \sum_{i = 1}^{k} \abs{f(x_i) - f(x_{i - 1})} \]
+    and let the total variation be
+    \[ V(f) = \sup_P V_P(f) \]
+    By definition, $f \in BV([0, 1]) \iff V(f) < \infty$.\\
+
+    For $n \in \N$, let
+    \[ E_n = \{f \in C([0, 1]) \col V(f) \leq n\} \]
+    Then,
+    \[ BV([0, 1]) \cap C([0, 1]) = \bigcup_{n = 1}^{\infty} E_n \]
+   
+    We will prove $E_n$ is closed and has empty interior, so it is nowhere dense.\\
+
+    To show closedness, let $f_j \in E_n$ and suppose $f_j \to f$ uniformly in $C([0, 1])$. Fix $P = \{x_0, \ldots, x_k\}$. For every $j$,
+    \[ \sum_{i = 1}^{k} \abs{f_j(x_i) - f_j(x_{i - 1})} \leq n \]
+   
+    Taking $j \to \infty$, we see
+    \[ \sum_{i = 1}^{k} \abs{f(x_i) - f(x_{i - 1})} \leq n \]
+    as uniform convergence $\implies$ pointwise convergence. Taking sups over $P$, we see $V(f) \leq n$, so $f \in E_n$.\\
+
+   
+    Now, fix $f \in E_n$ and $\epsilon > 0$. We need to find $g \in B_{\epsilon}(f) \setminus E_n$ to show $E_n$ is nowhere dense. For $N \in \N$, let
+    \[ h_N(x) = (\epsilon/2)\sin(2\pi Nx) \]
+    Now, every period contributes $2\epsilon$ to the variation, so we see
+    \[ \norm{h_N}_{\infty} = \epsilon/2 < \epsilon \quand V(h_N) = 2\epsilon N \]
+    Picking $N > n/\epsilon$, we get $V(h_N) > 2n$.\\
+
+    Now, recall that
+    \[ V(f_1 + f_2) \leq V(f_1) + V(f_2) \]
+    by an elementary argument using the triangle inequality.\\
+
+
+    Thus, rearranging this, we see
+    \[ V(f + h_N) \geq V(h_N) - V(f) > 2n - n = n \]
+    But $f + h_N \in B_{\epsilon}(f)$, so we have $f + h_N \in B_{\epsilon}(f) \setminus E_n$. Thus, $E_n$ is nowhere dense.\\
+
+    Thus, $BV([0, 1]) \cap C([0, 1]) = \bigcup_{n = 1}^{\infty} E_n$ is meager, and as the infinite variation functions
+    \[ \{f \in C([0, 1]) \col V(f) = \infty\} = \bigcap_{n = 1}^{\infty} E_n^{c} \]
+    and each $E_n^{c}$ is dense and open, we see that they are dense by BCT (2).
+
+    $\qed$
+\end{proof}

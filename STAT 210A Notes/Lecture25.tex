@@ -1,0 +1,140 @@
+\tocsection{\textbf{11/19/26 Lecture 25:} The $t$-Test and the Canonical Linear Model}
+
+\begin{example}{\textbf{Example:} One-Sample $t$-Test}
+    Suppose $X_1, X_2 \iidsim N(\mu, \sigma^2)$. We want to test $H_0 \col \mu = 0$ and $H_1 \col \mu \neq 0$. We have $\sigma^2 > 0$ unknown. We know
+    \begin{align*}
+        p_{\mu, \sigma^2}(x) &= \frac{1}{2\pi\sigma^2}e^{-\frac{1}{2\sigma^2}\sum_{i = 1}^{2}(x_i - \mu)^2}\\
+        &= e^{\frac{\mu}{\sigma^2}\sum x_i - \frac{1}{2\sigma^2}\sum x_i^2 - \mu^2/\sigma^2} \cdot \frac{1}{2\pi\sigma^2}
+    \end{align*}
+    Call $\frac{\mu}{\sigma^2} =: \theta$ and $T(x) = \sum x_i$, $\lambda := -\frac{1}{2\sigma^2}$ and $U(x) = \sum x_i^2$. So
+    \[ p_{\theta, \lambda}(x) = e^{\theta T(x) + \lambda U(x) + \frac{\theta^2}{2\lambda}} \cdot \left(-\frac{\lambda}{\pi}\right) \]
+.
+    By our most result last time, we condition on $U(x)$, and the optimal test rejects when $T = X_1 + X_2$ is extreme given $U = X_1^2 + X_2^2 = \norm{X}^2$.\\
+
+  
+    Since $\frac{X}{\norm{X}} \perp\!\!\!\perp \norm{X}$, we see $X \mid \norm{X}^2 = u \overset{H_0}{\sim} \tt{Unif}(\sqrt{u}S^1)$, so visually, we see that
+    \fig{0.6}{Lecture25Fig1}{}
+    So we want to reject when the dot product $1_2^{T}X$ is large, where $1_{2}$ is the all $1$'s vector.\\
+
+    
+    Thus, the two-sided $p$-value is
+    \[ p(x) = \frac{4 \cdot \measuredangle(1_2, x)}{2\pi} \]
+ 
+    and we reject when $1_n^{T}X$ is extreme given $\norm{X}^2$, or equivalently, when
+    \[ R = \frac{1'X}{\sqrt{n}\norm{X}} = \cos(\measuredangle(1_n, X)) \]
+    is marginally extreme, or equivalently, when 
+    \begin{align*}
+        T = \frac{R}{\sqrt{1 - R^2}} &\overset{H_0}{\sim} t\\
+        &= \cot\measuredangle(1_2, X)
+    \end{align*}
+    is extreme.
+\end{example}
+
+\begin{example}{\textbf{Example:} The $t$-Test}
+    
+    $X_1, \ldots, X_n \iidsim N(\mu, \sigma^2)$, $\mu, \sigma^2$ unknown.
+    \[ H_0 \col \mu = \mu_0 \quad \tt{vs} \quad H_1 \col \mu \neq \mu_0 \]
+    
+    Same logic: reject for extreme $\overline{X}$ given $\norm{X}^2$
+    \begin{align*}
+        &\iff \tt{Reject for extreme } R = \frac{1_n'X}{\sqrt{n} \cdot \norm{X}} = \frac{\sqrt{n}\overline{X}}{\norm{X}}\\
+        &\iff \tt{Reject for extreme } T = \sqrt{n - 1} \cdot \frac{R}{\sqrt{1 - R^2}} = \frac{\sqrt{n}\overline{X}}{\sqrt{S^2}}
+    \end{align*}
+
+    for $S^2$ the sample variance,
+    \[ S^2 = \frac{1}{n - 1}\sum_{i = 1}^{n}(X_i - \overline{X})^2 \]
+\end{example}
+
+\subsection*{``Gaussian-Adjacent'' Distributions}
+\sectionspace
+
+Suppose $Z_1, \ldots, Z_d \iidsim N(0, 1)$. Now, let
+\[ V := \sum_{i = 1}^{d} Z_i^2 \sim \chi_d^2 = \tt{Gamma}(d/2, 2) \]
+We have $\E[V] = d$, $\Var(V) = 2d$.\\
+
+
+By the CLT, $\frac{V - d}{\sqrt{2d}} \to N(0, 1)$, so $\frac{V}{d} \approx N(1, 2/d) \to 1$ as $d \to \infty$.\\
+
+
+Now, if $Z \sim N(0, 1)$ and $V \sim \chi_d^2$, and $Z \perp\!\!\!\perp V$, then
+\[ \frac{Z}{\sqrt{V/d}} \sim t_d \implies N(0, 1) \quad \tt{as } d \to \infty \]
+where $t_d$ is the ``$t$-distribution with $d$ degrees of freedom''.\\
+
+This is helpful because it remains true if $Z \sim N(0, \sigma^2)$ and $V \sim \sigma^2\chi_d^2$.\\
+
+If $V_1 \sim \chi_{d_1}^2$ and $V_2 \sim \chi_{d_2}^2$ and $V_1 \perp\!\!\!\perp V_2$, then
+\[ \frac{V_1/d_1}{V_2/d_2} \sim F_{d_1, d_2} \implies \frac{1}{d_1}\chi_{d_1}^2 \quad \tt{as } d_2 \to \infty \]
+This also holds if $V_1 \sim \sigma^2\chi_{d_1}^2$ and $V_2 \sim \sigma^2\chi_{d_2}^2$.\\
+
+\textbf{Note:} If $T \sim t_d$, then $T^2 \sim F_{1, d}$.\\
+
+Finally, recall, if $Z \sim N_d(\mu, \Sigma)$, $A \in \R^{k \times d}$, $b \in \R^k$, then
+\[ AZ + b \sim N_k(A\mu + b, A\Sigma A') \]
+
+\subsection*{Change of Basis Perspective of the 1-Sample $t$-Test}
+\sectionspace
+
+Let $X_1, \ldots, X_n \iidsim N(\mu, \sigma^2) \implies X \sim N(\mu1_n, \sigma^2I_n)$.\\
+
+Let
+\[ Q = \begin{pmatrix} | & | & & | \\ q_1 & q_2 & \cdots & q_n \\ | & | & & | \end{pmatrix} = \begin{pmatrix} | & | \\ q_1 & Q_r \\ | & | \end{pmatrix} \]
+($Q_r$ has $n - 1$ columns) where $q_1 = \frac{1}{\sqrt{n}}1_n$ and $q_2, \ldots, q_n$ complete the orthonormal basis (Gram-Schmidt). In the new basis,
+\[ Z = Q'X = \begin{pmatrix} q_1'X \\ Q_r'X \end{pmatrix} = \begin{pmatrix} \sqrt{n}\overline{X} \\ Q_r'X \end{pmatrix} =: \begin{pmatrix} Z_1 \\ Z_r \end{pmatrix} \]
+Then,
+\begin{align*}
+    \norm{Q_r'X}^2 &= \norm{Q'X}^2 - \norm{q_1'X}^2\\
+    &= \norm{X}^2 - n\overline{X}^2\\
+    &= (n - 1)S^2 \implies S^2 = \frac{1}{n - 1}\norm{Z_r}^2 \sim \frac{\sigma^2}{n - 1}\chi_{n - 1}^2
+\end{align*}
+
+Now,
+\[ Q'X \sim N_n\left(\begin{pmatrix} \sqrt{n} \cdot \mu \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \sigma^2I_n\right) \]
+
+Then,
+\[ Z_1 \sim N(\sqrt{n}\mu, \sigma^2) \perp\!\!\!\perp Z_r = Q_r'X \sim N(0, \sigma^2I_{n - 1}) \]
+
+\subsection*{Geometric Interpretation}
+\sectionspace
+
+
+Letting
+\begin{align*}
+    T^2 = \frac{n\overline{X}^2}{S^2} &= \frac{\norm{\tt{Proj}_{1_n}X}^2}{\frac{1}{n - 1}\norm{\tt{Proj}_{1_n^{\perp}}X}^2} \sim F_{1, n - 1}\\
+    &= \frac{(\tt{magnitude of } X \tt{ in special direction})^2}{(\tt{average magnitude of } X \tt{ in } n - 1 \tt{ residual directions})^2}
+\end{align*}
+This idea for the $t$-test generalizes to other problems.
+
+\subsection*{Canonical Linear Model}
+\sectionspace
+
+Assume
+\[ Z = \begin{pmatrix} Z_0 \\ Z_1 \\ Z_r \end{pmatrix} \sim N_n\left(\begin{pmatrix} \mu_0 \\ \mu_1 \\ 0 \end{pmatrix}, \sigma^2I_n\right) \]
+
+where $Z_0 \in \R^{d_0}$, $Z_1 \in \R^{d_1}$, $Z_r \in \R^{n - d_0 - d_1}$, $\mu_0 \in \R^{d_0}$, $\mu_1 \in \R^{d_1}$, $\sigma^2 > 0$.\\
+
+We want to test $H_0 \col \mu_1 = 0$ vs.\ $H_1 \col \mu_1 \neq 0$.\\
+
+
+Exponential family:
+\[ p(z) = e^{\frac{\mu_1'}{\sigma^2}z_1 + \frac{\mu_0'}{\sigma^2}z_0 - \frac{1}{2\sigma^2}\norm{z}^2 - A(\mu, \sigma)} \]
+\textbf{Idea:} Condition on $Z_0$ and $\norm{Z}^2$, and reject for extreme $Z_1$.\\
+
+
+\underline{Case 1}: $\sigma^2$ known, $d_1 = 1$:\\
+
+``Condition on $Z_0$'' and reject for large/small/extreme $Z_1$. Since $Z_0 \perp\!\!\!\perp Z_1$, we apply the $z$-test to $Z_1 \sim N(\mu_1, \sigma^2)$. Reject for (large/small/extreme)
+\[ \frac{Z_1}{\sigma} \overset{H_0}{\sim} N(0, 1) \quad (z\tt{-test}) \]
+
+
+\underline{Case 2}: $\sigma^2$ known, $d_1 > 1$:\\
+
+Reject for large
+\[ \norm{Z_1}^2/\sigma^2 \sim \chi_{d_1}^2 \quad (\chi^2\tt{-test}) \]
+
+\underline{Case 3}: $\sigma^2$ unknown, $d_1 = 1$:\\
+
+Condition on $Z_0$: Since $\norm{Z}^2 = \norm{Z_1}^2 + \norm{Z_0}^2 + \norm{Z_r}^2$, conditioning on $(Z_0, \norm{Z}^2)$ is the same as conditioning on $(Z_0, \norm{Z_1}^2 + \norm{Z_r}^2)$. Since $Z_0 \perp\!\!\!\perp Z_1$, ignore $Z_0$ and reject for (large/small/extreme) $Z_1$
+\begin{align*}
+    &\iff \tt{Reject for large } Z_1/\sqrt{Z_1^2 + \norm{Z_r}^2}\\
+    &\iff \tt{Reject for large } \frac{Z_1}{\sqrt{\norm{Z_r}^2/(n - d)}} \overset{H_0}{\sim} t_{d_r} \quad (t\tt{-test})
+\end{align*}

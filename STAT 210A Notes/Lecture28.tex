@@ -1,0 +1,120 @@
+\tocsection{\textbf{12/3/26 Lecture 28:} Asymptotics of the MLE}
+
+Suppose we have a generic model with densities $p_{\theta}$ with respect to a dominating measure $\mu$. Recall
+\[ \hat{\theta}_{\tt{MLE}} = \operatorname*{argmax}_{\theta \in \Theta} p_{\theta}(X) = \operatorname*{argmax}_{\theta \in \Theta} \ell(\theta; X) \]
+
+\begin{example}{\textbf{Example:} Exponential Families}
+    Let $p_{\eta}(x) = e^{\eta'T(x) - A(\eta)}h(x)$. Then,
+    \[ \ell(\eta; X) = \eta'T(X) - A(\eta) + \log h(X) \]
+    % FIXED: page says "To find the log likelihood, find the score and set it equal to 0"; it's maximizing the log likelihood.
+    To maximize the log likelihood, find the score and set it equal to $0$:
+    \[ \nabla_{\eta}\ell(\eta; X) = T(X) - \nabla A(\eta) = T(X) - \E_{\eta}[T(X)] \]
+    So $\hat{\eta}_{\tt{MLE}}$ is such that $T(X) = \E_{\hat{\eta}_{\tt{MLE}}}[T(X)]$ (so it is the MOM estimator!).\\
+
+    % NOTE (check): negative definite needs Var_eta(T) positive definite, i.e. a full rank family. This gives uniqueness of a solution; a solution can fail to exist (e.g. Binom(n, p) in its natural parameter with X = 0 or X = n, where T(X) is on the boundary of the convex support).
+    Note that this is unique, as
+    \[ \nabla_{\eta}^2\ell(\eta; X) = -\nabla^2A(\eta) = -\Var_{\eta}(T(X)) \]
+    which is negative definite.
+\end{example}
+
+\begin{example}{\textbf{Example:} i.i.d.\ Exponential Family}
+    Suppose $X_1, \ldots, X_n \iidsim p_{\eta}(x) = e^{\eta'T(x) - A(\eta)}h(x)$. Then, by the same calculations above, we just want to solve
+    \begin{align*}
+        \sum T(X_i) &= n\E_{\eta}[T(X)]\\
+        \implies \overline{T}(X) &= \E_{\eta}[T]
+    \end{align*}
+    for $\eta$.\\
+
+    % NOTE (check): what's needed is that the inverse is continuous: then T-bar -> E_{eta_0} T by the LLN and the continuous mapping theorem give eta-hat = psi^{-1}(T-bar) -> psi^{-1}(psi(eta_0)) = eta_0. psi = grad A has positive definite derivative Var_eta(T), so its inverse is smooth by the inverse function theorem.
+    It can be shown also that the MLE is consistent, using that $\psi(\eta) = \E_{\eta}[T]$ is invertible in $\eta$, so it has an inverse.
+\end{example}
+
+\subsection*{General ``Smooth'' Parameter Setting}
+\sectionspace
+
+Suppose $X_1, \ldots, X_n \iidsim p_{\theta}(x)$, $\theta \in \Theta \subseteq \R^d$, and suppose $p_{\theta}(x)$ has $2$ integrable derivatives in $\theta$. Let
+\[ \ell_1(\theta; X_i) = \log p_{\theta}(X_i) \quand \ell_n(\theta; X) = \sum_{i = 1}^{n} \ell_1(\theta; X_i) \]
+Recall
+\[ J_1(\theta) = \Var_{\theta}(\nabla\ell_1(\theta; X_i)) = -\E_{\theta}[\nabla^2\ell_1(\theta; X_i)] \]
+and $J_n(\theta) = nJ_1(\theta)$.
+
+\begin{definition}[\textbf{Definition 28.1:} Asymptotic Efficiency]
+    % NOTE (check): the second line follows from the first by the delta method.
+    We say an estimator $\hat{\theta}_n$ is \emph{asymptotically efficient} if
+    \[ \sqrt{n}(\hat{\theta}_n - \theta) \Rightarrow N(0, J_1(\theta)^{-1}) \]
+    and likewise,
+    \[ \sqrt{n}(g(\hat{\theta}_n) - g(\theta)) \Rightarrow N(0, \nabla g(\theta)'J_1(\theta)^{-1}\nabla g(\theta)) \]
+\end{definition}
+
+Under mild conditions, the MLE is asymptotically efficient, which implies, given any problem with large $n$, the MLE does pretty well.\\
+
+Assume $\theta_0$ is the true value for $\theta$ (so $X \sim P_{\theta_0}$). Recall that $\nabla\ell_1(\theta_0; X_i) \iidsim (0, J_1(\theta_0))$, so
+\[ \frac{1}{\sqrt{n}}\nabla\ell_n(\theta_0; X) \overset{P_{\theta_0}}{\Rightarrow} N(0, J_1(\theta_0)) \]
+by the CLT. Then, by the LLN,
+\[ \frac{1}{n}\nabla^2\ell_n(\theta_0; X) \xrightarrow{P} -J_1(\theta_0) \]
+
+% The heading word after "Proof idea of" is hard to read on the page; what's sketched is the asymptotic normality (efficiency) of the MLE, given consistency.
+\textbf{Proof idea of efficiency:}
+% NOTE (check): theta-tilde_n is between theta-hat_n and theta_0. For d > 1 the mean value theorem holds row by row, with a different theta-tilde for each row of the Hessian; that's fine for the argument.
+\[ 0 = \nabla\ell_n(\hat{\theta}_n; X) = \nabla\ell_n(\theta_0) + \nabla^2\ell_n(\tilde{\theta}_n)(\hat{\theta}_n - \theta_0) \]
+for some $\tilde{\theta}_n$ between $\hat{\theta}_n$ and $\theta_0$. Then,
+\begin{align*}
+    (\hat{\theta}_n - \theta_0) &= -(\nabla^2\ell_n(\tilde{\theta}_n))^{-1}\nabla\ell_n(\theta_0)\\
+    \implies \sqrt{n}(\hat{\theta}_n - \theta_0) &= -\left(\frac{1}{n}\nabla^2\ell_n(\tilde{\theta}_n)\right)^{-1}\frac{1}{\sqrt{n}}\nabla\ell_n(\theta_0)
+\end{align*}
+% FIXED: page wants (1/n Hessian at theta-tilde_n)^{-1} ->P J(theta_0)^{-1}; it's -J_1(theta_0)^{-1}, since (1/n) times the Hessian goes to -J_1(theta_0).
+% FIXED: the limit on the page is N_d(0, J(theta_0)); with the sandwich J_1^{-1} J_1 J_1^{-1} it's N_d(0, J_1(theta_0)^{-1}), matching Definition 28.1.
+% NOTE (check): theta-tilde_n ->P theta_0 follows from consistency of theta-hat_n (it's squeezed between theta-hat_n and theta_0). Getting from that to (1/n) Hessian at theta-tilde_n ->P -J_1(theta_0) also needs a little more than the pointwise LLN, e.g. the Hessian being continuous in theta with a local integrable bound (these are the "mild conditions"). The rest is Slutsky.
+Now, as $\frac{1}{\sqrt{n}}\nabla\ell_n(\theta_0) \xrightarrow{d} N_d(0, J_1(\theta_0))$, we want to say
+\[ \left(\frac{1}{n}\nabla^2\ell_n(\tilde{\theta}_n)\right)^{-1} \xrightarrow{P} -J_1(\theta_0)^{-1} \]
+so to do this, we need to argue $\tilde{\theta}_n \xrightarrow{P} \theta_0$. Once we argue this, though,
+\[ \sqrt{n}(\hat{\theta}_n - \theta_0) \Rightarrow N_d(0, J_1(\theta_0)^{-1}) \]
+
+\subsection*{Asymptotic Picture for $d = 1$}
+\sectionspace
+
+% FIXED: page expands around theta_n in the first term and has coefficient 1/n on the second; the expansion is at theta_0 (that's where the score is N(0, n J_1(theta_0))), and the second-order Taylor coefficient is 1/2.
+Consider the quadratic approximation
+\[ \ell_n(\theta) - \ell_n(\theta_0) \approx \underbrace{\dot{\ell}_n(\theta_0)}_{\approx N(0, nJ_1(\theta_0))}(\theta - \theta_0) + \frac{1}{2}\underbrace{\ddot{\ell}_n(\theta_0)}_{\approx -nJ_1(\theta_0)}(\theta - \theta_0)^2 \]
+
+\subsection*{Consistency}
+\sectionspace
+
+$X_1, \ldots, X_n \iidsim P_{\theta_0}$, $\hat{\theta}_n \in \operatorname*{argmax}_{\theta \in \Theta} \ell_n(\theta)$.\\
+
+\textbf{Q:} Does $\hat{\theta}_n \xrightarrow{P} \theta_0$?\\
+
+Recall the KL divergence
+\[ D_{KL}(\theta_0 \,\|\, \theta) = \E_{\theta_0}\log\frac{p_{\theta_0}(X_i)}{p_{\theta}(X_i)} \]
+Note
+% FIXED: the integral on the page is against p_theta(x) d mu; the expectation is under theta_0, so it's p_{theta_0}(x) d mu.
+% NOTE (check): the first <= is Jensen (log is concave). The second: the integral is over {p_{theta_0} > 0}, so it's the integral of p_theta over that set, which is <= 1. So D_KL >= 0.
+\begin{align*}
+    -D_{KL}(\theta_0 \,\|\, \theta) &= \E_{\theta_0}[\ell_1(\theta; X_i) - \ell_1(\theta_0; X_i)]\\
+    &= \frac{1}{n}\E_{\theta_0}(\ell_n(\theta; X) - \ell_n(\theta_0; X))\\
+    &= \E_{\theta_0}\log\frac{p_{\theta}(X_i)}{p_{\theta_0}(X_i)} \leq \log\E_{\theta_0}\frac{p_{\theta}(X_i)}{p_{\theta_0}(X_i)}\\
+    &= \log\int \frac{p_{\theta}(x)}{p_{\theta_0}(x)}p_{\theta_0}(x)\, d\mu\\
+    &\leq \log 1\\
+    &= 0
+\end{align*}
+% NOTE (check): the page stops here. The idea for consistency: by the LLN, (1/n)(l_n(theta) - l_n(theta_0)) -> -D_KL(theta_0 || theta) for each theta, and this limit is maximized exactly at theta_0 (uniquely, if the model is identifiable). With the convergence uniform in theta (e.g. Theta compact and some continuity), the maximizer theta-hat_n of the left side converges to theta_0.
+
+\subsection*{Wald Approach}
+\sectionspace
+
+% FIXED: page defines J-hat_n = -grad l_n(theta-hat_n); the observed information is minus the Hessian, -grad^2 l_n(theta-hat_n) (the gradient is 0 at the MLE).
+Now, $\hat{\theta}_n \approx N_d(\theta_0, J_n(\theta_0)^{-1})$, and if we let $\hat{J}_n = -\nabla^2\ell_n(\hat{\theta}_n) \approx J_n(\theta_0)$, then we can say
+\[ \hat{\theta}_n \approx N_d(\theta_0, \hat{J}_n^{-1}) \]
+This is useful since we can form confidence intervals
+% FIXED: page has (J-hat_n^{-1})_{jj} z_{alpha/2}; the standard error is the square root of the variance (J-hat_n^{-1})_{jj}.
+\[ C_j = \hat{\theta}_{nj} \pm \sqrt{(\hat{J}_n^{-1})_{jj}}\, z_{\alpha/2} \]
+
+\subsection*{3 Tests Based on Asymptotics}
+\sectionspace
+
+% The three headings below are left blank on the page.
+\textbf{Wald Test:}\\
+
+\textbf{Score Test:}\\
+
+\textbf{Generalized LRT:}
