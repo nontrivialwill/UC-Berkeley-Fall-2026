@@ -29,7 +29,7 @@ Here's a final example. Let $f_{n}(x) = \frac{1}{n}\chi_{[0, n]}$. Then, $\int f
     and as $f_n \geq \sum_{j = 1}^{N} (1 - \epsilon)a_j\chi_{A_{j, n}}$ for all $n$,  we see that
     \[ \int f_n d\mu \geq \sum_{j = 1}^{N} (1 - \epsilon)a_j\mu(A_{j, n}) \]
     Taking limits as $n \to \infty$, we see that
-    \[ \lim_{n \to \infty} f_n d\mu \geq \sum_{j = 1}^{N} (1 - \epsilon)a_j\mu(A_j) = (1 - \epsilon)\int s d\mu \]
+    \[ \lim_{n \to \infty} \int f_n d\mu \geq \sum_{j = 1}^{N} (1 - \epsilon)a_j\mu(A_j) = (1 - \epsilon)\int s d\mu \]
     Thus, taking $\epsilon \to 0$, we have that
     \[ \lim_{n \to \infty} \int f_n d\mu \geq \int s d\mu \]
     which was to be shown.

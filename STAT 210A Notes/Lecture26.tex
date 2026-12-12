@@ -1,13 +1,12 @@
 \tocsection{\textbf{11/24/26 Lecture 26:} Intervals for the Canonical Model and the General Linear Model}
 
-% FIXED: page heading reads "Case 4: sigma^2, d_1 >= 1"; added "unknown" (the F-test is the unknown-variance version of Case 2, continuing the cases from Lecture 25).
+
 \underline{Case 4}: $\sigma^2$ unknown, $d_1 \geq 1$:\\
 
-% FIXED: page has ||Z_r^2|| in the denominator; it's ||Z_r||^2.
-% NOTE (check): here d = d_0 + d_1 and d_r = n - d, as in Lecture 25. "Suitably large" means large given (Z_0, ||Z||^2), and the F-statistic is monotone in that, which is why the two are equivalent.
-Reject for suitably large $\norm{Z_1}^2$
+
+Reject for conditionally large $\norm{Z_1}^2$
 \[ \iff \tt{Reject for large } \frac{\norm{Z_1}^2/d_1}{\norm{Z_r}^2/(n - d)} \overset{H_0}{\sim} F_{d_1, n - d} \quad (F\tt{-test}) \]
-% FIXED: page has Var(sigma^2-hat) = 2 sigma^2/(n - d); it's 2 sigma^4/(n - d), since Var((sigma^2/d_r) chi^2_{d_r}) = (sigma^4/d_r^2)(2 d_r).
+
 Here, $\hat{\sigma}^2 := \norm{Z_r}^2/d_r \sim \frac{\sigma^2}{d_r}\chi_{n - d}^2$, so it functions as an estimate of $\sigma^2$:
 \[ \E[\hat{\sigma}^2] = \sigma^2 \quand \Var(\hat{\sigma}^2) = \frac{2\sigma^4}{n - d} \]
 
@@ -20,13 +19,13 @@ Thus, the tests we have are
 \subsection*{Intervals for the Canonical Model}
 \sectionspace
 
-% FIXED: page has mu_1^0 in R^d; mu_1 lives in R^{d_1}.
+
 How do we test $H_0 \col \mu_1 = \mu_1^0 \in \R^{d_1}$?\\
 
-% FIXED: page says "this is okay if mu_1 = 0, but if mu_1 != 0"; it's the null value mu_1^0 that matters here.
+
 \textbf{Problem:} $\mu_1$ is not a natural parameter, $\frac{\mu_1}{\sigma^2}$ is. This is okay if $\mu_1^0 = 0$, but if $\mu_1^0 \neq 0$, what do we do?\\
 
-% FIXED: page has N_d; the vector is n-dimensional, so it's N_n.
+
 \textbf{Translation problem:}
 \[ \begin{pmatrix} Z_0 \\ Z_1 - \mu_1^0 \\ Z_r \end{pmatrix} \sim N_n\left(\begin{pmatrix} \mu_0 \\ \mu_1 - \mu_1^0 \\ 0 \end{pmatrix}, \sigma^2I_n\right) \quad \leftarrow \tt{Canonical Linear Model} \]
 Now, do the tests above with $Z_1 - \mu_1^0$ replacing $Z_1$!\\
@@ -39,12 +38,11 @@ Now, do the tests above with $Z_1 - \mu_1^0$ replacing $Z_1$!\\
 \underline{$d_1 = 1$, $\sigma^2$ unknown}:
 \[ \frac{Z_1 - \mu_1}{\hat{\sigma}} \sim t_{n - d} \rightsquigarrow Z_1 \pm \hat{\sigma}t_{n - d}(\alpha/2) \]
 
-% FIXED: page has ||Z_1 - mu_1||/sigma ~ chi^2_{d_1}; the norm and sigma are squared.
-% NOTE (check): B_1(0) is the closed unit ball in R^{d_1} and c_{chi^2}(alpha) is the upper-alpha quantile of chi^2_{d_1}: ||Z_1 - mu_1||^2/sigma^2 <= c gives a ball of radius sigma sqrt(c) around Z_1.
+
 \underline{$d_1 \geq 1$, $\sigma^2$ known}:
 \[ \frac{\norm{Z_1 - \mu_1}^2}{\sigma^2} \sim \chi_{d_1}^2 \rightsquigarrow Z_1 + \sigma\sqrt{c_{\chi^2}(\alpha)}B_1(0) \]
 
-% FIXED: page has (||Z_1 - mu_1||/d_1)/sigma-hat ~ F; the norm and sigma-hat are squared. Also the radius is missing a d_1: ||Z_1 - mu_1||^2 <= d_1 sigma-hat^2 c_F(alpha) gives radius sigma-hat sqrt(d_1 c_F(alpha)).
+
 \underline{$d_1 \geq 1$, $\sigma^2$ unknown}:
 \[ \frac{\norm{Z_1 - \mu_1}^2/d_1}{\hat{\sigma}^2} \sim F_{d_1, n - d} \rightsquigarrow Z_1 + \hat{\sigma}\sqrt{d_1c_F(\alpha)}B_1(0) \]
 
@@ -66,7 +64,7 @@ Test $\theta \in \Theta_0$ vs.\ $\theta \in \Theta \setminus \Theta_0$, where $\
 \end{itemize}
 $Q_0$ is the ``useless vectors'', $Q_1$ are the useful ones, and $Q_r$ is the rest.\\
 
-% NOTE (check): Q_r'theta = 0 because theta is in Theta, which is orthogonal to the columns of Q_r. Given theta in Theta, Q_1'theta = 0 iff theta has no component in Theta cap Theta_0^perp, i.e. theta is in Theta_0.
+
 Now,
 \[ Z = Q'Y \sim N_n\left(\begin{pmatrix} Q_0'\theta \\ Q_1'\theta \\ 0 \end{pmatrix}, \sigma^2I_n\right) \]
 \[ H_0 \col Q_1'\theta = 0 \iff \theta \in \Theta_0 \]
@@ -75,19 +73,19 @@ Now, we just do the $z$, $\chi^2$, $t$, or $F$-test as appropriate!
 \begin{example}{\textbf{Example:} Linear Regression}
     $x_i \in \R^d$ fixed. Let
     \[ Y_i = x_i'\beta + \epsilon_i, \quad \epsilon_i \iidsim N(0, \sigma^2) \]
-    % FIXED: page has Y ~ N_d(X beta, sigma^2 I_n); Y is n-dimensional, so it's N_n.
+   
     Then, $Y \sim N_n(X\beta, \sigma^2I_n)$, where
     \[ X = \begin{pmatrix} \text{---} & x_1' & \text{---} \\ & \vdots & \\ \text{---} & x_n' & \text{---} \end{pmatrix} \in \R^{n \times d} =: \begin{pmatrix} | & & | \\ X_1 & \cdots & X_d \\ | & & | \end{pmatrix} \]
     Assume $X$ has full column rank (WLOG since we can remove redundancies).\\
 
     Now, $\theta = X\beta \in \Theta = \tt{Span}(X_1, \ldots, X_d)$ (``model space'').\\
 
-    % FIXED: page has Theta_0 = Span(X_{d+1}, ..., X_d); it's Span(X_{d_1+1}, ..., X_d) (the columns whose coefficients aren't set to 0).
+
     Suppose we want to test $H_0 \col \beta_1 = \cdots = \beta_{d_1} = 0$ ($1 \leq d_1 \leq d$)
     \[ \implies H_0 \iff \theta \in \Theta_0 = \tt{Span}(X_{d_1 + 1}, \ldots, X_d) \quad (\tt{``null model space''}) \]
     (or $\{0\}$ if $d_1 = d$).\\
 
-    % FIXED: page has Q_r as an OB for R^n cap Theta_0; it's R^n cap Theta^perp, as in the setup above.
+   
     Now, rotate to the canonical basis!
     \begin{itemize}
         \item $Q_0$: OB for $\Theta_0$
@@ -95,11 +93,11 @@ Now, we just do the $z$, $\chi^2$, $t$, or $F$-test as appropriate!
         \item $Q_r$: OB for $\R^n \cap \Theta^{\perp}$
     \end{itemize}
     Then, we do our tests ($z$, $t$, $\chi^2$, $F$). For example, we have
-    % NOTE (check): the t-statistic is for d_1 = 1, where Q_1 is the single column q_1.
+
     \[ F\tt{-stat}: \frac{\norm{Q_1'Y}^2/d_1}{\norm{Q_r'Y}^2/(n - d)}, \quad t\tt{-stat}: q_1'Y\Big/\sqrt{\norm{Q_r'Y}^2/(n - d)} \]
     We want some more explicit expressions. Recall that
     \[ \hat{\beta}_{\tt{OLS}} = \operatorname*{argmin}_{\beta} \norm{Y - X\beta}^2 = (X'X)^{-1}X'Y \]
-    % NOTE (check): the third equality uses that X beta-hat_OLS = Proj_Theta(Y) (OLS is the orthogonal projection onto the column space of X).
+   
     Thus,
     \begin{align*}
         \norm{Z_r}^2 &= \norm{Q_r'Y}^2\\
@@ -110,7 +108,7 @@ Now, we just do the $z$, $\chi^2$, $t$, or $F$-test as appropriate!
     \end{align*}
     We call $n - d$ the \emph{residual degrees of freedom}.\\
 
-    % NOTE (check): the columns of [Q_1 Q_r] are an orthonormal basis of Theta_0^perp, which is why this is the projection onto Theta_0^perp, i.e. the RSS of the null model.
+  
     Now,
     \begin{align*}
         \norm{Z_1}^2 + \norm{Z_r}^2 &= \norm{[Q_1\ Q_r]'Y}^2\\
@@ -132,14 +130,13 @@ Now, we just do the $z$, $\chi^2$, $t$, or $F$-test as appropriate!
         &= [X_{1\perp}\ X_0]\begin{pmatrix} \beta_1 \\ \delta \end{pmatrix}
     \end{align*}
     Why is this useful? The OLS solution in the new parametrization is
-    % NOTE (check): the matrix is block diagonal because X_{1 perp} is orthogonal to the columns of X_0. The beta_1 coefficient is the same in both parametrizations, so beta-hat_1 here is the usual OLS coefficient (this is the Frisch-Waugh-Lovell theorem).
+
     \begin{align*}
         \begin{pmatrix} \hat{\beta}_1 \\ \hat{\delta} \end{pmatrix} &= ([X_{1\perp}\ X_0]'[X_{1\perp}\ X_0])^{-1}[X_{1\perp}\ X_0]'Y\\
         &= \begin{bmatrix} X_{1\perp}'X_{1\perp} & 0 \\ 0 & X_0'X_0 \end{bmatrix}^{-1}\begin{pmatrix} X_{1\perp}'Y \\ X_0'Y \end{pmatrix} = \begin{pmatrix} X_{1\perp}'Y/\norm{X_{1\perp}}^2 \\ (X_0'X_0)^{-1}X_0'Y \end{pmatrix}
     \end{align*}
     so
     \[ \hat{\beta}_1 = X_{1\perp}'Y/\norm{X_{1\perp}}^2, \quad \tt{s.e.}(\hat{\beta}_1) = \sqrt{\Var(\hat{\beta}_1)} = \sigma/\norm{X_{1\perp}} \]
-    % NOTE (check): q_1'Y = X_{1 perp}'Y/||X_{1 perp}|| = beta-hat_1 ||X_{1 perp}||, and sigma-hat = sqrt(RSS/(n - d)).
     so
     \[ t\tt{-stat}: \frac{q_1'Y}{\sqrt{\tt{RSS}/(n - d)}} = \frac{\hat{\beta}_1}{\hat{\sigma}/\norm{X_{1\perp}}} = \frac{\hat{\beta}_1}{\widehat{\tt{s.e.}}(\hat{\beta}_1)} \]
 \end{example}

@@ -1,5 +1,4 @@
-\tocsection{\textbf{11/17/26 Lecture 24:} Conditional Tests, Multiparameter Exponential Families, and Permutation Tests}
-
+\tocsection{\textbf{11/17/26 Lecture 24:} Conditional Tests}
 Recall that we have 2 ideas for testing with nuisance parameters: marginal testing or conditional testing.\\
 
 When we had $N \sim \tt{Pois}(10)$, $X \mid N = n \sim \Binom(n, \theta)$, $H_0 \col \theta \leq 1/2$, $H_1 \col \theta > 1/2$, the marginal test uses $X \sim \tt{Pois}(10 \cdot \theta)$ and rejects for large $X$, and the conditional test uses $X \mid N = n \sim \Binom(n, \theta)$ and rejects conditionally for large $X$.\\
@@ -58,7 +57,7 @@ If $s = 1$, we already know what to do!
     $\implies$ Condition on $(x + y)$ and reject for (conditionally on $x + y$) large $x$.
 \end{example}
 
-\begin{theorem}[\textbf{Theorem 24.1}]
+\begin{theorem}[\textbf{Theorem 24.1}: Constructing UMPU from Conditional Tests]
     Let $\cal{P}$ be a full rank exponential family with densities
     \[ p_{\theta, \lambda}(x) = e^{\theta T(x) + \lambda'U(x) - A(\theta, \lambda)}h(x) \]
     $\theta \in \R$, $\lambda \in \R^r$, $(\theta, \lambda) \in \Omega$ for $\Omega$ open, and $\theta_0$ possible (that is $(\theta_0, \lambda) \in \Omega$ for some $\lambda$). To test $H_0 \col \theta \leq \theta_0$ and $H_1 \col \theta > \theta_0$, there is a UMPU
