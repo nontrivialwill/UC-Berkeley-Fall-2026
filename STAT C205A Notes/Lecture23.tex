@@ -1,7 +1,6 @@
 \tocsection{\textbf{11/19/26 Lecture 23:} The Portmanteau Theorem and Coupling}
 
 \begin{theorem}[\textbf{Theorem 23.1:} Portmanteau Theorem, Alexandrov]
-
     For random elements $\xi, \xi_1, \xi_2, \ldots$ in a metric space $S$, these conditions are equivalent:
     \begin{enumerate}[label = (\roman*)]
         \item $\xi_n \xrightarrow{d} \xi$
@@ -12,7 +11,6 @@
     A set $B \in \cal{B}(S)$ with $\xi \notin \partial B$ a.s.\ is often called a \emph{$\xi$-continuity set}.
 \end{theorem}
 \begin{proof}{Proof:}
-   
     Assume (i) and let $G \subseteq S$ be open. Letting $f$ be continuous such that $0 \leq f \leq 1_G$, we see
     \[ \mathbb{E}[f(\xi_n)] \leq P\{\xi_n \in G\} \]
     So taking liminf, we see that $\mathbb{E}[f(\xi)] \leq \liminf P\{\xi_n \in G\}$, and taking $f \uparrow 1_G$, we get our inequality.\\
@@ -54,7 +52,6 @@
 \end{proof}
 
 \begin{theorem}[\textbf{Theorem 23.2:} Continuous Mapping Theorem]
-   
     For any metric spaces $S, T$, let $\xi, \xi_1, \xi_2, \ldots$ be random elements in $S$ with $\xi_n \xrightarrow{d} \xi$, and consider measurable maps $f, f_1, f_2, \ldots : S \to T$ and a measurable set $C \subseteq S$ such that $\xi \in C$ a.s.\ and $f_n(s_n) \to f(s)$ for all $s_n \to s \in C$. Then,
     \[ f_n(\xi_n) \xrightarrow{d} f(\xi) \]
 \end{theorem}
@@ -63,7 +60,6 @@
     Let $\xi, \xi_1, \xi_2, \ldots$ be random elements in a separable metric space $(S, \rho)$ such that $\xi_n \xrightarrow{d} \xi$. Then, there exists a probability space with some random elements $\eta \overset{d}{=} \xi$ and $\eta_n \overset{d}{=} \xi_n$, $n \in \N$, such that $\eta_n \to \eta$ a.s.
 \end{theorem}
 \begin{proof}{Proof:}
-    
     Assume $S = \{1, \ldots, m\}$, and let $p_k = P\{\xi = k\}$ and $p_k^n = P\{\xi_n = k\}$. Since $\xi_n \xrightarrow{d} \xi$, $p_k^n \to p_k$.\\
 
    

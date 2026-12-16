@@ -8,8 +8,7 @@
 
 This implies that polynomials are dense in $C([0, 1])$. Even smooth compactly supported $f$, which is never a polynomial, can be approximated! This is surprising because Taylor polynomials at points outside the support are identically $0$.
 
-\begin{definition}[\textbf{Definition 37.2:} Convolution]
-    
+\begin{definition}[\textbf{Definition 37.2:} Convolution] 
     Given $f, g$ measurable on $\R$, the \emph{convolution} $f * g$ is given by
     \[ (f * g)(x) := \int_{\R} f(y)g(x - y)\, dy \]
     when the integral exists. It can be shown by a change of variables that $f * g = g * f$.
@@ -31,12 +30,10 @@ Our idea is to convolve with functions that look like the Dirac delta. First, so
 In a sense, the sequence $g_n$ approximates the Dirac delta.
 
 \begin{lemma}[\textbf{Lemma 37.4}]
-
     Let $\{g_n\}_{n = 1}^{\infty}$ be an approximate identity. Let $f : \R \to \R$ be continuous and supported on $[0, 1]$. Then,
     \[ \lim_{n \to \infty} \sup_{x \in [0, 1]} \abs{f(x) - (f * g_n)(x)} = 0 \]
 \end{lemma}
 \begin{proof}{Proof:}
-
     Since $\int_{\R} g_n\, dx = 1$, we can write
     \[ f(x) - (f * g_n)(x) = \int (f(x) - f(x - y))g_n(y)\, dy \]
    

@@ -1,7 +1,6 @@
 \tocsection{\textbf{11/17/26 Lecture 22:} The Strong Law of Large Numbers}
 
 \begin{lemma}[\textbf{Lemma 21.4:} Kronecker's Lemma]
-    
     If $\sum_n n^{-c}a_n$ converges for some $a_1, a_2, \ldots \in \R$ and $c > 0$, then
     \[ n^{-c}\sum_{k \leq n} a_k \to 0 \]
 \end{lemma}
@@ -23,14 +22,12 @@
     \[ n^{-c}\sum_{k \leq n} \xi_k \to 0 \quad \tt{a.s.} \]
 \end{lemma}
 \begin{proof}{Proof:}
-  .
     Apply Kronecker's lemma to the independent mean $0$ lemma from before.
 
     $\qed$
 \end{proof}
 
 \begin{theorem}[\textbf{Theorem 22.2:} Strong Law of Large Numbers]
-   
     Let $\xi, \xi_1, \xi_2, \ldots$ be i.i.d.\ random variables, and fix $p \in (0, 2)$. Then, $n^{-1/p}\sum_{k \leq n} \xi_k$ converges a.s.\ iff $\mathbb{E}\abs{\xi}^p < \infty$ and either $p \leq 1$ or $\mathbb{E}\xi = 0$. In that case, the limit equals $\mathbb{E}\xi$ for $p = 1$ and is otherwise $0$.
 \end{theorem}
 \begin{proof}{Proof:}

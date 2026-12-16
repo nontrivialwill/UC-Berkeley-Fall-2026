@@ -1,0 +1,126 @@
+\tocsection{\textbf{12/3/26 Lecture 25:} The Central Limit Theorem and the Lindeberg Condition}
+
+Suppose $\xi$ is a standard normal. Then,
+\[ P\{\xi \in A\} = \int_A \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\, dx \]
+It can be computed that
+\[ \mathbb{E}[e^{it\xi}] = e^{-t^2/2} \]
+
+\begin{lemma}[\textbf{Proposition 25.1:} Central Limit Theorem]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be i.i.d.\ random variables with $\mathbb{E}\xi = 0$ and $\mathbb{E}\xi^2 = 1$, and let $\zeta \sim N(0, 1)$. Then,
+    \[ n^{-1/2}\sum_{k \leq n} \xi_k \xrightarrow{d} \zeta \]
+\end{lemma}
+
+
+The idea is to prove that the characteristic function of the LHS converges pointwise to $e^{-t^2/2}$, the characteristic function of $\zeta$.\\
+
+
+Let $\varphi(t) = \mathbb{E}[e^{it\xi}]$. Recall that if $a\eta = a_1\eta_1 + \cdots + a_n\eta_n$, then the characteristic function of $a\eta$ is $t \mapsto \varphi_{\eta}(ta)$, where $\varphi_{\eta}$ is the characteristic function of $\eta$. Then, as the characteristic function of $(\xi_1, \ldots, \xi_n)$ is $(s_1, \ldots, s_n) \mapsto \varphi(s_1)\cdots\varphi(s_n)$, we need to show
+\[ \varphi\left(\frac{t}{\sqrt{n}}\right)^n \to e^{-t^2/2} \]
+
+Now, as $(1 + \frac{x}{n})^n \to e^x$, we will show $\varphi(t/\sqrt{n}) \approx (1 - \frac{t^2}{2n})$.
+
+\begin{lemma}[\textbf{Lemma 25.2:} Taylor Expansion]
+    Let $\varphi$ be the characteristic function of a random variable $\xi$ with $\mathbb{E}\abs{\xi}^n < \infty$. Then,
+    \[ \varphi(t) = \sum_{k = 0}^{n} \frac{(it)^k\mathbb{E}\xi^k}{k!} + o(t^n), \quad t \to 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Since $\abs{e^{it} - 1} \leq \abs{t}$ $\forall t \in \R$, it can be shown by DCT that
+    \[ \varphi^{(k)}(t) = \mathbb{E}(i\xi)^ke^{it\xi}, \quad t \in \R, \ 0 \leq k \leq n \]
+    using that
+    \begin{align*}
+        \frac{\varphi(t) - \varphi(0)}{t} &= \mathbb{E}\left[\frac{e^{it\xi} - 1}{t}\right]\\
+        &\Downarrow \quad t \to 0\\
+        \varphi'(0) &= \mathbb{E}[i\xi]
+    \end{align*}
+
+    In particular, $\varphi^{(k)}(0) = \mathbb{E}(i\xi)^k$ for $k \leq n$, so we use Taylor's formula.
+
+    $\qed$
+\end{proof}
+
+
+\vspace{16pt}
+\begin{proof}{Proof of the Central Limit Theorem:}
+    We see that the characteristic function of $n^{-1/2}S_n$ is
+    \[ \varphi_n(t) = (\varphi(n^{-1/2}t))^n = \left(1 - \frac{1}{2}t^2n^{-1} + o(n^{-1})\right)^n \to e^{-t^2/2} \]
+    where convergence holds as $n \to \infty$ for fixed $t$, which can be easily shown taking logs.
+
+    $\qed$
+\end{proof}
+
+\begin{definition}[\textbf{Definition 25.3:} Triangular Array]
+    A \emph{triangular array} of rowwise independent random variables is a collection
+    \[ \begin{matrix} \xi_{11} & \xi_{12} & \cdots & \xi_{1m(1)} \\ \xi_{21} & \xi_{22} & \cdots & \xi_{2m(2)} \\ \vdots & & & \end{matrix} \]
+    such that $\xi_{n1}, \ldots, \xi_{nm(n)}$ are independent $\forall n$.
+\end{definition}
+
+\begin{theorem}[\textbf{Theorem 25.4:} Gaussian Convergence under Classical Normalizations]
+    Let $(\xi_{nj})$ be a triangular array of rowwise independent random variables with mean $0$ and $\sum_j \mathbb{E}\xi_{nj}^2 \to 1$, and let $\xi$ be $N(0, 1)$. TFAE:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\sum_j \xi_{nj} \xrightarrow{d} \xi$ and $\sup_j \mathbb{E}\xi_{nj}^2 \to 0$ as $n \to \infty$
+        \item $\sum_j \mathbb{E}[\xi_{nj}^2 ; \abs{\xi_{nj}} > \epsilon] \to 0$ $\forall \epsilon > 0$ as $n \to \infty$
+    \end{enumerate}
+    where (ii) is called the \emph{Lindeberg condition}.
+\end{theorem}
+
+
+\textbf{Idea:} If $\zeta_{nk}$ is $N(0, \mathbb{E}[\xi_{nk}^2])$ and $\zeta_{n1}, \ldots, \zeta_{nm(n)}$ are independent, then the characteristic function of $\zeta_{n1} + \cdots + \zeta_{nm(n)}$ is $\psi_{n1}(t)\cdots\psi_{nm(n)}(t)$, where
+\[ \psi_{nk}(t) = \mathbb{E}[e^{it\zeta_{nk}}] = e^{-\frac{1}{2}t^2\mathbb{E}[\xi_{nk}^2]} \]
+so
+\[ \prod \psi_{nk}(t) = e^{-\sum \mathbb{E}[\xi_{nk}^2]t^2/2} \to e^{-t^2/2} \]
+Then, we want to show that if $\xi_{nk}$ has characteristic function $\varphi_{nk}(t)$, then $\prod_k \varphi_{nk}(t)$ is close to $\prod_k \psi_{nk}(t)$.
+
+\begin{lemma}[\textbf{Lemma 25.5:} Comparison of Products]
+    For any complex numbers $z_1, \ldots, z_n$ and $z_1', \ldots, z_n'$ of modulus $\leq 1$,
+    \[ \abs{\prod_k z_k - \prod_k z_k'} \leq \sum_k \abs{z_k - z_k'} \]
+\end{lemma}
+\begin{proof}{Proof:}
+    For $n = 2$,
+    \[ \abs{z_1z_2 - z_1'z_2'} \leq \abs{z_1z_2 - z_1'z_2} + \abs{z_1'z_2 - z_1'z_2'} \leq \abs{z_1 - z_1'} + \abs{z_2 - z_2'} \]
+    and the general result follows by induction.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 25.6:} Taylor Expansion]
+    For any $t \in \R$ and $n \in \Z_+$,
+    \[ \abs{e^{it} - \sum_{k = 0}^{n} \frac{(it)^k}{k!}} \leq \frac{2\abs{t}^n}{n!} \wedge \frac{\abs{t}^{n + 1}}{(n + 1)!} \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $h_n(t)$ denote the difference on the left. Then,
+    \[ h_n(t) = i\int_0^t h_{n - 1}(s)\, ds, \quad t > 0, \ n \in \Z_+ \]
+    Starting from $\abs{h_{-1}} \equiv 1$ and $\abs{h_0} \leq 2$, we see from induction that $\abs{h_{n - 1}(t)} \leq \abs{t}^n/n!$ and
+    \[ \abs{h_n(t)} \leq 2\abs{t}^n/n! \]
+    so the results hold.
+
+    $\qed$
+\end{proof}
+
+\vspace{16pt}
+\begin{proof}{Proof of Theorem 25.4, (ii) $\implies$ (i):}
+    Let $c_{nj} = \mathbb{E}\xi_{nj}^2$ and $c_n = \sum_j c_{nj}$. Note that for all $\epsilon > 0$,
+    \[ \sup_j c_{nj} \leq \epsilon^2 + \sup_j \mathbb{E}[\xi_{nj}^2 ; \abs{\xi_{nj}} > \epsilon] \leq \epsilon^2 + \sum_j \mathbb{E}[\xi_{nj}^2 ; \abs{\xi_{nj}} > \epsilon] \]
+    which goes to $\epsilon^2$ as $n \to \infty$. As $\epsilon$ is arbitrary, $\sup_j c_{nj} \to 0$.\\
+
+ 
+    Now, introduce some independent random variables $\zeta_{nj}$ with distributions $N(0, c_{nj})$. Note that $\zeta_n = \sum_j \zeta_{nj}$ is $N(0, c_n)$. Hence, $\zeta_n \xrightarrow{d} \xi \sim N(0, 1)$. Letting $\varphi_{nj}$ and $\psi_{nj}$ denote the characteristic functions of $\xi_{nj}$ and $\zeta_{nj}$ respectively, it remains to show
+   
+    \[ \prod_j \varphi_{nj} - \prod_j \psi_{nj} \to 0 \]
+    Using the inequalities above, for fixed $t \in \R$,
+   
+    \begin{align*}
+        \abs{\prod_j \varphi_{nj}(t) - \prod_j \psi_{nj}(t)} &\leq \sum_j \abs{\varphi_{nj}(t) - \psi_{nj}(t)}\\
+        &\leq \sum_j \abs{\varphi_{nj}(t) - 1 + \frac{1}{2}t^2c_{nj}} + \sum_j \abs{\psi_{nj}(t) - 1 + \frac{1}{2}t^2c_{nj}}\\
+        &\lesssim \sum_j \mathbb{E}\xi_{nj}^2(1 \wedge \abs{\xi_{nj}}) + \sum_j \mathbb{E}\zeta_{nj}^2(1 \wedge \abs{\zeta_{nj}})
+    \end{align*}
+  
+    For any $\epsilon > 0$,
+    \[ \sum_j \mathbb{E}\xi_{nj}^2(1 \wedge \abs{\xi_{nj}}) \leq \epsilon\sum_j c_{nj} + \sum_j \mathbb{E}[\xi_{nj}^2 ; \abs{\xi_{nj}} > \epsilon] \]
+    which tends to $0$ as $n \to \infty$ and $\epsilon \to 0$.\\
+
+  
+    Further, note that
+    \[ \sum_j \mathbb{E}\zeta_{nj}^2(1 \wedge \abs{\zeta_{nj}}) \leq \sum_j \mathbb{E}\abs{\zeta_{nj}}^3 = \sum_j c_{nj}^{3/2}\mathbb{E}\abs{\xi}^3 \lesssim c_n\sup_j c_{nj}^{1/2} \to 0 \]
+    since $\zeta_{nj} \overset{d}{=} c_{nj}^{1/2}\xi$.
+    $\qed$
+\end{proof}

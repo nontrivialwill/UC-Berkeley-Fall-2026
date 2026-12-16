@@ -520,6 +520,80 @@
     If $(S, \cal{S})$ is a measurable space, the symmetric sets $I \in \cal{S}^{\infty}$ form a sub-$\sigma$-field $\cal{I} \subseteq \cal{S}^{\infty}$, called the \emph{permutation invariant $\sigma$-field} in $S^{\infty}$.
 \end{definition}
 
+\begin{definition}[\textbf{Definition 17.6:} Convergence in Probability]
+    Given random elements $\xi$ and $\xi_1, \xi_2, \ldots$ in a metric space $(S, \rho)$, say that $\xi_n$ \emph{converges in probability} to $\xi$, written $\xi_n \xrightarrow{P} \xi$, if
+    \[ \lim_{n \to \infty} P\{\rho(\xi_n, \xi) > \epsilon\} = 0, \quad \epsilon > 0 \]
+\end{definition}
+By Chebyshev's inequality, this is equivalent to $\mathbb{E}[\rho(\xi_n, \xi) \wedge 1] \to 0$. This is because, for $\epsilon < 1$
+\[ P\{\rho(\xi_{n}, \xi) > \epsilon\} = P\{\rho(\xi_n, \xi) \wedge 1 > \epsilon\} \leq \frac{\bb{E}[\rho(\xi_{n}, \xi) \wedge 1]}{\epsilon} \]
+aso the LHS goes to zero as $\bb{E}[\rho(\xi_{n}, \xi) \wedge 1] \to 0$. Similarly, because
+\[ \bb{E}[\rho(\xi_n, \xi) \wedge 1] \leq \epsilon + P\{\rho(\xi_n, \xi) > \epsilon\} \]
+so taking $n \to \infty$, we see that $\lim_{n \to \infty} \bb{E}[\rho(\xi_n, \xi) \wedge 1] \leq \epsilon$ for all $\epsilon$.\\
+
+\begin{definition}[\textbf{Definition 18.1:} Cauchy in Probability]
+    Random elements $\xi_1, \xi_2, \ldots$ in a metric space $(S, \rho)$ are \emph{Cauchy in probability} if $\rho(\xi_m, \xi_n) \xrightarrow{P} 0$ as $m, n \to \infty$, in the sense that $\mathbb{E}[\rho(\xi_m, \xi_n) \wedge 1] \to 0$.
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.3:} Weak Convergence]
+    Consider probability measures $\mu$ and $\mu_1, \mu_2, \ldots$ on a metric space $(S, \rho)$ with Borel $\sigma$-field $\cal{S}$. Say that $\mu_n$ \emph{converges weakly} to $\mu$ (written $\mu_n \xrightarrow{w} \mu$) if
+    \[ \mu_n f \to \mu f \quad \tt{for any } f \in C_b(S) \]
+    where $C_b(S)$ is the set of bounded, continuous functions $f : S \to \R$.
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.4:} Convergence in Distribution]
+    If $\xi$ and $\xi_1, \xi_2, \ldots$ are random elements in $S$, say $\xi_n$ \emph{converges in distribution} to $\xi$ (written $\xi_n \xrightarrow{d} \xi$) if $\cal{L}(\xi_n) \xrightarrow{w} \cal{L}(\xi)$; that is,
+    \[ \mathbb{E}[f(\xi_n)] \to \mathbb{E}[f(\xi)] \quad \forall f \in C_b(S) \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.6:} Tightness]
+    A family of random vectors $\xi_t$, $t \in T$ in $\R^d$ is said to be \emph{tight} if
+    \[ \lim_{r \to \infty} \sup_{t \in T} P\{\abs{\xi_t} > r\} = 0 \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.9:} Uniform Integrability]
+    A family of random variables $\xi_t$, $t \in T$ is said to be \emph{uniformly integrable} if
+    \[ \lim_{r \to \infty} \sup_{t \in T} \mathbb{E}[\abs{\xi_t} ; \abs{\xi_t} > r] = 0 \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 24.1:} Characteristic Function and Laplace Transform]
+    Consider a random vector $\xi$ in $\R^d$ with distribution $\mu$. The associated \emph{characteristic function} $\widehat{\mu}$ is given by
+    \[ \widehat{\mu}(t) = \int e^{itx}\mu(dx) = \mathbb{E}e^{it\xi}, \quad t \in \R^d \]
+    where $tx$ is the dot product $t_1x_1 + \cdots + t_dx_d$.\\
+
+    For distributions $\mu$ on $\R_+^d$, it is often more convenient to consider the \emph{Laplace transform} $\tilde{\mu}$, given by
+    \[ \tilde{\mu}(u) = \int e^{-ux}\mu(dx) = \mathbb{E}e^{-u\xi}, \quad u \in \R_+^d \]
+
+    For distributions $\mu$ on $\Z_{+}$, it is often preferable to use the \emph{(probability) generating function} $\psi$, given by
+    \[ \psi(s) = \sum_{n \geq 0} s^nP(\xi = n) = \bb{E}s^{\xi}, \quad s \in [0, 1] \]
+\end{definition}
+
+
+
+
+Now, for any distribution $\mu$ on $\R^d$, the characteristic function $\varphi = \widehat{\mu}$ is uniformly continuous and
+\[ \abs{\varphi(t)} \leq \varphi(0) = 1 \]
+
+
+The characteristic function is also \emph{Hermitian} in the sense that
+\[ \varphi(-t) = \overline{\varphi(t)} \]
+where $\overline{\cdot}$ denotes complex conjugation.\\
+
+If $\xi$ has the characteristic function $\varphi$, then the linear combination $a\xi = a_1\xi_1 + \cdots + a_d\xi_d \in \R$ has characteristic function $t \mapsto \varphi(ta)$.\\
+
+
+Finally, if $\xi$ and $\eta$ are independent random vectors with characteristic functions $\varphi$ and $\psi$, then the characteristic function of the pair $(\xi, \eta)$ is given by the tensor product
+\[ \varphi \otimes \psi : (s, t) \mapsto \varphi(s)\psi(t) \]
+
+Also, $\xi + \eta$ has characteristic function $\varphi\psi$ as
+\[ \bb{E}[e^{it(\xi + \eta)}] = \bb{E}[e^{it\xi}e^{it\eta}] = \bb{E}[e^{it\xi}]\bb{E}[e^{it\eta}] = \phi(t)\psi(t) \]
+by independence. Note that this follow from above as $(s, t)(\xi, \eta) = s\xi + t\eta$. Also the characteristic function of the symmetrized variable $\xi - \xi'$ equals $\abs{\varphi}^2$. using the Hermitian property.
+
+\begin{definition}[\textbf{Definition 25.3:} Triangular Array]
+    A \emph{triangular array} of rowwise independent random variables is a collection
+    \[ \begin{matrix} \xi_{11} & \xi_{12} & \cdots & \xi_{1m(1)} \\ \xi_{21} & \xi_{22} & \cdots & \xi_{2m(2)} \\ \vdots & & & \end{matrix} \]
+    such that $\xi_{n1}, \ldots, \xi_{nm(n)}$ are independent $\forall n$.
+\end{definition}
+
 \tocsection{Theorems}
 
 \begin{theorem}[\textbf{Theorem 2.1: }Dynkin's $\pi$-$\lambda$ Theorem]
