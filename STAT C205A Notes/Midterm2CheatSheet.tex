@@ -1,0 +1,1043 @@
+\documentclass[10pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{bookmark}
+\usepackage{bm}
+\usepackage[justification = centering]{caption}
+\usepackage{changepage}
+\usepackage{color, soul}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[all]{hypcap}
+\usepackage[utf8]{inputenc}
+\usepackage{longtable}
+\usepackage[version=4]{mhchem}
+\usepackage{multicol}
+\usepackage{mathrsfs}
+\usepackage{pgfplots}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{tikz-cd}
+\usepackage{wrapfig}
+\usepackage[usenames,dvipsnames]{xcolor}
+
+% ---------- Header / Footer ----------
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[L]{STAT C205A: Probability Theory}
+    \fancyhead[R]{William Nguyen}
+    \fancyfoot[C]{\thepage}
+}
+
+\definecolor{pen}{HTML}{212120}
+\definecolor{theoremFont}{HTML}{030303}
+\definecolor{theoremBg}{HTML}{ffffff}
+\definecolor{exampleFont}{HTML}{000000}
+\definecolor{exampleBg}{HTML}{ffffff}
+\definecolor{definitionFont}{HTML}{000000}
+\definecolor{definitionBg}{HTML}{ffffff}
+\definecolor{proofBg}{HTML}{FEFDFB}
+\definecolor{proofFont}{HTML}{000000}
+\definecolor{solutionFont}{HTML}{000000}
+\definecolor{solutionBg}{HTML}{FFFBEF}
+\definecolor{remarkFont}{HTML}{000000}
+\definecolor{remarkBg}{HTML}{ECFAEB}
+
+
+\color{pen}
+
+\newtcolorbox{theoremBox}[1]{
+  enhanced,
+  skin=enhancedmiddle,
+  colback=theoremBg,
+  sharp corners = all,
+  boxrule=0pt,
+  arc=5pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  grow to left by=11pt,    
+  grow to right by=11pt,
+  frame hidden,
+  borderline west= {1mm}{0mm}{theoremFont},
+  fonttitle=\large\sffamily,
+  coltitle=theoremFont,
+  title={#1},
+  attach title to upper,
+  after title = {\\ \vspace{-8pt} \\}  
+}
+
+\newtcolorbox{definitionBox}[1]{
+  enhanced,
+  skin=enhancedmiddle,
+  colback=definitionBg,
+  sharp corners = all,
+  boxrule=0pt,
+  arc=5pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  grow to left by=11pt,    
+  grow to right by=11pt,
+  frame hidden,
+  borderline west= {1mm}{0mm}{definitionFont},
+  fonttitle=\large\sffamily,
+  coltitle=definitionFont,
+  title={#1},
+  attach title to upper,
+  after title = {\\ \vspace{-8pt} \\}  
+}
+
+\newtcolorbox{remarkBox}[1]{
+  enhanced,
+  skin=enhancedmiddle,
+  colback=remarkBg,
+  sharp corners = all,
+  boxrule=0pt,
+  arc=5pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  grow to left by=11pt,    
+  grow to right by=11pt,
+  frame hidden,
+  borderline west= {1mm}{0mm}{remarkFont},
+  fonttitle=\bfseries\large\sffamily,
+  coltitle=remarkFont,
+  title={#1},
+  attach title to upper,
+  after title = {\\ \vspace{-8pt} \\}  
+}
+
+\newtcolorbox{proofBox}[1]{
+  enhanced,
+  skin=enhancedmiddle,
+  colback=proofBg,
+  sharp corners = all,
+  boxrule=0pt,
+  arc=5pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  grow to left by=11pt,    
+  grow to right by=11pt,
+  frame hidden,
+  borderline west= {1mm}{0mm}{proofFont},
+  fonttitle=\bfseries\fontsize{11pt}{13pt}\selectfont\sffamily,
+  coltitle=proofFont,
+  title={#1},
+  attach title to upper,
+  after title = { },
+  breakable
+}
+
+\newtcolorbox{solutionBox}[1]{
+  enhanced,
+  skin=enhancedmiddle,
+  colback=solutionBg,
+  sharp corners = all,
+  boxrule=0pt,
+  arc=5pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  grow to left by=11pt,    
+  grow to right by=11pt,
+  frame hidden,
+  borderline west= {1mm}{0mm}{solutionFont},
+  fonttitle=\bfseries\fontsize{11pt}{13pt}\selectfont\sffamily,
+  coltitle=solutionFont,
+  title={#1},
+  attach title to upper,
+  after title = { },
+  breakable
+}
+
+\newtcolorbox{exampleBox}[1]{
+  enhanced,
+  skin=enhancedmiddle,
+  colback=exampleBg,
+  sharp corners = all,
+  boxrule=0pt,
+  arc=5pt,
+  left=8pt,
+  right=8pt,
+  top=8pt,
+  bottom=8pt,
+  grow to left by=11pt,    
+  grow to right by=11pt,
+  frame hidden,
+  borderline west= {1mm}{0mm}{exampleFont},
+  fonttitle=\large\sffamily,
+  coltitle=exampleFont,
+  title={#1},
+  attach title to upper,
+  after title = {\\ \vspace{-8pt} \\}  
+}
+
+\renewenvironment{proof}[1][]{\vspace{-16pt}\begin{proofBox}}{\end{proofBox}\vspace{4pt}}
+\newenvironment{solution}[1][]{\vspace{-16pt}\begin{solutionBox}}{\end{solutionBox}\vspace{4pt}}
+\newenvironment{theorem}[1][]{\boxsubsection{#1}\begin{theoremBox}{#1}}{\end{theoremBox}\vspace{4pt}}
+\newenvironment{definition}[1][]{\boxsubsection{#1}\begin{definitionBox}{#1}}{\end{definitionBox}\vspace{4pt}}
+\newenvironment{remark}[1][]{\begin{remarkBox}}{\end{remarkBox}\vspace{4pt}}
+\newenvironment{example}[1][]{\begin{exampleBox}}{\end{exampleBox}\vspace{4pt}}
+\newenvironment{lemma}[1][]{\begin{theoremBox}{#1}}{\end{theoremBox}\vspace{4pt}}
+
+\titleformat{\chapter}
+  [display]
+  {}
+  {\huge\bfseries Chapter \thechapter}
+  {1ex}
+  {\raggedright\Huge\bfseries}
+
+
+
+
+
+
+\hypersetup{
+    hypertexnames=false,
+    hidelinks
+}
+
+\pgfplotsset{compat=1.18}
+
+\pgfplotsset{
+    every axis/.style={
+        axis lines=middle,   % axes through the origin
+        ticks=none,          % no tick marks or numbers
+        xlabel={}, ylabel={}, % no axis labels
+        clip=true,          % allow plots beyond axes
+    },
+}
+
+
+\graphicspath{{./Images/}}
+\newcommand{\defcolor}{Goldenrod!35!white}
+\newcommand{\theoremcolor}{Cerulean!15!white}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\P}{\mathcal{P}}
+\newcommand{\lda}{\lambda}
+\newcommand{\norm}[1]{\lVert {#1} \rVert}
+\newcommand{\abs}[1]{\left\lvert {#1} \right\rvert}
+\newcommand{\dist}{\text{dist}}
+\newcommand{\proj}{\text{proj}}
+\newcommand{\Span}{\text{Span}}
+\newcommand{\brac}[1]{\left\langle {#1} \right\rangle}
+\newcommand{\Nul}{\text{Nul}\,}
+\newcommand{\Col}{\text{Col}\,}
+\newcommand{\Row}{\text{Row}\,}
+\newcommand{\rank}{\text{rank}\,}
+\newcommand{\quand}{\quad \text{and} \quad}
+\newcommand{\qqquad}{\qquad \qquad}
+\renewcommand{\div}{\mid}
+\newcommand{\ndiv}{\nmid}
+\renewcommand{\mod}[1]{\ (\text{mod } {#1})}
+\newcommand{\Rel}{\ R\ }
+\newcommand{\id}{\text{id}}
+\newcommand{\del}{\partial}
+\newcommand{\res}[1]{\left|_{#1}\right.}
+\newcommand{\col}{\, :\, }
+\newcommand{\codim}{\text{codim}\mkern1mu}
+\renewcommand{\H}{\mathbb{H}}
+\newcommand{\Int}{\text{Int}\mkern1mu}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\renewcommand{\cal}[1]{\mathcal{#1}}
+\newcommand{\bigtimes}{\mathop{\scalebox{1.5}{\raisebox{-0.2ex}{$\times$}}}}
+\newcommand{\floor}[1]{\lfloor {#1} \rfloor}
+\renewcommand{\tt}[1]{\text{#1}}
+\newcommand{\scr}[1]{\mathscr{#1}}
+\newcommand{\bb}[1]{\mathbb{#1}}
+
+
+\renewcommand\arraystretch{}
+
+\newcommand{\defspace}{\phantom{0} \vspace{0.2cm}\\}
+\newcommand{\sectionspace}{\vspace{0.2cm}}
+\newcommand{\chapterspace}{\vspace{2.4cm}}
+\renewcommand{\indent}{\hspace{0.4cm}}
+\newcommand{\exspace}{\vspace{0.6cm}}
+
+\newcommand{\tocchapter}[1]{\chapter{#1}}
+\newcommand{\tocsection}[1]{\section*{#1} \phantomsection \addcontentsline{toc}{section}{#1} \sectionspace}
+\newcommand{\tocsubsection}[1]{\subsection*{#1} \phantomsection \addcontentsline{toc}{subsection}{#1} \sectionspace}
+\newcommand{\tocsubsubsection}[1]{\subsubsection*{#1} \phantomsection \addcontentsline{toc}{subsubsection}{#1}}
+\newcommand{\boxsubsection}[1]{\phantomsection \addcontentsline{toc}{subsection}{#1}}
+\newcommand{\fig}[3]{\begin{figure}[H] \centering \includegraphics[scale = {#1}]{{#2}} \caption*{#3} \end{figure}}
+\renewcommand{\qed}{\hfill$\blacksquare$\\}
+\newcommand{\miniqed}{\hfill$\square$\\}
+\newcommand{\longline}{\noindent\makebox[\linewidth]{\rule{\paperwidth - 2in}{0.4pt}}\vspace{0.4cm}}
+\newcommand{\grid}[2]{\draw[step=1, gray!30] (-{#2},-{#1}) grid ({#2},{#1}); \filldraw (0, 0) circle (2pt);}
+\newcommand{\commutes}{\arrow[phantom]{ul}{\circlearrowleft}}
+\newcommand{\torus}[4]{\begin{scope}[shift = {(#1, #2)}, scale = {0.5*#3}, rotate = {#4}] \draw[thick] (-2, 0) to[out = 90, in = 180] (0, 1) to[out = 0, in = 90] (2, 0) to[out = -90, in = 0] (0, -1) to[out = 180, in = -90] cycle; \draw[thick] (-1, 0.1) to[out = -20, in = 200] (1, 0.1); \draw[thick] (-0.7, -0) to[out = 20, in = 160] (0.7, -0); \end{scope}}
+\newcommand{\sphere}[4]{\begin{scope}[shift = {(#1, #2)}, scale = {#3}, rotate = {#4}] \draw[thick] (0, 0) circle (1); \draw[thick] (-1, -0.03) to[out = -25, in = 205] (1, -0.03); \draw[thick, dotted] (-1, 0.03) to[out = 15, in = 165] (1, 0.03); \end{scope}}
+\newcommand{\transv}{\mathrel{\text{\tpitchfork}}}
+\makeatletter
+\newcommand{\tpitchfork}{%
+  \vbox{
+    \baselineskip\z@skip
+    \lineskip-.52ex
+    \lineskiplimit\maxdimen
+    \m@th
+    \ialign{##\crcr\hidewidth\smash{$-$}\hidewidth\crcr$\pitchfork$\crcr}
+  }%
+}
+\makeatother
+
+
+\let\vect\mathbf
+\let\cal\mathcal
+
+\titleformat*{\subsection}{%
+    \fontsize{14}{15}\bfseries%
+}
+\titleformat*{\section}{%
+    \fontsize{16}{19}\bfseries\filcenter%
+}
+
+\setlength{\parindent}{0px}
+\setcounter{tocdepth}{2}
+
+
+
+
+\begin{document}
+
+
+
+\newpage
+\pagenumbering{arabic}
+
+\clearpage
+\pagestyle{plain}
+
+\tocsection{Definitions}
+
+\begin{definition}[\textbf{Definition 17.6:} Convergence in Probability]
+    Given random elements $\xi$ and $\xi_1, \xi_2, \ldots$ in a metric space $(S, \rho)$, say that $\xi_n$ \emph{converges in probability} to $\xi$, written $\xi_n \xrightarrow{P} \xi$, if
+    \[ \lim_{n \to \infty} P\{\rho(\xi_n, \xi) > \epsilon\} = 0, \quad \epsilon > 0 \]
+\end{definition}
+By Chebyshev's inequality, this is equivalent to $\mathbb{E}[\rho(\xi_n, \xi) \wedge 1] \to 0$. This is because, for $\epsilon < 1$
+\[ P\{\rho(\xi_{n}, \xi) > \epsilon\} = P\{\rho(\xi_n, \xi) \wedge 1 > \epsilon\} \leq \frac{\bb{E}[\rho(\xi_{n}, \xi) \wedge 1]}{\epsilon} \]
+aso the LHS goes to zero as $\bb{E}[\rho(\xi_{n}, \xi) \wedge 1] \to 0$. Similarly, because
+\[ \bb{E}[\rho(\xi_n, \xi) \wedge 1] \leq \epsilon + P\{\rho(\xi_n, \xi) > \epsilon\} \]
+so taking $n \to \infty$, we see that $\lim_{n \to \infty} \bb{E}[\rho(\xi_n, \xi) \wedge 1] \leq \epsilon$ for all $\epsilon$.\\
+
+\begin{definition}[\textbf{Definition 18.1:} Cauchy in Probability]
+    Random elements $\xi_1, \xi_2, \ldots$ in a metric space $(S, \rho)$ are \emph{Cauchy in probability} if $\rho(\xi_m, \xi_n) \xrightarrow{P} 0$ as $m, n \to \infty$, in the sense that $\mathbb{E}[\rho(\xi_m, \xi_n) \wedge 1] \to 0$.
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.3:} Weak Convergence]
+    Consider probability measures $\mu$ and $\mu_1, \mu_2, \ldots$ on a metric space $(S, \rho)$ with Borel $\sigma$-field $\cal{S}$. Say that $\mu_n$ \emph{converges weakly} to $\mu$ (written $\mu_n \xrightarrow{w} \mu$) if
+    \[ \mu_n f \to \mu f \quad \tt{for any } f \in C_b(S) \]
+    where $C_b(S)$ is the set of bounded, continuous functions $f : S \to \R$.
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.4:} Convergence in Distribution]
+    If $\xi$ and $\xi_1, \xi_2, \ldots$ are random elements in $S$, say $\xi_n$ \emph{converges in distribution} to $\xi$ (written $\xi_n \xrightarrow{d} \xi$) if $\cal{L}(\xi_n) \xrightarrow{w} \cal{L}(\xi)$; that is,
+    \[ \mathbb{E}[f(\xi_n)] \to \mathbb{E}[f(\xi)] \quad \forall f \in C_b(S) \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.6:} Tightness]
+    A family of random vectors $\xi_t$, $t \in T$ in $\R^d$ is said to be \emph{tight} if
+    \[ \lim_{r \to \infty} \sup_{t \in T} P\{\abs{\xi_t} > r\} = 0 \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 18.9:} Uniform Integrability]
+    A family of random variables $\xi_t$, $t \in T$ is said to be \emph{uniformly integrable} if
+    \[ \lim_{r \to \infty} \sup_{t \in T} \mathbb{E}[\abs{\xi_t} ; \abs{\xi_t} > r] = 0 \]
+\end{definition}
+
+\begin{definition}[\textbf{Definition 24.1:} Characteristic Function and Laplace Transform]
+    Consider a random vector $\xi$ in $\R^d$ with distribution $\mu$. The associated \emph{characteristic function} $\widehat{\mu}$ is given by
+    \[ \widehat{\mu}(t) = \int e^{itx}\mu(dx) = \mathbb{E}e^{it\xi}, \quad t \in \R^d \]
+    where $tx$ is the dot product $t_1x_1 + \cdots + t_dx_d$.\\
+
+    For distributions $\mu$ on $\R_+^d$, it is often more convenient to consider the \emph{Laplace transform} $\tilde{\mu}$, given by
+    \[ \tilde{\mu}(u) = \int e^{-ux}\mu(dx) = \mathbb{E}e^{-u\xi}, \quad u \in \R_+^d \]
+
+    For distributions $\mu$ on $\Z_{+}$, it is often preferable to use the \emph{(probability) generating function} $\psi$, given by
+    \[ \psi(s) = \sum_{n \geq 0} s^nP(\xi = n) = \bb{E}s^{\xi}, \quad s \in [0, 1] \]
+\end{definition}
+
+
+
+
+Now, for any distribution $\mu$ on $\R^d$, the characteristic function $\varphi = \widehat{\mu}$ is uniformly continuous and
+\[ \abs{\varphi(t)} \leq \varphi(0) = 1 \]
+
+
+The characteristic function is also \emph{Hermitian} in the sense that
+\[ \varphi(-t) = \overline{\varphi(t)} \]
+where $\overline{\cdot}$ denotes complex conjugation.\\
+
+If $\xi$ has the characteristic function $\varphi$, then the linear combination $a\xi = a_1\xi_1 + \cdots + a_d\xi_d \in \R$ has characteristic function $t \mapsto \varphi(ta)$.\\
+
+
+Finally, if $\xi$ and $\eta$ are independent random vectors with characteristic functions $\varphi$ and $\psi$, then the characteristic function of the pair $(\xi, \eta)$ is given by the tensor product
+\[ \varphi \otimes \psi : (s, t) \mapsto \varphi(s)\psi(t) \]
+
+Also, $\xi + \eta$ has characteristic function $\varphi\psi$ as
+\[ \bb{E}[e^{it(\xi + \eta)}] = \bb{E}[e^{it\xi}e^{it\eta}] = \bb{E}[e^{it\xi}]\bb{E}[e^{it\eta}] = \phi(t)\psi(t) \]
+by independence. Note that this follow from above as $(s, t)(\xi, \eta) = s\xi + t\eta$. Also the characteristic function of the symmetrized variable $\xi - \xi'$ equals $\abs{\varphi}^2$. using the Hermitian property.
+
+\begin{definition}[\textbf{Definition 25.3:} Triangular Array]
+    A \emph{triangular array} of rowwise independent random variables is a collection
+    \[ \begin{matrix} \xi_{11} & \xi_{12} & \cdots & \xi_{1m(1)} \\ \xi_{21} & \xi_{22} & \cdots & \xi_{2m(2)} \\ \vdots & & & \end{matrix} \]
+    such that $\xi_{n1}, \ldots, \xi_{nm(n)}$ are independent $\forall n$.
+\end{definition}
+
+\tocsection{Theorems}
+
+\begin{theorem}[\textbf{Theorem 17.1:} Hewitt-Savage 0-1 Law]
+    If $\xi$ is an infinite sequence of i.i.d.\ random variables in $(S, \cal{S})$, and $\cal{I}$ is the permutation invariant $\sigma$-field in $\cal{S}^{\infty}$, then the $\sigma$-field $\xi^{-1}(\cal{I})$ is $P$-trivial.
+\end{theorem}
+\begin{proof}{Proof of Hewitt-Savage:}
+    Let $\mu = \cal{L}(\xi)$. Let $\cal{F}_n = \cal{S}^{n} \times S^{\infty}$ and note $\cal{I} \subseteq \cal{S}^{\infty} = \bigvee_{n} \cal{F}_n$. For any $I \in \cal{I}$, there exist $B_n \in \cal{S}^{n}$ so that $I_n = B_n \times S^{\infty}$ satisfies $\mu(I \triangle I_n) \to 0$.\\
+
+
+    Now, let $\tilde{I}_n = S^{n} \times B_n \times S^{\infty}$. By symmetry of $\mu$ and $I$, $\mu\tilde{I}_n = \mu I_n \to \mu I$. Then $\mu(I \triangle \tilde{I}_n) = \mu(I \triangle I_n) \to 0$. Then,
+    \[ \mu(I \triangle (I_n \cap \tilde{I}_n)) \leq \mu(I \triangle I_n) + \mu(I \triangle \tilde{I}_n) \to 0 \]
+    Since $I_n \perp\!\!\!\perp \tilde{I}_n$ under $\mu$,
+    \[ \mu I \leftarrow \mu(I_n \cap \tilde{I}_n) = (\mu I_n)(\mu\tilde{I}_n) \to (\mu I)^2 \]
+    so $\mu I = 0$ or $1$, so $P(\xi^{-1}(I)) = 0$ or $1$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 17.2:} Approximation]
+    Given $\sigma$-fields $\cal{F}_1 \subseteq \cal{F}_2 \subseteq \cdots$ and a set $A \in \bigvee_{n} \cal{F}_n$, there exist $A_1, A_2, \ldots \in \bigcup_{n} \cal{F}_n$ with $P(A \triangle A_n) \to 0$.
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $\cal{C} = \bigcup_{n} \cal{F}_n$ and let $\cal{D}$ denote the class of sets $A \in \bigvee_{n} \cal{F}_n$ with the property. $\cal{C}$ is a $\pi$-system and $\cal{D}$ is a $\lambda$-system, so $\bigvee_{n} \cal{F}_n \subseteq \cal{D}$.\\
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 17.3:} Random Walk]
+    Let $\xi_1, \xi_2, \ldots$ be i.i.d.\ non-degenerate random variables, and let $S_n = \xi_1 + \cdots + \xi_n$. Then,
+    \begin{enumerate}[label = (\roman*)]
+        \item $P\{S_n \in B \tt{ i.o.}\} = 0$ or $1$ for any $B \in \cal{B}$.
+        \item $\limsup_{n} S_n = \infty$ a.s.\ or $-\infty$ a.s.
+        \item $\limsup_{n}(\pm S_n) = \infty$ if the $\xi_n$ are symmetric; that is, $\xi_n \overset{d}{=} -\xi_n$.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}{Proof:}
+    \textbf{(i)} $\{S_n \in B \tt{ i.o.}\}$ is permutation invariant in the sense for HS.\\
+
+   
+    \textbf{(ii)} We know $\limsup_{n} S_n = c$ a.s.\ by HS and a.s.\ degeneracy. Then, as
+    \[ c = \limsup_{n} S_{n + 1} = \limsup_{n}(S_{n + 1} - \xi_1) + \xi_1 = c + \xi_1 \]
+    so if $\abs{c} < \infty$, then $\xi_1 = 0$ a.s., which contradicts non-degeneracy of $\xi_1$. Thus, $\abs{c} = \infty$.\\
+
+    \textbf{(iii)} We see
+    \[ c = \limsup_{n} S_n \geq \liminf_{n} S_n = -\limsup_{n}(-S_n) = -c \]
+    so $-c \leq c \in \{\pm\infty\}$, so $c = \infty$.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 17.4:} Borel-Cantelli]
+    Let $A_1, A_2, \ldots \in \cal{A}$. Then
+    \begin{enumerate}[label = (\roman*)]
+        \item $\sum_{n} PA_n < \infty$ implies $P\{A_n \tt{ i.o.}\} = 0$.
+        \item If the $A_n$ are independent, then $\sum_{n} PA_n = \infty \implies P\{A_n \tt{ i.o.}\} = 1$
+    \end{enumerate}
+\end{theorem}
+\begin{proof}{Proof:}
+    \textbf{(i)}
+    \[ \mathbb{E}\left(\sum_{n} 1_{A_n}\right) = \sum_{n} \mathbb{E}1_{A_n} = \sum_{n} PA_n < \infty \]
+    so $\sum_{n} 1_{A_n} < \infty$ almost surely. Thus, $P\{A_n \tt{ i.o.}\} = 0$.\\
+
+    \textbf{(ii)} Assume the $A_n$ are independent and $\sum_{n} PA_n = \infty$. Using that $1 - x \leq e^{-x}$ for all $x$,
+    \begin{align*}
+        P\left(\bigcup_{k \geq n} A_k\right) &= 1 - P\left(\bigcap_{k \geq n} A_k^{c}\right)\\
+        &= 1 - \prod_{k \geq n} PA_k^{c}\\
+        &= 1 - \prod_{k \geq n}(1 - PA_k)\\
+        &\geq 1 - \prod_{k \geq n} e^{-PA_k}\\
+        &= 1 - e^{-\sum_{k \geq n} PA_k} = 1 - e^{-\infty} = 1
+    \end{align*}
+    Hence, as $n \to \infty$,
+    \[ P\{A_n \tt{ i.o.}\} = \lim_{n \to \infty} P\left(\bigcup_{k \geq n} A_k\right) = 1 \]
+
+    $\qed$
+\end{proof}
+
+\begin{example}{\textbf{Example:} Independence is Needed}
+    Let $U \sim \tt{Unif}(0, 1)$ and $A_n = \{U \in (0, 1/n)\}$. Note we see $P(A_n) = 1/n$, so $\sum_{n} PA_n = \infty$, but $P\{A_n \tt{ i.o.}\} = 0$. Thus, independence is important.
+\end{example}
+
+\begin{theorem}[\textbf{Lemma 17.5:} Bienaym\'e-Chebyshev-Paley-Zygmund Inequality]
+    Let $\xi$ be an $\R_{+}$-valued random variable with $0 < \mathbb{E}\xi < \infty$. Then,
+    \[ \frac{(\mathbb{E}\xi)^2}{\mathbb{E}[\xi^2]}\left[(1 - r)_{+}\right]^2 \leq P\{\xi > r\mathbb{E}\xi\} \leq \frac{1}{r}, \quad r \geq 0 \]
+    The upper bound is also known as Markov's inequality.
+\end{theorem}
+\begin{proof}{Proof:}
+    Assume WLOG $\mathbb{E}\xi = 1$ (we can redefine $\eta = \xi/\mathbb{E}\xi$).\\
+
+    Since $r1\{\xi \geq r\} \leq \xi$, we see that $rP\{\xi \geq r\} \leq \mathbb{E}[\xi]$, so $P\{\xi \geq r\} \leq \frac{\mathbb{E}[\xi]}{r}$, and just redefine $r$.\\
+
+    To get the lower bound, note
+    \begin{align*}
+        1 = \mathbb{E}[\xi] &= \mathbb{E}[\xi 1\{\xi \leq r\}] + \mathbb{E}[\xi 1\{\xi > r\}]\\
+        &\leq r + \mathbb{E}[\xi^2]^{1/2}P\{\xi > r\}^{1/2}
+    \end{align*}
+    so for $r' := r\mathbb{E}[\xi]$,
+
+    \begin{align*}
+        \mathbb{E}[\xi] &\leq r\mathbb{E}[\xi] + \mathbb{E}[\xi^2]^{1/2}P\{\xi > r\mathbb{E}[\xi]\}^{1/2}\\
+        \mathbb{E}[\xi](1 - r) &\leq \mathbb{E}[\xi^2]^{1/2}P\{\xi > r\mathbb{E}\xi\}^{1/2}\\
+        \frac{(\mathbb{E}[\xi])^2}{\mathbb{E}[\xi^2]}\left[(1 - r)_{+}\right]^2 &\leq P\{\xi > r\mathbb{E}\xi\}
+    \end{align*}
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Lemma 17.7:} Subsequence Criterion]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be random elements in a metric space $(S, \rho)$. Then $\xi_n \xrightarrow{P} \xi$ iff every subsequence $\xi_{n_m}$ has a further subsequence $\xi_{n_{m_k}}$ such that $\xi_{n_{m_k}} \to \xi$ a.s. In particular, $\xi_n \to \xi$ a.s.\ implies $\xi_n \xrightarrow{P} \xi$.
+\end{theorem}
+\begin{proof}{Proof:}
+    $(\Rightarrow)$ Assume $\xi_n \xrightarrow{P} \xi$ and let $\xi_{n_m}$ be a subsequence. Since $\mathbb{E}[\rho(\xi_{n_m}, \xi) \wedge 1] \to 0$, pick a further subsequence so that $\mathbb{E}[\rho(\xi_{n_{m_k}}, \xi) \wedge 1] < 2^{-k}$. Then
+    \[ \mathbb{E}\sum_{k}\{\rho(\xi_{n_{m_k}}, \xi) \wedge 1\} \overset{\tt{MCT}}{=} \sum_{k} \mathbb{E}[\rho(\xi_{n_{m_k}}, \xi) \wedge 1] < \infty \]
+    Then, $\sum_{k} \rho(\xi_{n_{m_k}}, \xi) \wedge 1$ is finite a.s., so $\rho(\xi_{n_{m_k}}, \xi) \to 0$ a.s.\\
+
+    $(\Leftarrow)$ Assume the subsequence condition. Now, if $\xi_n \not\xrightarrow{P} \xi$, there exists $\epsilon > 0$ such that $\mathbb{E}[\rho(\xi_{n_m}, \xi) \wedge 1] > \epsilon$ along a subsequence $\xi_{n_m}$. By hypothesis, we know $\xi_{n_{m_k}} \to \xi$ a.s.\ for some further subsequence, so by DCT, we know
+    \[ \mathbb{E}[\rho(\xi_{n_{m_k}}, \xi) \wedge 1] \to 0 \]
+    which is a contradiction.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 17.8:} Continuous Mapping]
+    For any metric spaces $S, T$, let $\xi, \xi_1, \xi_2, \ldots$ be random elements in $S$ with $\xi_n \xrightarrow{P} \xi$ and let $f : S \to T$ be measurable and a.s.\ continuous at $\xi$. Then, $f(\xi_n) \xrightarrow{P} f(\xi)$.
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $\xi_{n_m}$ be a subsequence. Then, find a further subsequence $\xi_{n_{m_k}} \to \xi$ a.s. Then, by continuity,
+    \[ f(\xi_{n_{m_k}}) \to f(\xi) \quad \tt{a.s.} \]
+    Thus, $f(\xi_{n_m})$ has an a.s.\ convergent subsequence, so $f(\xi_n) \xrightarrow{P} f(\xi)$ by above.
+
+    $\qed$
+\end{proof}
+
+Consider a sequence of metric spaces $(S_k, \rho_k)$ and consider the product space $S = \bigtimes_{k} S_k = S_1 \times S_2 \times \cdots$ with the product topology. It turns out a convenient metrization is given by
+\[ \rho(x, y) = \sum_{k} 2^{-k}\{\rho_k(x_k, y_k) \wedge 1\}, \quad x, y \in \bigtimes_{k} S_k \]
+
+Note for $x, x^{(1)}, x^{(2)}, \ldots \in \bigtimes_{k} S_k$, $\lim_{n} \rho(x^{(n)}, x) = 0$ iff $\lim_{n} \rho_k(x_k^{(n)}, x_k) = 0$ for all $k$.\\
+
+If each $S_k$ is separable, recall $\cal{B}(S) = \bigotimes_{k} \cal{B}(S_k)$, so a random element in $S$ is simply a sequence of random elements in $S_k$, $k \in \N$.
+
+\begin{lemma}[\textbf{Lemma 17.9:} Random Sequences]
+    For any separable metric spaces $S_1, S_2, \ldots$, let $\xi = (\xi_1, \xi_2, \ldots)$ and $\xi^{n} = (\xi_1^{n}, \xi_2^{n}, \ldots)$, $n \in \N$ be random elements in $\bigtimes_{k} S_k$. Then,
+    \[ \xi^{n} \xrightarrow{P} \xi \quad \tt{iff} \quad \xi_k^{n} \xrightarrow{P} \xi_k \tt{ in } S_k \tt{ for each } k \]
+\end{lemma}
+
+\begin{lemma}[\textbf{Corollary 17.10:} Elementary Operations]
+    Let $\xi, \xi_1, \xi_2, \ldots$ and $\eta, \eta_1, \eta_2, \ldots$ be random variables with $\xi_n \xrightarrow{P} \xi$ and $\eta_n \xrightarrow{P} \eta$. Then,
+    \begin{enumerate}[label = (\roman*)]
+        \item $a\xi_n + b\eta_n \xrightarrow{P} a\xi + b\eta$ for all $a, b \in \R$.
+        \item $\xi_n\eta_n \xrightarrow{P} \xi\eta$.
+        \item $\xi_n/\eta_n \xrightarrow{P} \xi/\eta$ whenever $\eta \neq 0$ and $\eta_n \neq 0$ a.s.\ for all $n$.
+    \end{enumerate}
+\end{lemma}
+\begin{proof}{Proof:}
+    $(\xi_n, \eta_n) \xrightarrow{P} (\xi, \eta)$, and as the operations are continuous, it follows.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 18.2:} Completeness]
+    Let $\xi_1, \xi_2, \ldots$ be random elements in a complete metric space $(S, \rho)$. Then $(\xi_n)$ is Cauchy in probability or a.s.\ iff $\xi_n \xrightarrow{P} \xi$ or $\xi_n \to \xi$ a.s., respectively, for some random element $\xi$ in $S$.
+\end{lemma}
+\begin{proof}{Proof:}
+    The a.s.\ case we already proved.\\
+
+    Now, if $\xi_n \xrightarrow{P} \xi$, then as
+    \[ \mathbb{E}[\rho(\xi_m, \xi_n) \wedge 1] \leq \mathbb{E}[\rho(\xi_m, \xi) \wedge 1] + \mathbb{E}[\rho(\xi_n, \xi) \wedge 1] \to 0 \]
+    we see $(\xi_n)$ is Cauchy in $P$.\\
+
+    Assume the latter. Let
+    \[ n_k = \inf\left\{n \geq k \col \sup_{m \geq n} \mathbb{E}[\rho(\xi_m, \xi_n) \wedge 1] \leq 2^{-k}\right\}, \quad k \in \N \]
+
+    Then, the $n_k$ are finite and
+    \[ \mathbb{E}\sum_{k}\{\rho(\xi_{n_k}, \xi_{n_{k + 1}}) \wedge 1\} \leq \sum_{k} 2^{-k} < \infty \]
+    so $\sum_{k} \rho(\xi_{n_k}, \xi_{n_{k + 1}}) < \infty$ a.s.\\
+
+    Thus, we see that $(\xi_{n_k})$ is a.s.\ Cauchy, and as $(S, \rho)$ is complete, it converges a.s.\ to some limit $\xi$. Thus, as
+    \[ \mathbb{E}[\rho(\xi_m, \xi) \wedge 1] \leq \mathbb{E}[\rho(\xi_m, \xi_{n_k}) \wedge 1] + \mathbb{E}[\rho(\xi_{n_k}, \xi) \wedge 1] \]
+    letting $m, k \to \infty$, we see that $\mathbb{E}[\rho(\xi_m, \xi) \wedge 1] \to 0$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 18.5}]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be random elements in $(S, \rho)$. If $\xi_n \xrightarrow{P} \xi$, then $\xi_n \xrightarrow{d} \xi$, and the converse is true when $\xi$ is a.s.\ constant.
+\end{lemma}
+\begin{proof}{Proof:}
+    Assume $\xi_n \xrightarrow{P} \xi$. Suppose for some $f \in C_b(S)$, $\mathbb{E}[f(\xi_n)] \not\to \mathbb{E}[f(\xi)]$. Choose a subsequence $N' \subseteq \N$ such that
+    \[ \inf_{n \in N'} \abs{\mathbb{E}[f(\xi_n)] - \mathbb{E}[f(\xi)]} > 0 \]
+    Now, as $\xi_n \xrightarrow{P} \xi$, there exists a subsequence $N'' \subseteq N'$ such that $\xi_n \to \xi$ a.s.\ along $N''$. By continuity and DCT, we see $\mathbb{E}[f(\xi_n)] \to \mathbb{E}[f(\xi)]$ along $N''$, a contradiction.\\
+
+    Now, assume $\xi_n \xrightarrow{d} s \in S$. Since $\rho(x, s) \wedge 1$ is bounded and continuous in $x$,
+    \[ \mathbb{E}[\rho(\xi_n, s) \wedge 1] \to \mathbb{E}[\rho(s, s) \wedge 1] = 0 \]
+    so $\xi_n \xrightarrow{P} s$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 18.7:} Weak Convergence and Tightness]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be random vectors in $\R^d$ such that $\xi_n \xrightarrow{d} \xi$. Then $(\xi_n)$ is tight.
+\end{lemma}
+\begin{proof}{Proof:}
+    For any $r > 0$, define $f(x) = (1 - (r - \abs{x})_{+})_{+}$. So, as
+    \[ (1 - (r - \abs{x})_{+})_{+} = \left\{\begin{matrix} 0 & 0 \leq \abs{x} \leq r - 1 \\ \tt{LERP} & r - 1 \leq \abs{x} \leq r \\ 1 & r \leq \abs{x} \end{matrix}\right. \]
+    Thus,
+    \[ \limsup_{n \to \infty} P\{\abs{\xi_n} > r\} \leq \lim_{n \to \infty} \mathbb{E}f(\xi_n) = \mathbb{E}f(\xi) \leq P\{\abs{\xi} > r - 1\} \]
+    so as the RHS tends to $0$, we see that $(\xi_n)$ is tight.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 18.8:} Tightness and Convergence in Probability]
+    Let $\xi_1, \xi_2, \ldots$ be random vectors in $\R^d$. Then $(\xi_n)$ is tight iff $c_n\xi_n \xrightarrow{P} 0$ for any $c_1, c_2, \ldots \geq 0$ with $c_n \to 0$.
+\end{lemma}
+\begin{proof}{Proof:}
+    Assume that $(\xi_n)$ is tight, and let $c_n \to 0$. Letting $r, \epsilon > 0$, and noting that $c_{n}r < \epsilon$ for all but finitely many $n \in \N$, we see that
+    \[ \limsup_{n \to \infty} P\{\abs{c_n\xi_n} > \epsilon\} \leq \limsup_{n \to \infty} P\{\abs{\xi_n} > r\} \]
+    Now the right hand side tends to zero as $r \to \infty$, so $P\{\abs{c_n\xi_n} > \epsilon\} \to 0$. Thus, we see that $\xi_n \xrightarrow{P} 0$.\\
+
+    Now, if $(\xi_n)$ is not tight, then we can find a sequence $(n_k) \subseteq \N$ such that $\inf_{k} P\{\abs{\xi_{n_k}} > k\} > 0$. Thus, letting $c_n = \sup\{k^{-1} \col n_k \geq n\}$, we see that $c_n \to 0$, but the subsequence $P\{\abs{c_{n_k}\xi_{n_k}} > 1\} \not \to 0$, so $c_n\xi_n$ cannot converge in probability to $0$. 
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 19.1:} Uniform Integrability]
+    Random variables $\xi_t$, $t \in T$ are uniformly integrable iff $\sup_t \mathbb{E}\abs{\xi_t} < \infty$ and
+    \[ \lim_{PA \to 0} \sup_{t \in T} \mathbb{E}[\abs{\xi_t} ; A] = 0 \]
+    that is, for all $\epsilon > 0$, there exists $\delta > 0$ such that
+    \[ P(A) < \delta \implies \mathbb{E}[\abs{\xi_t} ; A] < \epsilon \quad \forall t \in T \]
+\end{lemma}
+\begin{proof}{Proof:}
+    If $\xi_t$ is uniformly integrable, then as
+    \[ \mathbb{E}[\abs{\xi_t} ; A] \leq rPA + \mathbb{E}[\abs{\xi_t} ; \abs{\xi_t} > r], \quad r > 0 \]
+    taking $PA \to 0$ and $r \to \infty$ at appropriate rates, we can get $\mathbb{E}[\abs{\xi_t} ; A] < \epsilon$ for all $t$, for any $\epsilon > 0$.\\
+
+    For boundedness, let $A = \Omega$ and take $r$ sufficiently large.\\
+
+    Conversely, let $\xi_t$ be $L^1$-bounded and satisfy the above condition. By Chebyshev,
+    \[ \sup_{t} P\{\abs{\xi_t} > r\} \leq r^{-1}\sup_{t} \mathbb{E}\abs{\xi_t} \to 0 \]
+    as $r \to \infty$. Thus, if we set $A = \{\abs{\xi_t} > r\}$, we see $PA \to 0$ uniformly as $r \to \infty$, so $\mathbb{E}[\abs{\xi_t} ; \abs{\xi_t} > r] \to 0$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 19.2:} Convergence of Means]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be $\R_{+}$-valued random variables with $\xi_n \xrightarrow{d} \xi$. Then,
+    \begin{enumerate}[label = (\roman*)]
+        \item $\mathbb{E}\xi \leq \liminf_{n} \mathbb{E}\xi_n$
+        \item $\mathbb{E}\xi_n \to \mathbb{E}\xi < \infty$ iff the $\xi_n$ are uniformly integrable; that is,
+        \[ \lim_{r \to \infty} \limsup_{n \to \infty} \mathbb{E}[\abs{\xi_n} ; \abs{\xi_n} > r] = 0 \]
+    \end{enumerate}
+\end{lemma}
+\begin{proof}{Proof:}
+    \textbf{(i)} For any $r > 0$, $x \mapsto x \wedge r$ is bounded and continuous on $\R_{+}$, so
+    \[ \liminf_{n \to \infty} \mathbb{E}[\xi_n] \geq \lim_{n \to \infty} \mathbb{E}[\xi_n \wedge r] = \mathbb{E}[\xi \wedge r] \]
+    as $\xi_n \to \xi$ in distribution. Letting $r \to \infty$, we see
+    \[ \liminf_{n \to \infty} \mathbb{E}[\xi_n] \geq \mathbb{E}[\xi] \]
+    where we can turn $\liminf$ to $\lim$ as we know the limit exists.\\
+
+    \textbf{(ii)} $(\Leftarrow)$ Assume uniform integrability. Then,
+    \[ \mathbb{E}[\xi] \leq \liminf_{n} \mathbb{E}[\xi_n] < \infty \]
+    (since they are $L^1$-bounded by above). Then, for any $r > 0$,
+    \begin{align*}
+        \abs{\mathbb{E}[\xi_n] - \mathbb{E}[\xi]} &\leq \abs{\mathbb{E}[\xi_n] - \mathbb{E}[\xi_n \wedge r]} + \abs{\mathbb{E}[\xi_n \wedge r] - \mathbb{E}[\xi \wedge r]}\\
+        &\qquad + \abs{\mathbb{E}[\xi \wedge r] - \mathbb{E}[\xi]}
+    \end{align*}
+
+    Now, $(x - x \wedge r) \leq x1\{x > r\}$, so as $\mathbb{E}[\xi_n ; \xi_n > r]$ (uniform integrability) and $\mathbb{E}[\xi ; \xi > r]$ (DCT) go to zero,
+    \[ \abs{\mathbb{E}[\xi_n] - \mathbb{E}[\xi_n \wedge r]} \to 0 \qquad \abs{\mathbb{E}[\xi \wedge r] - \mathbb{E}[\xi]} \to 0 \]
+    and by convergence in distribution,
+    \[ \abs{\mathbb{E}[\xi_n \wedge r] - \mathbb{E}[\xi \wedge r]} \to 0 \]
+    so taking $n \to \infty$ and $r \to \infty$, we get $\mathbb{E}[\xi_n] \to \mathbb{E}[\xi]$.\\
+
+    $(\Rightarrow)$ Assume $\mathbb{E}\xi_n \to \mathbb{E}\xi < \infty$. Fix $r > 0$. Then, by continuity,
+    \[ \mathbb{E}[\xi_n ; \xi_n > r] \leq \mathbb{E}[\xi_n - \xi_n \wedge (r - \xi_n)_{+}] \to \mathbb{E}[\xi - \xi \wedge (r - \xi)_{+}] \]
+    since $x1\{x > r\} + x \wedge (r - x)_{+} \leq x$. Then, as $x \wedge (r - x)_{+} \uparrow x$ as $r \to \infty$, the RHS goes to $0$ by DCT, so uniform integrability holds.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Proposition 20.1:} $L^p$-Convergence]
+    Fix $p > 0$ and let $\xi, \xi_1, \xi_2, \ldots \in L^p$ with $\xi_n \xrightarrow{P} \xi$. Then, these conditions are equivalent:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\xi_n \to \xi$ in $L^p$
+        \item $\norm{\xi_n}_p \to \norm{\xi}_p$
+        \item The variables $\abs{\xi_n}^p$, $n \in \N$ are uniformly integrable
+    \end{enumerate}
+    Conversely, (i) implies $\xi_n \xrightarrow{P} \xi$.
+\end{lemma}
+\begin{proof}{Proof:}
+    $(\Leftarrow)$ Assume $\xi_n \to \xi$ in $L^p$. Then $\norm{\xi_n}_p \to \norm{\xi}_p$ by a previous result, and we see that, for any $\epsilon > 0$,
+    \[ P\{\abs{\xi_n - \xi} > \epsilon\} = P\{\abs{\xi_n - \xi}^p > \epsilon^p\} \leq \epsilon^{-p}\norm{\xi_n - \xi}_p^p \to 0 \]
+    by Chebychev, so $\xi_n \xrightarrow{P} \xi$.\\
+
+    $(\Rightarrow)$ Now, assume $\xi_n \xrightarrow{P} \xi$. Then, $\abs{\xi_n}^p \xrightarrow{d} \abs{\xi}^p$ by the continuous mapping lemma and as convergence in probability implies convergence in distribution, so by Lemma 19.2, (ii) and (iii) are equivalent.\\
+
+    
+    Now, assume (ii) and suppose (i) fails. Then, there exists a subsequence $N' \subseteq \N$ such that $\inf_{n \in N'} \norm{\xi_n - \xi}_p > 0$. Now, as $\xi_n \xrightarrow{P} \xi$, we can find a further subsequence $N'' \subseteq N'$ such that $\xi_n \to \xi$ a.s.\ along $N''$, which implies $\norm{\xi_n - \xi}_p \to 0$ along $N''$, which is a contradiction.\\
+
+    Thus, (ii) $\implies$ (i), and as (i) $\implies$ (ii), we are done.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Proposition 20.2:} Sums with Positive Terms]
+    Let $\xi_1, \xi_2, \ldots$ be independent $\R_{+}$-valued random variables. Then, $\sum_n \xi_n < \infty$ a.s.\ iff $\sum_n \mathbb{E}[\xi_n \wedge 1] < \infty$.
+\end{lemma}
+\begin{proof}{Proof:}
+    Assuming the condition, we see $\mathbb{E}\sum_n(\xi_n \wedge 1) < \infty$ by Fubini's theorem, so $\sum_n(\xi_n \wedge 1) < \infty$ a.s.\\
+
+    In particular, $\sum_n 1\{\xi_n > 1\} < \infty$ a.s., so $\sum_n(\xi_n \wedge 1)$ and $\sum_n \xi_n$ differ at finitely many values. Thus, $\sum_n \xi_n < \infty$ a.s.\\
+
+    Conversely, assume $\sum_n \xi_n < \infty$ a.s. Then, also $\sum_n(\xi_n \wedge 1) < \infty$ a.s., so we can assume WLOG $\xi_n \leq 1$ for all $n$.\\
+
+    Using that $1 - x \leq e^{-x} \leq 1 - ax$ for $x \in [0, 1]$, where $a = 1 - e^{-1}$,
+    \begin{align*}
+        0 < \mathbb{E}\left[e^{-\sum_n \xi_n}\right] &= \prod_n \mathbb{E}[e^{-\xi_n}]\\
+        &\leq \prod_n(1 - a\mathbb{E}[\xi_n])\\
+        &\leq \prod_n e^{-a\mathbb{E}[\xi_n]}\\
+        &= e^{-a\sum_n \mathbb{E}[\xi_n]}
+    \end{align*}
+    (the first inequality holds since $\sum_n \xi_n < \infty$ a.s.), and so $\sum_n \mathbb{E}\xi_n < \infty$, as otherwise $0 = e^{-a\sum_n \mathbb{E}\xi_n}$.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 20.3:} Maximum Inequality (Kolmogorov)]
+    Let $\xi_1, \xi_2, \ldots$ be independent random variables with mean zero, and put $S_n = \xi_1 + \cdots + \xi_n$. Then,
+    \[ P\left\{\sup_n \abs{S_n} > r\right\} \leq r^{-2}\sum_n \mathbb{E}\xi_n^2, \quad r > 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Assume $\sum_n \mathbb{E}\xi_n^2 < \infty$ (otherwise obvious). Letting $\tau = \inf\{n \col \abs{S_n} > r\}$, and noting that
+    \[ S_k1\{\tau = k\} \perp\!\!\!\perp (S_n - S_k) \quad \tt{for } k \leq n \]
+    since $S_k1\{\tau = k\}$ is measurable with respect to $\sigma(\xi_1, \ldots, \xi_k)$ and $S_n - S_k$ is measurable with respect to $\sigma(\xi_{k + 1}, \ldots, \xi_n)$. Then, we see
+    \begin{align*}
+        \sum_{k \leq n} \mathbb{E}\xi_k^2 &= \mathbb{E}S_n^2 \quad (\mathbb{E}\xi_n = 0)\\
+        &\geq \sum_{k \leq n} \mathbb{E}[S_n^2 ; \tau = k]\\
+        &\geq \sum_{k \leq n}\left\{\mathbb{E}[S_k^2 ; \tau = k] + 2\mathbb{E}[S_k(S_n - S_k) ; \tau = k]\right\}\\
+        &= \sum_{k \leq n} \mathbb{E}[S_k^2 ; \tau = k]\\
+        &\geq \sum_{k \leq n} r^2P\{\tau = k\}\\
+        &= r^2P\{\tau \leq n\}
+    \end{align*}
+    where
+    \begin{itemize}
+        \item the second inequality uses $S_n^2 = S_k^2 + 2S_k(S_n - S_k) + (S_n - S_k)^2$,
+        \item the equality uses $S_k1\{\tau = k\} \perp\!\!\!\perp S_n - S_k$ and $\mathbb{E}[S_n - S_k] = 0$,
+        \item the last inequality uses $S_k^2 1\{\tau = k\} \geq r^2 1\{\tau = k\}$.
+    \end{itemize}
+    Taking $n \to \infty$,
+    \[ \sum_k \mathbb{E}\xi_k^2 \geq r^2P\{\tau < \infty\} = r^2P\left\{\sup_k \abs{S_k} > r\right\} \]
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 20.4:} Variance Criterion for Series]
+    Let $\xi_1, \xi_2, \ldots$ be independent random variables with mean $0$ and $\sum_n \mathbb{E}\xi_n^2 < \infty$. Then, $\sum_n \xi_n$ converges a.s.
+\end{lemma}
+\begin{proof}{Proof:}
+    Write $S_n = \xi_1 + \cdots + \xi_n$. By the lemma, for any $\epsilon > 0$,
+    \[ P\left\{\sup_{k \geq n} \abs{S_n - S_k} > \epsilon\right\} \leq \epsilon^{-2}\sum_{k \geq n} \mathbb{E}\xi_k^2 \]
+    Thus, $\sup_{k \geq n} \abs{S_n - S_k} \xrightarrow{P} 0$ as $n \to \infty$. Then, $\sup_{k \geq n} \abs{S_n - S_k} \to 0$ a.s.\ along a subsequence.\\
+
+    By the triangle inequality,
+    \[ \sup_{k, \ell \geq n} \abs{S_k - S_{\ell}} \leq \sup_{k \geq n} \abs{S_n - S_k} + \sup_{\ell \geq n} \abs{S_n - S_{\ell}} \]
+    so the LHS converges to $0$ along the subsequence. Moreover, the sup is non-increasing in $n$, so a.s.\ convergence extends to the entire sequence. Thus, $(S_n)$ is a.s.\ Cauchy.\\
+
+    Thus, $S_n$ converges a.s.\ by a previous lemma.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 20.5:} Positive and Symmetric Terms]
+    Let $\xi_1, \xi_2, \ldots$ be independent symmetric random variables. Then, these conditions are equivalent:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\sum_n \xi_n$ converges a.s.
+        \item $\sum_n \xi_n^2 < \infty$ a.s.
+        \item $\sum_n \mathbb{E}[\xi_n^2 \wedge 1] < \infty$
+    \end{enumerate}
+    If these conditions fail, then $\abs{\sum_{k \leq n} \xi_k} \xrightarrow{P} \infty$; that is, for all $r > 0$,
+    \[ P\left\{\abs{\sum_{k \leq n} \xi_k} < r\right\} \to 0 \]
+\end{theorem}
+\begin{proof}{Proof:}
+    We have (ii) $\iff$ (iii) from earlier.\\
+
+    
+  
+    Now, assume (iii). Then, $\sum_n \xi_n1\{\abs{\xi_n} \leq 1\}$ converges a.s.\ by Lemma 20.4 as $\mathbb{E}[\xi_n1\{\abs{\xi_n} \leq 1\}] = 0$ and
+    \[ \sum_n \mathbb{E}\left[(\xi_n1\{\abs{\xi_n} \leq 1\})^2\right] \leq \sum_n \mathbb{E}[\xi_n^2 \wedge 1] < \infty \]
+    Then, by Fubini's theorem applied to (iii), $\sum_n 1\{\abs{\xi_n} > 1\} < \infty$ a.s., so $\sum_n \xi_n1\{\abs{\xi_n} \leq 1\}$ and $\sum_n \xi_n$ differ by finitely many terms, so $\sum_n \xi_n$ converges a.s.\\
+
+    Now, assume (i) and suppose (ii) fails. Then, $\sum_n \xi_n^2 = \infty$ a.s.\ by Kolmogorov's 0-1 law. Using an argument outside the scope of this course, we see $\abs{S_n} \xrightarrow{P} \infty$. Thus, $\abs{S_n} \to \infty$ a.s.\ along a subsequence, which contradicts (i).
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 21.1:} Three-Series Criterion]
+    Let $\xi_1, \xi_2, \ldots$ be independent random variables. Then, $\sum_n \xi_n$ converges a.s.\ iff it converges in distribution, and also iff these conditions are fulfilled:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\sum_n P\{\abs{\xi_n} > 1\} < \infty$
+        \item $\sum_n \mathbb{E}[\xi_n ; \abs{\xi_n} \leq 1]$ converges
+        \item $\sum_n \operatorname{Var}[\xi_n ; \abs{\xi_n} \leq 1] < \infty$
+    \end{enumerate}
+\end{theorem}
+
+Before we prove this, we need some things. Say that $m$ is a \emph{median} of the random variable $\xi$ if
+\[ P\{\xi > m\} \vee P\{\xi < m\} \leq \frac{1}{2} \]
+A \emph{symmetrization} of $\xi$ is defined as a random variable of the form $\tilde{\xi} = \xi - \xi'$ with $\xi' \perp\!\!\!\perp \xi$ and $\xi' \overset{d}{=} \xi$. For symmetrized versions of the random variables $\xi_1, \xi_2, \ldots$, we require the same properties for the whole sequences $(\xi_n)$ and $(\xi_n')$.
+
+\begin{lemma}[\textbf{Lemma 21.2:} Symmetrization]
+    Let $\tilde{\xi}$ be the symmetrization of a random variable $\xi$ with median $m$. Then,
+    \[ \frac{1}{2}P\{\abs{\xi - m} > r\} \leq P\{\abs{\tilde{\xi}} > r\} \leq 2P\{\abs{\xi} > r/2\}, \quad r \geq 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    We see
+    \begin{align*}
+        \{\xi - m > r,\ \xi' \leq m\} \cup \{\xi - m < -r,\ \xi' \geq m\} &\subseteq \{\abs{\tilde{\xi}} > r\}\\
+        &\subseteq \{\abs{\xi} > r/2\} \cup \{\abs{\xi'} > r/2\}
+    \end{align*}
+    and this proves what we want as
+    \[ (\xi - m > r,\ \xi' \leq m) \tt{ or } (\xi - m < -r,\ \xi' \geq m) \implies \abs{\tilde{\xi}} > r \]
+    and
+    \[ \abs{\tilde{\xi}} > r \implies \abs{\xi} > r/2 \tt{ or } \abs{\xi'} > r/2 \]
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 21.3:} Centering]
+    Let the random variables $\xi_1, \xi_2, \ldots$ and constants $c_1, c_2, \ldots$ be such that $\xi_n$ and $\xi_n + c_n$ converge in distribution. Then, $c_n$ converges.
+\end{lemma}
+\begin{proof}{Proof:}
+    Assume $\xi_n \xrightarrow{d} \xi$. If $c_n \to \pm\infty$ along some subsequence $N' \subseteq \N$, then clearly $\xi_n + c_n \xrightarrow{P} \pm\infty$ along $N'$, which contradicts the tightness of $\xi_n + c_n$. Thus, the $c_n$ must be bounded.\\
+
+
+    Now, assume $c_n \to a$ and $c_n \to b$ along the subsequences $N_1, N_2 \subseteq \N$. Then, $\xi_n + c_n \xrightarrow{d} \xi + a$ along $N_1$ and $\xi_n + c_n \xrightarrow{d} \xi + b$ along $N_2$, so $\xi + a \overset{d}{=} \xi + b$ by linearity of expectation.\\
+
+
+    Now, we see $\xi \overset{d}{=} \xi + (b - a)$, so in general $\xi + n(b - a) \overset{d}{=} \xi$ for arbitrary $n \in \N$, which is impossible unless $a = b$. Thus, all limit points of $(c_n)$ agree, and $c_n$ converges.
+
+    $\qed$
+\end{proof}
+\vspace{0.4cm}
+
+\begin{lemma}[\textbf{Lemma 21.4:} Kronecker's Lemma]
+    If $\sum_n n^{-c}a_n$ converges for some $a_1, a_2, \ldots \in \R$ and $c > 0$, then
+    \[ n^{-c}\sum_{k \leq n} a_k \to 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $b_n = n^{-c}a_n$, and assume $\sum_{n} b_n = b$. By DCT, we see that as $n \to \infty$,
+    \begin{align*}
+        \sum_{k \leq n}b_k - n^{-c}\sum_{k \leq n} a_k &= \sum_{k \leq n}(1 - (k/n)^{c})b_k\\
+        &= c\sum_{k \leq n} b_k \int_{k/n}^{1}x^{c - 1}dx\\
+        &= c\int_{0}^{1} x^{c - 1}\sum_{k \leq nx} b_{k}dx \to bc\int_{0^{1} x^{c - 1}dx} = b
+    \end{align*}
+    as $\sum_{k \leq nx} b_{k} \to \sum_{n} b_n$ as $n \to \infty$ for all $x \in (0, 1]$. Then, as $\sum_{k \leq n} b_k \to b$, we see that $n^{-c}\sum_{k \leq n}a_k \to 0$. 
+
+    $\qed$
+
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 22.1:} Variance Criterion for Averages, Kolmogorov]
+    Let $\xi_1, \xi_2, \ldots$ be independent random variables with mean $0$ such that $\sum_n n^{-2c}\mathbb{E}\xi_n^2 < \infty$ for some $c > 0$. Then,
+    \[ n^{-c}\sum_{k \leq n} \xi_k \to 0 \quad \tt{a.s.} \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Apply Kronecker's lemma to the independent mean $0$ lemma from before.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 22.2:} Strong Law of Large Numbers]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be i.i.d.\ random variables, and fix $p \in (0, 2)$. Then, $n^{-1/p}\sum_{k \leq n} \xi_k$ converges a.s.\ iff $\mathbb{E}\abs{\xi}^p < \infty$ and either $p \leq 1$ or $\mathbb{E}\xi = 0$. In that case, the limit equals $\mathbb{E}\xi$ for $p = 1$ and is otherwise $0$.
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 23.1:} Portmanteau Theorem, Alexandrov]
+    For random elements $\xi, \xi_1, \xi_2, \ldots$ in a metric space $S$, these conditions are equivalent:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\xi_n \xrightarrow{d} \xi$
+        \item $\liminf_n P\{\xi_n \in G\} \geq P\{\xi \in G\}$ for any open set $G \subseteq S$
+        \item $\limsup_n P\{\xi_n \in F\} \leq P\{\xi \in F\}$ for any closed set $F \subseteq S$
+        \item $P\{\xi_n \in B\} \to P\{\xi \in B\}$ for any $B \in \cal{B}(S)$ with $\xi \notin \partial B$ a.s.
+    \end{enumerate}
+    A set $B \in \cal{B}(S)$ with $\xi \notin \partial B$ a.s.\ is often called a \emph{$\xi$-continuity set}.
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 23.2:} Continuous Mapping Theorem]
+    For any metric spaces $S, T$, let $\xi, \xi_1, \xi_2, \ldots$ be random elements in $S$ with $\xi_n \xrightarrow{d} \xi$, and consider measurable maps $f, f_1, f_2, \ldots : S \to T$ and a measurable set $C \subseteq S$ such that $\xi \in C$ a.s.\ and $f_n(s_n) \to f(s)$ for all $s_n \to s \in C$. Then,
+    \[ f_n(\xi_n) \xrightarrow{d} f(\xi) \]
+\end{theorem}
+
+\begin{theorem}[\textbf{Theorem 23.3:} Coupling Theorem, Skorohod and Dudley]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be random elements in a separable metric space $(S, \rho)$ such that $\xi_n \xrightarrow{d} \xi$. Then, there exists a probability space with some random elements $\eta \overset{d}{=} \xi$ and $\eta_n \overset{d}{=} \xi_n$, $n \in \N$, such that $\eta_n \to \eta$ a.s.
+\end{theorem}
+\begin{proof}{Proof:}
+    Assume $S = \{1, \ldots, m\}$, and let $p_k = P\{\xi = k\}$ and $p_k^n = P\{\xi_n = k\}$. Since $\xi_n \xrightarrow{d} \xi$, $p_k^n \to p_k$.\\
+
+   
+    Let $\vartheta$ be $U(0, 1)$ and independent of $\xi$. We can construct some random elements $\tilde{\xi}_n \overset{d}{=} \xi_n$ by letting $\tilde{\xi}_n = k$ when $\xi = k$ and $\vartheta \leq p_k^n/p_k$, so that
+    \[ P\{\tilde{\xi}_n = k\} = p_k \cdot \frac{p_k^n}{p_k} = p_k^n \quad \tt{when } p_k^n \leq p_k \]
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 24.2:} Tail Estimates]
+    For any probability measure $\mu$ on $\R$,
+    \begin{align*}
+        \mu\{x \col \abs{x} \geq r\} &\leq \frac{r}{2}\int_{-2/r}^{2/r} (1 - \widehat{\mu}_t)\, dt, \quad r > 0\\
+        \mu[-r, r] &\leq 2r\int_{-1/r}^{1/r} \abs{\widehat{\mu}_t}\, dt, \quad r > 0
+    \end{align*}
+    If $\mu$ is supported by $\R_+$, then also
+    \[ \mu[r, \infty) \leq 2(1 - \tilde{\mu}(1/r)), \quad r > 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    By Fubini's theorem, and noting that $\sin x \leq x/2$ for $x \geq 2$, 
+    \begin{align*}
+        \int_{-c}^{c}(1 - \hat{\mu}_{t})dt &= \int \mu(dx)\int_{-c}^{c}(1 - e^{itx})dt\\
+        &= 2c\int\left\{1 - \frac{\sin cx}{cx}\right\}\mu(dx) \geq c\mu\{x; \abs{cx} \geq 2\}
+    \end{align*}
+    and the inequality follows by taking $c = 2/r$. To prove the second inequality, we see that
+    \begin{align*}
+        \frac{1}{2}\mu[-r, r] &\leq 2\int \frac{1 - \cos(x/r)}{(x/r)^2}\mu(dx)\\
+        &= r\int \mu(dx)\int(1 - r\abs{t})_{+}e^{ixt}dt\\
+        &= r\int(1 - r\abs{t})_{+}\hat{\mu}_{t}dt \leq r\int_{-1/r}^{1/r}\abs{\hat{\mu}_{t}}dt
+    \end{align*}
+\end{proof}
+
+Recall that a family of functions $\{\widehat{\mu}_{\alpha}\}$ is \emph{equicontinuous at $0$} if, $\forall \epsilon > 0$, $\exists \delta > 0$ such that $\forall \alpha$, $\abs{\widehat{\mu}_{\alpha}(t) - \widehat{\mu}_{\alpha}(0)} < \epsilon$ when $\abs{t} < \delta$.\\
+
+Similarly, a family of functions $\{\widehat{\mu}_{\alpha}\}$ is \emph{uniformly equicontinuous} if $\forall \epsilon > 0$, $\exists \delta > 0$ such that $\forall \alpha$, $\abs{\widehat{\mu}_{\alpha}(t) - \widehat{\mu}_{\alpha}(s)} < \epsilon$ when $\abs{t - s} < \delta$.
+
+\begin{lemma}[\textbf{Lemma 24.3:} Equicontinuity and Tightness]
+    A family $\{\mu_{\alpha}\}$ of probability measures on $\R^d$ is tight iff $\{\widehat{\mu}_{\alpha}\}$ is equicontinuous at $0$, which implies $\{\widehat{\mu}_{\alpha}\}$ is uniformly equicontinuous on $\R^d$. A similar statement holds for the Laplace transforms of distributions on $\R_+^d$.
+\end{lemma}
+\begin{proof}{Proof:}
+    Sufficiency comes immediately from the tail estimates (Lemma 24.2).\\
+
+    To prove necessity, let $\xi_{\alpha}$ denote a random vector with distribution $\mu_{\alpha}$, and write for any $s, t \in \R^d$,
+    \begin{align*}
+        \abs{\hat{\mu}_{\alpha}(s) - \hat{\mu}_{\alpha}(t)} &\leq \bb{E}\abs{e^{is\xi_{\alpha}} - e^{it\xi_{\alpha}}} = \bb{E}\abs{1 - e^{i(t - s)\xi_{\alpha}}}\\
+        &\leq \bb{E}[\abs{(t - s)\xi_{\alpha}} \wedge 1]
+    \end{align*}
+    If $\{\xi_{|alpha}\}$ is tight, then by a previous lemma, the RHS tends to $0$ as $(t - s) \to 0$, uniformly in $\alpha$, so uniform equicontinuity follows. 
+
+
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 24.4:} Uniqueness and Continuity, L\'evy]
+    For any probability measures $\mu, \mu_1, \mu_2, \ldots$ on $\R^d$,
+    \[ \mu_n \xrightarrow{w} \mu \quad \tt{iff} \quad \widehat{\mu}_n(t) \to \widehat{\mu}(t) \quad \forall t \in \R^d \]
+    and then $\widehat{\mu}_n \to \widehat{\mu}$ uniformly on every bounded set. A corresponding statement holds for the Laplace transforms of distributions on $\R_+^d$.
+\end{theorem}
+\begin{proof}{Proof:}
+    See next lecture.
+\end{proof}
+
+\begin{lemma}[\textbf{Corollary 24.5}]
+    $\mu = \nu$ iff $\widehat{\mu} = \widehat{\nu}$.
+\end{lemma}
+
+\begin{lemma}[\textbf{Lemma 24.6:} Approximation]
+    Every continuous function $f : \R^d \to \R$ with period $2\pi$ in each coordinate admits a uniform approximation by linear combinations of $\cos kx$ and $\sin kx$, $k \in \Z^d$. Similarly, every continuous function $g : [0, \infty]^d \to \R_+$ can be approximated uniformly by linear combinations of functions $e^{-kx}$, $k \in \R_+^d$.
+\end{lemma}
+\begin{proof}{Proof:}
+    Use Stone-Weierstrass.
+
+    $\qed$
+\end{proof}
+
+
+Suppose $\xi$ is a standard normal. Then,
+\[ P\{\xi \in A\} = \int_A \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\, dx \]
+It can be computed that
+\[ \mathbb{E}[e^{it\xi}] = e^{-t^2/2} \]
+
+\begin{lemma}[\textbf{Proposition 25.1:} Central Limit Theorem]
+    Let $\xi, \xi_1, \xi_2, \ldots$ be i.i.d.\ random variables with $\mathbb{E}\xi = 0$ and $\mathbb{E}\xi^2 = 1$, and let $\zeta \sim N(0, 1)$. Then,
+    \[ n^{-1/2}\sum_{k \leq n} \xi_k \xrightarrow{d} \zeta \]
+\end{lemma}
+\begin{proof}{Proof of the Central Limit Theorem:}
+    We see that the characteristic function of $n^{-1/2}S_n$ is
+    \[ \varphi_n(t) = (\varphi(n^{-1/2}t))^n = \left(1 - \frac{1}{2}t^2n^{-1} + o(n^{-1})\right)^n \to e^{-t^2/2} \]
+    where convergence holds as $n \to \infty$ for fixed $t$, which can be easily shown taking logs.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 25.2:} Taylor Expansion]
+    Let $\varphi$ be the characteristic function of a random variable $\xi$ with $\mathbb{E}\abs{\xi}^n < \infty$. Then,
+    \[ \varphi(t) = \sum_{k = 0}^{n} \frac{(it)^k\mathbb{E}\xi^k}{k!} + o(t^n), \quad t \to 0 \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Since $\abs{e^{it} - 1} \leq \abs{t}$ $\forall t \in \R$, it can be shown by DCT that
+    \[ \varphi^{(k)}(t) = \mathbb{E}(i\xi)^ke^{it\xi}, \quad t \in \R, \ 0 \leq k \leq n \]
+    using that
+    \begin{align*}
+        \frac{\varphi(t) - \varphi(0)}{t} &= \mathbb{E}\left[\frac{e^{it\xi} - 1}{t}\right]\\
+        &\Downarrow \quad t \to 0\\
+        \varphi'(0) &= \mathbb{E}[i\xi]
+    \end{align*}
+
+    In particular, $\varphi^{(k)}(0) = \mathbb{E}(i\xi)^k$ for $k \leq n$, so we use Taylor's formula.
+
+    $\qed$
+\end{proof}
+
+\begin{theorem}[\textbf{Theorem 25.4:} Gaussian Convergence under Classical Normalizations]
+    Let $(\xi_{nj})$ be a triangular array of rowwise independent random variables with mean $0$ and $\sum_j \mathbb{E}\xi_{nj}^2 \to 1$, and let $\xi$ be $N(0, 1)$. TFAE:
+    \begin{enumerate}[label = (\roman*)]
+        \item $\sum_j \xi_{nj} \xrightarrow{d} \xi$ and $\sup_j \mathbb{E}\xi_{nj}^2 \to 0$ as $n \to \infty$
+        \item $\sum_j \mathbb{E}[\xi_{nj}^2 ; \abs{\xi_{nj}} > \epsilon] \to 0$ $\forall \epsilon > 0$ as $n \to \infty$
+    \end{enumerate}
+    where (ii) is called the \emph{Lindeberg condition}.
+\end{theorem}
+
+\begin{lemma}[\textbf{Lemma 25.5:} Comparison of Products]
+    For any complex numbers $z_1, \ldots, z_n$ and $z_1', \ldots, z_n'$ of modulus $\leq 1$,
+    \[ \abs{\prod_k z_k - \prod_k z_k'} \leq \sum_k \abs{z_k - z_k'} \]
+\end{lemma}
+\begin{proof}{Proof:}
+    For $n = 2$,
+    \[ \abs{z_1z_2 - z_1'z_2'} \leq \abs{z_1z_2 - z_1'z_2} + \abs{z_1'z_2 - z_1'z_2'} \leq \abs{z_1 - z_1'} + \abs{z_2 - z_2'} \]
+    and the general result follows by induction.
+
+    $\qed$
+\end{proof}
+
+\begin{lemma}[\textbf{Lemma 25.6:} Taylor Expansion]
+    For any $t \in \R$ and $n \in \Z_+$,
+    \[ \abs{e^{it} - \sum_{k = 0}^{n} \frac{(it)^k}{k!}} \leq \frac{2\abs{t}^n}{n!} \wedge \frac{\abs{t}^{n + 1}}{(n + 1)!} \]
+\end{lemma}
+\begin{proof}{Proof:}
+    Let $h_n(t)$ denote the difference on the left. Then,
+    \[ h_n(t) = i\int_0^t h_{n - 1}(s)\, ds, \quad t > 0, \ n \in \Z_+ \]
+    Starting from $\abs{h_{-1}} \equiv 1$ and $\abs{h_0} \leq 2$, we see from induction that $\abs{h_{n - 1}(t)} \leq \abs{t}^n/n!$ and
+    \[ \abs{h_n(t)} \leq 2\abs{t}^n/n! \]
+    so the results hold.
+
+    $\qed$
+\end{proof}
+
+
+\end{document}
